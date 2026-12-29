@@ -9,7 +9,6 @@
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
       <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="logos" android:host="actualizar"/></intent-filter>
     </activity>
-    <activity android:name=".Abre" android:theme="@style/Web" android:taskAffinity="io.github.salvagzpr.logos.otras" android:exported="false"/>
     <activity android:name=".Entra" android:theme="@android:style/Theme.NoDisplay" android:taskAffinity="" android:excludeFromRecents="true" android:exported="false"/>
 <!--APLICACIONES-->
   </application>

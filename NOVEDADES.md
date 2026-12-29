@@ -1,5 +1,6 @@
 # Novedades
 
 ## 29/12/2026
-- Logos: primera versión, con doce aplicaciones y un botón que cambia los dibujos sin instalar nada.
+- Logos: iconos limpios, sin la marca de la esquina. Son aplicaciones normales, en el cajón.
+- Logos: primera versión, con doce aplicaciones.
 - Auriculares: primera versión del rediseño de OpenSCQ30.

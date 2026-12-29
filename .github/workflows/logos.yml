@@ -1,6 +1,8 @@
 name: logos
 on:
   push: {branches: [main], paths: ['logos/**', 'herramientas/firma*', 'herramientas/publica.sh', '.github/workflows/logos.yml']}
+  # recoge cada noche los logos cambiados; si no hay ninguno, no publica
+  schedule: [{cron: '23 3 * * *'}]
   workflow_dispatch: {}
 permissions: {contents: write}
 concurrency: {group: logos}
@@ -30,7 +32,7 @@ jobs:
           mkdir -p /tmp/pruebas
           # una copia con el logo de Piano cambiado, para comprobar que el botón lo pone bien
           LOGO_VIEJO=piano python3 logos/genera.py /tmp/repos >/dev/null
-          (cd logos && bash gradlew --console=plain assembleRelease 2>&1 | tee /tmp/pruebas/logos-compilacion.txt; exit ${PIPESTATUS[0]})
+          (cd logos && NUMERO=1 bash gradlew --console=plain assembleRelease 2>&1 | tee /tmp/pruebas/logos-compilacion.txt; exit ${PIPESTATUS[0]})
           bash herramientas/firma.sh logos/app/build/outputs/apk/release/app-release-unsigned.apk /tmp/logos-prueba.apk
           python3 logos/genera.py /tmp/repos >/dev/null
           (cd logos && bash gradlew --console=plain assembleRelease 2>&1 | tee /tmp/pruebas/logos-compilacion.txt; exit ${PIPESTATUS[0]})

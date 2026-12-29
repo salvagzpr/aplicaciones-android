@@ -61,13 +61,19 @@ elif cual == "instalacion":
 else:
     # Chrome recién instalado enseña su bienvenida: se salta para ver la aplicación
     sh("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line"); sh("am set-debug-app --persistent com.android.chrome")
-    abre("io.github.salvagzpr.logos/.Logos"); time.sleep(8); foto("01-portada")
-    toca("Poner en la pantalla", exacto=False)
-    for i in range(6): foto(f"02-poner-{i}") if i < 2 else None; toca("Add to home screen", 3) or toca("Add automatically", 2)
-    foto("03-seguir"); toca("Cancel", 2); sh("input keyevent HOME"); time.sleep(3); foto("04-inicio-antes"); sh("input swipe 900 1200 100 1200 200"); foto("04b-inicio-antes")
-    abre("io.github.salvagzpr.logos/.Logos"); toca("Actualizar logos"); time.sleep(20); foto("05-actualizado")
-    sh("input keyevent HOME"); time.sleep(3); foto("06-inicio-despues"); sh("input swipe 900 1200 100 1200 200"); foto("06b-inicio-despues")
-    toca("Piano"); time.sleep(12); foto("07-piano"); toca("Teoría", 2); foto("08-piano-teoria"); sh("input keyevent HOME"); time.sleep(2); sh("input swipe 900 1200 100 1200 200"); toca("Piano"); time.sleep(5); foto("09-piano-otra-vez")
-    print(sh("dumpsys activity recents | grep -E 'affinity=|Recent #' | head -12"))
+    def lleva(nombre, x, y):  # del cajón a la pantalla de inicio, arrastrando
+        sh("input keyevent HOME"); time.sleep(2); sh("input swipe 540 2000 540 500 300"); time.sleep(3)
+        for n in arbol():
+            if n.get("text") == nombre:
+                a = list(map(int, re.findall(r"\d+", n.get("bounds")))); sh(f"input draganddrop {(a[0]+a[2])//2} {(a[1]+a[3])//2} {x} {y} 2500"); time.sleep(2); return
+        print("no está en el cajón:", nombre)
+    abre("io.github.salvagzpr.logos/.Logos"); time.sleep(8); foto("01-portada"); baja(); foto("01b-abajo")
+    sh("input keyevent HOME"); time.sleep(2); sh("input swipe 540 2000 540 500 300"); time.sleep(3); foto("02-cajon")
+    for k, n in enumerate(("Piano", "Garaje", "Idiomas")): lleva(n, 200 + 300 * k, 1000)
+    sh("input keyevent HOME"); time.sleep(3); foto("03-inicio-antes")
+    abre("io.github.salvagzpr.logos/.Logos"); toca("Actualizar logos"); time.sleep(12); foto("04-actualizar")
+    print("encima:", adb("install", "-r", "/tmp/logos.apk").stdout.decode()); time.sleep(6)
+    sh("input keyevent HOME"); time.sleep(4); foto("05-inicio-despues")
+    toca("Piano"); time.sleep(12); foto("06-piano"); toca("Teoría", 2); sh("input keyevent HOME"); time.sleep(2); toca("Piano"); time.sleep(5); foto("07-piano-otra-vez")
 open(f"{destino}/{cual}-registro.txt", "w").write("\n".join(l for l in adb("logcat", "-d").stdout.decode(errors="replace").split("\n") if "salvagzpr" in l or "AndroidRuntime" in l or "openscq30" in l)[-60000:])
 errores = adb("logcat", "-d", "-b", "crash").stdout.decode(errors="replace"); open(f"{destino}/{cual}-errores.txt", "w").write(errores); print(errores[:3000])

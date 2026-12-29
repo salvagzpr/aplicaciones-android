@@ -2,12 +2,8 @@ package io.github.salvagzpr.logos;
 
 import android.animation.ObjectAnimator;
 import android.app.Activity;
-import android.app.PendingIntent;
-import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
-import android.content.pm.ShortcutManager;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
@@ -16,6 +12,7 @@ import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -34,30 +31,18 @@ import java.util.List;
 /** Todos los logos a la vista y un botón para ponerlos al día. */
 public class Logos extends Activity {
     private static final String ACTUALIZAR = "io.github.salvagzpr.logos.ACTUALIZAR";
-    private static final String COLOCADO = "io.github.salvagzpr.logos.COLOCADO";
     private final List<View> logos = new ArrayList<>();
     private Luces luces;
     private Boton boton;
     private TextView estado;
-    private TextView poner;
+    private TextView ayuda;
     private GridLayout rejilla;
     private boolean ocupado;
-    private boolean poniendo;
-
-    /** La pantalla de inicio avisa de que ha colocado uno: se sigue con el siguiente. */
-    private final BroadcastReceiver colocado = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context c, Intent i) {
-            poniendo = true;
-            if (hasWindowFocus()) boton.postDelayed(Logos.this::sigue, 300);
-        }
-    };
 
     @Override
     protected void onCreate(Bundle guardado) {
         super.onCreate(guardado);
         getWindow().setDecorFitsSystemWindows(false);
-        registerReceiver(colocado, new IntentFilter(COLOCADO), RECEIVER_NOT_EXPORTED);
         FrameLayout raiz = new FrameLayout(this);
         List<Integer> colores = new ArrayList<>();
         ScrollView rueda = new ScrollView(this);
@@ -76,11 +61,9 @@ public class Logos extends Activity {
         for (Catalogo.App a : pinta()) colores.add(a.barra);
         columna.addView(rejilla);
 
-        poner = texto("", 17, true);
-        poner.setGravity(Gravity.CENTER);
-        poner.setPadding(dp(12), dp(28), dp(12), dp(16));
-        poner.setOnClickListener(v -> pon());
-        columna.addView(poner);
+        ayuda = texto("", 16, false);
+        ayuda.setPadding(dp(4), dp(28), dp(4), dp(16));
+        columna.addView(ayuda);
         rueda.addView(columna);
         luces = new Luces(this, colores);
         raiz.addView(luces);
@@ -120,26 +103,13 @@ public class Logos extends Activity {
         if (!ocupado) reposo();
     }
 
-    @Override
-    public void onWindowFocusChanged(boolean conFoco) {
-        super.onWindowFocusChanged(conFoco);
-        if (conFoco) boton.postDelayed(this::sigue, 300);
-    }
-
-    @Override
-    protected void onDestroy() {
-        unregisterReceiver(colocado);
-        super.onDestroy();
-    }
-
     private void reposo() {
         ocupado = false;
         boton.pon("Actualizar logos", -1);
-        int faltan = faltan().size();
-        poner.setText(faltan == 0 ? "Todos están en la pantalla de inicio"
-                : "Poner en la pantalla de inicio (" + faltan + ")");
-        poner.setClickable(faltan > 0);
-        if (estado.length() == 0) di("Los logos que ponga desde aquí cambian con el botón, sin instalar nada.");
+        int viejos = Catalogo.conMarca(this);
+        ayuda.setText((viejos > 0 ? "Quite de la pantalla de inicio los iconos con la marca en la esquina (" + viejos + "). " : "")
+                + "Para poner los limpios: abra el cajón de aplicaciones, mantenga pulsado uno y arrástrelo a la pantalla.");
+        if (estado.length() == 0) di("Sus aplicaciones, con el logo al día.");
     }
 
     private void di(String t) { estado.setText(t); }
@@ -147,55 +117,28 @@ public class Logos extends Activity {
     private void actualiza() {
         if (ocupado) return;
         ocupado = true;
-        boton.pon("Actualizando…", 60);
+        boton.pon("Buscando…", 60);
         gira();
         new Thread(() -> {
             String dice;
+            boolean nueva = false;
             try {
-                List<String> cambiadas = Catalogo.actualiza(this);
-                dice = cambiadas.isEmpty() ? "Ya estaban todos al día." : "Al día: " + String.join(", ", cambiadas) + ".";
+                nueva = Catalogo.hayNueva(this);
+                dice = nueva ? "Hay logos nuevos. Abra la descarga e instálela encima: no se borra nada."
+                        : "Ya están todos al día.";
             } catch (java.net.UnknownHostException e) {
                 dice = "No hay conexión a internet. No ha cambiado nada.";
             } catch (Exception e) {
-                dice = "No se ha podido actualizar (" + e.getMessage() + "). No ha cambiado nada.";
+                dice = "No se ha podido comprobar (" + e.getMessage() + "). No ha cambiado nada.";
             }
             String fin = dice;
+            boolean descarga = nueva;
             runOnUiThread(() -> {
                 di(fin);
-                pinta();
                 reposo();
+                if (descarga) startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(Catalogo.APK)).setPackage("com.android.chrome"));
             });
         }).start();
-    }
-
-    private List<Catalogo.App> faltan() {
-        List<Catalogo.App> r = Catalogo.todas(this);
-        List<String> puestas = Catalogo.puestas(this);
-        r.removeIf(a -> puestas.contains(a.id));
-        return r;
-    }
-
-    private void sigue() {
-        if (poniendo) pon();
-    }
-
-    /** De uno en uno, porque Android pide confirmar cada acceso. */
-    private void pon() {
-        poniendo = false;
-        reposo();
-        ShortcutManager inicio = getSystemService(ShortcutManager.class);
-        List<Catalogo.App> faltan = faltan();
-        if (faltan.isEmpty()) {
-            di("Todos están en la pantalla de inicio.");
-            return;
-        }
-        if (!inicio.isRequestPinShortcutSupported()) {
-            di("Esta pantalla de inicio no admite accesos puestos por una aplicación.");
-            return;
-        }
-        PendingIntent aviso = PendingIntent.getBroadcast(this, 1, new Intent(COLOCADO).setPackage(getPackageName()),
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        inicio.requestPinShortcut(Catalogo.acceso(this, faltan.get(0)), aviso.getIntentSender());
     }
 
     private List<Catalogo.App> pinta() {
@@ -235,7 +178,7 @@ public class Logos extends Activity {
         t.setGravity(Gravity.CENTER);
         t.setPadding(0, dp(6), 0, 0);
         l.addView(t);
-        l.setOnClickListener(v -> startActivity(Catalogo.abre(this, a.actividad, a.url, a.barra)));
+        l.setOnClickListener(v -> startActivity(Catalogo.abre(this, a.actividad)));
         return l;
     }
 
@@ -276,7 +219,7 @@ public class Logos extends Activity {
         }
     }
 
-    /** El botón se va llenando mientras descarga. */
+    /** El botón se llena a medias mientras busca. */
     private static final class Boton extends View {
         private final Paint fondo = new Paint(Paint.ANTI_ALIAS_FLAG), letra = new Paint(Paint.ANTI_ALIAS_FLAG);
         private String texto = "";

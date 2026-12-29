@@ -40,18 +40,12 @@ public abstract class Web extends Activity {
         try {
             Bundle datos = getPackageManager().getActivityInfo(
                     new ComponentName(this, getClass()), PackageManager.GET_META_DATA).metaData;
-            String url = datos != null ? datos.getString("url") : null;
-            int barra = datos != null ? getColor(datos.getInt("barra")) : getIntent().getIntExtra("barra", 0xFF101418);
-            if (url == null) url = String.valueOf(getIntent().getData());
-            if (!url.startsWith(Catalogo.SITIO)) {
-                finish();
-                return;
-            }
-            Catalogo.siToca(this);
+            String url = datos.getString("url");
+            int barra = getColor(datos.getInt("barra"));
             TrustedWebActivityIntentBuilder web = new TrustedWebActivityIntentBuilder(Uri.parse(url))
                     .setDefaultColorSchemeParams(new CustomTabColorSchemeParams.Builder()
                             .setToolbarColor(barra).setNavigationBarColor(barra).build());
-            String comparte = datos != null ? datos.getString("comparte") : null;
+            String comparte = datos.getString("comparte");
             if (compartido && comparte != null) {
                 ShareData contenido = SharingUtils.retrieveShareDataFromIntent(getIntent());
                 if (contenido != null) web.setShareParams(SharingUtils.parseShareTargetJson(comparte), contenido);

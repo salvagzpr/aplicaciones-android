@@ -75,7 +75,8 @@ for app in datos["aplicaciones"]:
         extra += '\n      <intent-filter><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/>' + "".join(f'<data android:mimeType="{t}"/>' for t in dict.fromkeys(tipos)) + "</intent-filter>"
     actividades.append(f'''    <activity android:name=".apps.{clase}" android:label={quoteattr(nombre)} android:icon="@mipmap/{ident}" android:theme="@style/{ident}" android:taskAffinity="io.github.salvagzpr.logos.{ident}" android:exported="true">
       <meta-data android:name="url" android:value="{url}"/>
-      <meta-data android:name="barra" android:resource="@color/{ident}_barra"/>{extra}
+      <meta-data android:name="barra" android:resource="@color/{ident}_barra"/>
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>{extra}
     </activity>''')
 
 icono("logos", Image.open(AQUI / "logo.png"))
