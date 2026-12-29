@@ -17,7 +17,12 @@ def arbol():
     return []
 def toca(t, veces=8, exacto=True):
     for _ in range(veces):
-        for n in arbol():
+        nodos = arbol()
+        if any("isn't responding" in (n.get("text") or "") for n in nodos):  # se atasca el móvil virtual, no la aplicación
+            for n in nodos:
+                if n.get("text") == "Wait": a = list(map(int, re.findall(r"\d+", n.get("bounds")))); sh(f"input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}")
+            time.sleep(4); nodos = arbol()
+        for n in nodos:
             v = (n.get("text"), n.get("content-desc"))
             if t in v or (not exacto and any(t in x for x in v if x)):
                 a = list(map(int, re.findall(r"\d+", n.get("bounds")))); sh(f"input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}"); time.sleep(2); return True

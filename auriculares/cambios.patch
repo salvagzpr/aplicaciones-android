@@ -29,6 +29,38 @@ index f8e935a..9076f6d 100644
          set = { preferences.edit { putBoolean(PREFERENCE_DYNAMIC_COLOR, it) } },
      )
  
+diff --git a/android/app/src/main/java/com/oppzippy/openscq30/ui/OpenSCQ30Root.kt b/android/app/src/main/java/com/oppzippy/openscq30/ui/OpenSCQ30Root.kt
+index ed1f3ee..66e2475 100644
+--- a/android/app/src/main/java/com/oppzippy/openscq30/ui/OpenSCQ30Root.kt
++++ b/android/app/src/main/java/com/oppzippy/openscq30/ui/OpenSCQ30Root.kt
+@@ -9,8 +9,12 @@ import androidx.compose.animation.slideInHorizontally
+ import androidx.compose.animation.slideOutHorizontally
+ import androidx.compose.animation.togetherWith
+ import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.WindowInsets
++import androidx.compose.foundation.layout.WindowInsetsSides
+ import androidx.compose.foundation.layout.fillMaxSize
+-import androidx.compose.foundation.layout.safeDrawingPadding
++import androidx.compose.foundation.layout.only
++import androidx.compose.foundation.layout.safeDrawing
++import androidx.compose.foundation.layout.windowInsetsPadding
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Surface
+ import androidx.compose.runtime.Composable
+@@ -39,7 +43,12 @@ fun OpenSCQ30Root(viewModel: OpenSCQ30RootViewModel = hiltViewModel()) {
+             modifier = Modifier.fillMaxSize(),
+             color = MaterialTheme.colorScheme.background,
+         ) {
+-            Box(Modifier.safeDrawingPadding()) {
++            // each screen's top bar paints up to the edge of the display and leaves room for the clock by itself
++            Box(
++                Modifier.windowInsetsPadding(
++                    WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
++                ),
++            ) {
+                 if (viewModel.version2BreakingChangesMessage.shouldShow.collectAsState(false).value) {
+                     WhatsNew(
+                         messageHtml = stringResource(R.string.version_2_breaking_changes),
 diff --git a/android/app/src/main/java/com/oppzippy/openscq30/ui/deviceselection/components/DeviceCard.kt b/android/app/src/main/java/com/oppzippy/openscq30/ui/deviceselection/components/DeviceCard.kt
 index 508cfd9..cd44581 100644
 --- a/android/app/src/main/java/com/oppzippy/openscq30/ui/deviceselection/components/DeviceCard.kt
