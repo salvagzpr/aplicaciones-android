@@ -49,7 +49,7 @@ if cual == "auriculares":
 elif cual == "instalacion":
     # el mismo camino que en un móvil de verdad: abrir el enlace en Chrome, descargar e instalar
     sh("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line"); sh("am set-debug-app --persistent com.android.chrome")
-    time.sleep(20)
+    sh("pm grant com.android.chrome android.permission.POST_NOTIFICATIONS"); time.sleep(20)
     for app in ("logos", "auriculares"):
         sh(f"am start -a android.intent.action.VIEW -d https://github.com/salvagzpr/aplicaciones-android/releases/download/{app}/{app}.apk com.android.chrome"); time.sleep(12); foto(f"{app}-1-enlace")
         for t in ("Download anyway", "Keep", "Download"): toca(t, 1)
