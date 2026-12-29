@@ -1,0 +1,30 @@
+name: prueba-auriculares
+# Repite las capturas con la última compilación buena, sin volver a compilar.
+on:
+  push: {branches: [main], paths: ['herramientas/pantallas.py', '.github/workflows/prueba-auriculares.yml']}
+  workflow_dispatch: {}
+permissions: {contents: write, actions: read}
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env: {GH_TOKEN: '${{ github.token }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for r in $(gh run list -w auriculares.yml -L 15 --json databaseId -q '.[].databaseId'); do gh run download "$r" -n apk-x86_64 -D /tmp/apk && break; done
+          mkdir -p /tmp/pruebas; ls -la /tmp/apk
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        continue-on-error: true
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -change-locale es-ES
+          script: |
+            adb install /tmp/apk/auriculares-x86_64.apk
+            python3 herramientas/pantallas.py auriculares /tmp/pruebas 2>&1 | tee /tmp/pruebas/auriculares-recorrido.txt
+      - env: {TOKEN: '${{ github.token }}'}
+        run: bash herramientas/guarda_pruebas.sh auriculares
