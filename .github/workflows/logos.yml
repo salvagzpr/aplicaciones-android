@@ -44,9 +44,7 @@ jobs:
           arch: x86_64
           profile: pixel_7
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -change-locale es-ES
-          script: |
-            adb install /tmp/logos.apk
-            python3 herramientas/pantallas.py logos /tmp/pruebas 2>&1 | tee /tmp/pruebas/logos-recorrido.txt
+          script: bash herramientas/prueba.sh logos /tmp/logos.apk
       - name: Guardar las pruebas
         if: always() && steps.lee.outputs.cambia == 'si'
         env: {TOKEN: "${{ github.token }}"}

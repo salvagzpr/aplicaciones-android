@@ -1,7 +1,7 @@
 name: prueba-auriculares
 # Repite las capturas con la última compilación buena, sin volver a compilar.
 on:
-  push: {branches: [main], paths: ['herramientas/pantallas.py', '.github/workflows/prueba-auriculares.yml']}
+  push: {branches: [main], paths: ['herramientas/pantallas.py', 'herramientas/prueba.sh', '.github/workflows/prueba-auriculares.yml']}
   workflow_dispatch: {}
 permissions: {contents: write, actions: read}
 jobs:
@@ -23,8 +23,6 @@ jobs:
           arch: x86_64
           profile: pixel_7
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -change-locale es-ES
-          script: |
-            adb install /tmp/apk/auriculares-x86_64.apk
-            python3 herramientas/pantallas.py auriculares /tmp/pruebas 2>&1 | tee /tmp/pruebas/auriculares-recorrido.txt
+          script: bash herramientas/prueba.sh auriculares /tmp/apk/auriculares-x86_64.apk
       - env: {TOKEN: '${{ github.token }}'}
         run: bash herramientas/guarda_pruebas.sh auriculares

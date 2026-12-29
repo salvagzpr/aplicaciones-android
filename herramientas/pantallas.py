@@ -20,12 +20,13 @@ def toca(t, veces=8, exacto=True):
                 a = list(map(int, re.findall(r"\d+", n.get("bounds")))); sh(f"input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}"); time.sleep(2); return True
         time.sleep(2)
     print("NO ENCONTRADO:", t, [n.get("text") or n.get("content-desc") for n in arbol() if n.get("text") or n.get("content-desc")]); foto("fallo-" + re.sub(r"\W", "", t)); return False
+def abre(c): return sh(f"am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -f 0x10200000 -n {c}")  # como lo hace la pantalla de inicio
 def baja(n=1):
     for _ in range(n): sh("input swipe 540 1700 540 600 500"); time.sleep(1)
 for e in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"): sh(f"settings put global {e} 0")
 adb("logcat", "-c")
 if cual == "auriculares":
-    print(sh("pm list packages | grep salvagzpr")); print(sh("am start -W -n io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity")); time.sleep(8); foto("00-inicio")
+    print(sh("pm list packages | grep salvagzpr")); print(abre("io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity")); time.sleep(8); foto("00-inicio")
     for permiso in ("Permitir", "Allow"): toca(permiso, 1)
     toca("Agregar"); toca("Buscar", 2, False) or sh("input tap 540 400"); sh("input text P31i"); time.sleep(3)
     toca("SoundcoreD1202"); toca("Modo demostración"); toca("Soundcore P31i", exacto=True); time.sleep(3); foto("01-lista")
@@ -38,13 +39,13 @@ if cual == "auriculares":
 else:
     # Chrome recién instalado enseña su bienvenida: se salta para ver la aplicación
     sh("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line"); sh("am set-debug-app --persistent com.android.chrome")
-    sh("am start -n io.github.salvagzpr.logos/.Logos"); time.sleep(5); foto("01-portada"); baja(); foto("02-abajo")
+    abre("io.github.salvagzpr.logos/.Logos"); time.sleep(5); foto("01-portada"); baja(); foto("02-abajo")
     toca("Actualizar logos"); foto("03-permiso"); sh("input keyevent BACK"); time.sleep(1)
-    sh("appops set io.github.salvagzpr.logos REQUEST_INSTALL_PACKAGES allow"); sh("am start -n io.github.salvagzpr.logos/.Logos"); time.sleep(12); foto("04-comprobado")
+    sh("appops set io.github.salvagzpr.logos REQUEST_INSTALL_PACKAGES allow"); abre("io.github.salvagzpr.logos/.Logos"); time.sleep(12); foto("04-comprobado")
     print(sh("cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER | grep salvagzpr"))
-    sh("am start -n io.github.salvagzpr.logos/.apps.Piano"); time.sleep(12); foto("05-piano"); print(sh("dumpsys activity activities | grep -E 'topResumed|affinity=.*salvagzpr' | sort -u | head"))
-    sh("input keyevent HOME"); sh("am start -n io.github.salvagzpr.logos/.apps.Garaje"); time.sleep(12); foto("06-garaje")
+    abre("io.github.salvagzpr.logos/.apps.Piano"); time.sleep(12); foto("05-piano"); print(sh("dumpsys activity activities | grep -E 'topResumed|affinity=.*salvagzpr' | sort -u | head"))
+    sh("input keyevent HOME"); abre("io.github.salvagzpr.logos/.apps.Garaje"); time.sleep(12); foto("06-garaje")
     sh("input keyevent HOME"); time.sleep(1); sh("input swipe 540 2000 540 500 300"); time.sleep(3); foto("07-cajon")
-    sh("input keyevent HOME"); sh("am start -n io.github.salvagzpr.logos/.apps.Piano"); time.sleep(3); foto("08-vuelta-a-piano"); print(sh("dumpsys activity recents | grep -E 'affinity=|Recent #' | head -8"))
+    sh("input keyevent HOME"); abre("io.github.salvagzpr.logos/.apps.Piano"); time.sleep(6); foto("08-vuelta-a-piano"); print(sh("dumpsys activity recents | grep -E 'affinity=|Recent #' | head -8"))
 open(f"{destino}/{cual}-registro.txt", "w").write("\n".join(l for l in adb("logcat", "-d").stdout.decode(errors="replace").split("\n") if "salvagzpr" in l or "AndroidRuntime" in l or "openscq30" in l)[-60000:])
 errores = adb("logcat", "-d", "-b", "crash").stdout.decode(errors="replace"); open(f"{destino}/{cual}-errores.txt", "w").write(errores); print(errores[:3000])
