@@ -1,0 +1,46 @@
+"""Recorre una aplicación en un móvil virtual y guarda capturas. Uso: pantallas.py logos|auriculares carpeta"""
+import re, subprocess, sys, time, xml.etree.ElementTree as E
+cual, destino = sys.argv[1:]
+def adb(*a, **k): return subprocess.run(["adb", *a], capture_output=True, timeout=90, **k)
+def sh(o): return adb("shell", o).stdout.decode(errors="replace")
+def foto(n):
+    time.sleep(1.5); open(f"{destino}/{cual}-{n}.png", "wb").write(adb("exec-out", "screencap", "-p").stdout); print("foto", n)
+def arbol():
+    for _ in range(6):
+        sh("uiautomator dump /sdcard/v.xml")
+        t = sh("cat /sdcard/v.xml")
+        if "<hierarchy" in t: return list(E.fromstring(t[t.index("<hierarchy"):]).iter("node"))
+        time.sleep(2)
+    return []
+def toca(t, veces=8, exacto=True):
+    for _ in range(veces):
+        for n in arbol():
+            v = (n.get("text"), n.get("content-desc"))
+            if t in v or (not exacto and any(t in x for x in v if x)):
+                a = list(map(int, re.findall(r"\d+", n.get("bounds")))); sh(f"input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}"); time.sleep(2); return True
+        time.sleep(2)
+    print("NO ENCONTRADO:", t, [n.get("text") or n.get("content-desc") for n in arbol() if n.get("text") or n.get("content-desc")]); foto("fallo-" + re.sub(r"\W", "", t)); return False
+def baja(n=1):
+    for _ in range(n): sh("input swipe 540 1700 540 600 500"); time.sleep(1)
+for e in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"): sh(f"settings put global {e} 0")
+adb("logcat", "-c")
+if cual == "auriculares":
+    sh("monkey -p io.github.salvagzpr.auriculares 1"); time.sleep(8); foto("00-inicio")
+    for permiso in ("Permitir", "Allow"): toca(permiso, 1)
+    toca("Agregar"); toca("Buscar", 2, False) or sh("input tap 540 400"); sh("input text P31i"); time.sleep(3)
+    toca("SoundcoreD1202"); toca("Modo demostración"); toca("Soundcore P31i", exacto=True); time.sleep(3); foto("01-lista")
+    toca("Toque para conectar"); time.sleep(6); foto("02-portada")
+    toca("Cancelar ruido"); foto("03-cancelar"); toca("Oír entorno"); foto("04-entorno"); baja(); foto("05-abajo"); baja(2); foto("06-final")
+    sh("input swipe 540 600 540 1900 300"); sh("input swipe 540 600 540 1900 300"); time.sleep(1); toca("Ecualizador", exacto=False); foto("07-ecualizador")
+    toca("Personalizado"); foto("08-ecualizador-propio"); baja(); foto("09-ecualizador-abajo"); sh("input keyevent BACK"); time.sleep(2)
+    toca("Controles táctiles"); foto("10-controles"); sh("input keyevent BACK"); time.sleep(2)
+    sh("cmd uimode night yes"); time.sleep(4); foto("11-oscuro"); baja(); foto("12-oscuro-abajo")
+else:
+    sh("am start -n io.github.salvagzpr.logos/.Logos"); time.sleep(5); foto("01-portada"); baja(); foto("02-abajo")
+    toca("Actualizar logos"); foto("03-permiso"); sh("input keyevent BACK"); time.sleep(1)
+    sh("appops set io.github.salvagzpr.logos REQUEST_INSTALL_PACKAGES allow"); sh("am start -n io.github.salvagzpr.logos/.Logos"); time.sleep(12); foto("04-comprobado")
+    print(sh("cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER | grep salvagzpr"))
+    sh("am start -n io.github.salvagzpr.logos/.apps.Piano"); time.sleep(12); foto("05-piano"); print(sh("dumpsys activity activities | grep -E 'topResumed|affinity=.*salvagzpr' | sort -u | head"))
+    sh("input keyevent HOME"); sh("am start -n io.github.salvagzpr.logos/.apps.Garaje"); time.sleep(12); foto("06-garaje")
+    sh("input keyevent HOME"); time.sleep(1); sh("input swipe 540 2000 540 500 300"); time.sleep(3); foto("07-cajon")
+errores = adb("logcat", "-d", "-b", "crash").stdout.decode(errors="replace"); open(f"{destino}/{cual}-errores.txt", "w").write(errores); print(errores[:3000])

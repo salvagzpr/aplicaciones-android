@@ -1,0 +1,16 @@
+{
+  "sitio": "https://salvagzpr.github.io/",
+  "aplicaciones": [
+    {"repo": "mis-aplicaciones"},
+    {"repo": "periodico"},
+    {"repo": "cosas-sueltas"},
+    {"repo": "piano"},
+    {"repo": "linea-de-frances"},
+    {"repo": "app-finanzas"},
+    {"repo": "garaje"},
+    {"repo": "sitios-y-recetas"},
+    {"repo": "estaria-bien"},
+    {"repo": "cuaderno-especies"},
+    {"repo": "inspiracion-app"}
+  ]
+}

@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+def numero = (System.getenv('NUMERO') ?: '1').toInteger()
+android {
+    namespace 'io.github.salvagzpr.logos'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.salvagzpr.logos'
+        minSdk 31
+        targetSdk 36
+        versionCode numero
+        versionName "$numero"
+    }
+    buildTypes { release { minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0' }

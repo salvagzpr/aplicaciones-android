@@ -1,0 +1,1640 @@
+diff --git a/android/app/build.gradle.kts b/android/app/build.gradle.kts
+index 5ca1fe3..560b462 100644
+--- a/android/app/build.gradle.kts
++++ b/android/app/build.gradle.kts
+@@ -48,10 +48,11 @@ android {
+     buildToolsVersion = "37.0.0"
+ 
+     defaultConfig {
+-        applicationId = "com.oppzippy.openscq30"
++        applicationId = "io.github.salvagzpr.auriculares"
++        providers.environmentVariable("NUMERO").orNull?.let { versionNameSuffix = "-s$it" }
+         minSdk = 26
+         targetSdk = 37
+-        versionCode = 1029
++        versionCode = 1029000 + (providers.environmentVariable("NUMERO").orNull?.toInt() ?: 0)
+         versionName = "2.13.0"
+ 
+         testInstrumentationRunner = "com.oppzippy.openscq30.HiltTestRunner"
+diff --git a/android/app/src/main/java/com/oppzippy/openscq30/features/preferences/Preferences.kt b/android/app/src/main/java/com/oppzippy/openscq30/features/preferences/Preferences.kt
+index f8e935a..9076f6d 100644
+--- a/android/app/src/main/java/com/oppzippy/openscq30/features/preferences/Preferences.kt
++++ b/android/app/src/main/java/com/oppzippy/openscq30/features/preferences/Preferences.kt
+@@ -55,7 +55,7 @@ class Preferences @Inject constructor(@ApplicationContext context: Context) {
+         },
+     )
+     private val dynamicColorPreference = Preference(
+-        get = { preferences.getBoolean(PREFERENCE_DYNAMIC_COLOR, true) },
++        get = { preferences.getBoolean(PREFERENCE_DYNAMIC_COLOR, false) },
+         set = { preferences.edit { putBoolean(PREFERENCE_DYNAMIC_COLOR, it) } },
+     )
+ 
+diff --git a/android/app/src/main/java/com/oppzippy/openscq30/ui/deviceselection/components/DeviceCard.kt b/android/app/src/main/java/com/oppzippy/openscq30/ui/deviceselection/components/DeviceCard.kt
+index 508cfd9..cd44581 100644
+--- a/android/app/src/main/java/com/oppzippy/openscq30/ui/deviceselection/components/DeviceCard.kt
++++ b/android/app/src/main/java/com/oppzippy/openscq30/ui/deviceselection/components/DeviceCard.kt
+@@ -18,18 +18,26 @@ import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.material3.Card
+ import androidx.compose.material3.CardDefaults
+ import androidx.compose.material3.Icon
++import androidx.compose.material3.LocalContentColor
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
++import androidx.compose.runtime.CompositionLocalProvider
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.clip
++import androidx.compose.ui.graphics.Brush
++import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.res.painterResource
+ import androidx.compose.ui.res.stringResource
++import androidx.compose.ui.text.font.FontWeight
+ import androidx.compose.ui.tooling.preview.Preview
+ import androidx.compose.ui.unit.dp
++import androidx.compose.ui.unit.sp
+ import com.oppzippy.openscq30.R
+ import com.oppzippy.openscq30.ui.theme.OpenSCQ30Theme
++import com.oppzippy.openscq30.ui.utils.Buds
++import com.oppzippy.openscq30.ui.utils.Rings
+ 
+ @Composable
+ fun ConnectToDeviceCard(
+@@ -39,18 +47,27 @@ fun ConnectToDeviceCard(
+     macAddress: String,
+     isDemo: Boolean,
+ ) {
+-    DeviceCardContainer(
+-        modifier,
+-        icon = { DeviceModelIcon(Modifier.size(50.dp), model) },
+-    ) {
+-        Text(name)
+-        Spacer(Modifier.height(4.dp))
+-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+-            Text(macAddress)
+-            if (isDemo) {
+-                Text(text = stringResource(R.string.demo))
++    val card = Modifier
++        .fillMaxWidth()
++        .clip(RoundedCornerShape(28.dp))
++        .background(Brush.linearGradient(listOf(Color(0xFF0B0E15), Color(0xFF14305F), Color(0xFF2E7DFF))))
++    Column(card.then(modifier).padding(bottom = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
++        if (isEarbuds(model)) {
++            Buds(Modifier.fillMaxWidth().height(190.dp), Color(0xFF4E95FF), Rings.Out)
++        } else {
++            CompositionLocalProvider(LocalContentColor provides Color.White) {
++                DeviceModelIcon(Modifier.padding(32.dp).size(96.dp), model)
+             }
+         }
++        Text(name, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
++        Spacer(Modifier.height(4.dp))
++        Text(stringResource(R.string.home_tap_to_connect), color = Color.White)
++        Spacer(Modifier.height(4.dp))
++        Text(
++            if (isDemo) "$macAddress · ${stringResource(R.string.demo)}" else macAddress,
++            color = Color.White.copy(alpha = 0.75f),
++            fontSize = 12.sp,
++        )
+     }
+ }
+ 
+@@ -117,6 +134,8 @@ private fun DeviceCardContainer(
+     }
+ }
+ 
++private fun isEarbuds(model: String) = model.startsWith("SoundcoreA39") || model.startsWith("SoundcoreD1202")
++
+ @Composable
+ private fun DeviceModelIcon(modifier: Modifier, model: String) {
+     // TODO lint that checks DeviceModel rust enum and ensures all variants are listed here
+@@ -146,6 +165,7 @@ private fun DeviceModelIcon(modifier: Modifier, model: String) {
+         "SoundcoreA3951" -> EarbudsIcon(modifier)
+         "SoundcoreA3955" -> EarbudsIcon(modifier)
+         "SoundcoreA3959" -> EarbudsIcon(modifier)
++        "SoundcoreD1202" -> EarbudsIcon(modifier)
+         "SoundcoreDevelopment" -> HeadphonesIcon(modifier)
+         else -> HeadphonesIcon(modifier)
+     }
+diff --git a/android/app/src/main/java/com/oppzippy/openscq30/ui/devicesettings/DeviceSettingsScreen.kt b/android/app/src/main/java/com/oppzippy/openscq30/ui/devicesettings/DeviceSettingsScreen.kt
+index 19da505..384f45a 100644
+--- a/android/app/src/main/java/com/oppzippy/openscq30/ui/devicesettings/DeviceSettingsScreen.kt
++++ b/android/app/src/main/java/com/oppzippy/openscq30/ui/devicesettings/DeviceSettingsScreen.kt
+@@ -11,10 +11,12 @@ import androidx.compose.material3.IconButton
+ import androidx.compose.material3.Scaffold
+ import androidx.compose.material3.Text
+ import androidx.compose.material3.TopAppBar
++import androidx.compose.material3.TopAppBarDefaults
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.collectAsState
+ import androidx.compose.runtime.getValue
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.res.painterResource
+ import androidx.compose.ui.res.stringResource
+ import androidx.compose.ui.unit.dp
+@@ -31,9 +33,9 @@ import com.oppzippy.openscq30.lib.bindings.translateDeviceModel
+ import com.oppzippy.openscq30.lib.wrapper.QuickPreset
+ import com.oppzippy.openscq30.lib.wrapper.Setting
+ import com.oppzippy.openscq30.lib.wrapper.Value
+-import com.oppzippy.openscq30.ui.devicesettings.screens.CategorySelectionScreen
+ import com.oppzippy.openscq30.ui.devicesettings.screens.Disconnected
+ import com.oppzippy.openscq30.ui.devicesettings.screens.EditQuickPresetPage
++import com.oppzippy.openscq30.ui.devicesettings.screens.HomeScreen
+ import com.oppzippy.openscq30.ui.devicesettings.screens.MigrateLegacyEqualizerProfilesScreen
+ import com.oppzippy.openscq30.ui.devicesettings.screens.QuickPresetsScreen
+ import com.oppzippy.openscq30.ui.devicesettings.screens.SettingCategoryScreen
+@@ -131,9 +133,21 @@ private fun DeviceSettingsNavigationScreen(
+     }
+ 
+     val navController = rememberNavController()
++    val currentEntry = navController.currentBackStackEntryAsState().value
++    val isHome = currentEntry == null ||
++        currentEntry.destination.route == Screen.ScreenSelection::class.qualifiedName
+     Scaffold(
+         topBar = {
+             TopAppBar(
++                colors = if (isHome) {
++                    TopAppBarDefaults.topAppBarColors(
++                        containerColor = Color(0xFF0B0E15),
++                        titleContentColor = Color.White,
++                        navigationIconContentColor = Color.White,
++                    )
++                } else {
++                    TopAppBarDefaults.topAppBarColors()
++                },
+                 title = {
+                     val backStackEntry = navController.currentBackStackEntryAsState().value
+                     if (backStackEntry != null) {
+@@ -177,7 +191,7 @@ private fun DeviceSettingsNavigationScreen(
+             startDestination = Screen.ScreenSelection,
+             modifier = Modifier
+                 .padding(innerPadding)
+-                .padding(horizontal = 8.dp),
++                .padding(horizontal = if (isHome) 0.dp else 8.dp),
+             enterTransition = {
+                 slideInHorizontally { width -> width / 2 } + fadeIn()
+             },
+@@ -192,7 +206,10 @@ private fun DeviceSettingsNavigationScreen(
+             },
+         ) {
+             composable<Screen.ScreenSelection> {
+-                CategorySelectionScreen(
++                val settings by allSettingsFlow.collectAsState(emptyList())
++                HomeScreen(
++                    settings = settings,
++                    setSettings = setSettingValues,
+                     screens = listedScreens,
+                     onNavigation = { screen ->
+                         navController.navigate(screen) {
+diff --git a/android/app/src/main/java/com/oppzippy/openscq30/ui/devicesettings/composables/Equalizer.kt b/android/app/src/main/java/com/oppzippy/openscq30/ui/devicesettings/composables/Equalizer.kt
+index 41697f3..d98b870 100644
+--- a/android/app/src/main/java/com/oppzippy/openscq30/ui/devicesettings/composables/Equalizer.kt
++++ b/android/app/src/main/java/com/oppzippy/openscq30/ui/devicesettings/composables/Equalizer.kt
+@@ -1,38 +1,47 @@
+ package com.oppzippy.openscq30.ui.devicesettings.composables
+ 
+-import androidx.compose.foundation.background
++import androidx.compose.foundation.Canvas
++import androidx.compose.foundation.gestures.detectTapGestures
++import androidx.compose.foundation.gestures.detectVerticalDragGestures
+ import androidx.compose.foundation.layout.Arrangement
+ import androidx.compose.foundation.layout.Column
+ import androidx.compose.foundation.layout.Row
+-import androidx.compose.foundation.layout.padding
+-import androidx.compose.foundation.layout.width
+-import androidx.compose.foundation.shape.RoundedCornerShape
+-import androidx.compose.foundation.text.BasicTextField
+-import androidx.compose.foundation.text.KeyboardOptions
++import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.height
++import androidx.compose.material3.FilledTonalIconButton
++import androidx.compose.material3.Icon
+ import androidx.compose.material3.MaterialTheme
+-import androidx.compose.material3.Slider
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.getValue
+-import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.mutableIntStateOf
+ import androidx.compose.runtime.remember
++import androidx.compose.runtime.rememberUpdatedState
+ import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+-import androidx.compose.ui.draw.clip
+-import androidx.compose.ui.graphics.SolidColor
++import androidx.compose.ui.geometry.Offset
++import androidx.compose.ui.geometry.Size
++import androidx.compose.ui.geometry.CornerRadius
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.input.pointer.pointerInput
+ import androidx.compose.ui.platform.testTag
++import androidx.compose.ui.res.painterResource
+ import androidx.compose.ui.res.stringResource
+-import androidx.compose.ui.text.input.KeyboardType
+-import androidx.compose.ui.tooling.preview.Preview
++import androidx.compose.ui.semantics.ProgressBarRangeInfo
++import androidx.compose.ui.semantics.contentDescription
++import androidx.compose.ui.semantics.progressBarRangeInfo
++import androidx.compose.ui.semantics.semantics
++import androidx.compose.ui.semantics.setProgress
++import androidx.compose.ui.text.font.FontWeight
+ import androidx.compose.ui.unit.dp
++import androidx.compose.ui.unit.sp
+ import com.oppzippy.openscq30.R
+-import com.oppzippy.openscq30.ui.theme.OpenSCQ30Theme
+ import com.oppzippy.openscq30.ui.utils.throttledState
+ import java.math.BigDecimal
+-import kotlin.math.pow
+ import kotlin.math.roundToInt
+ 
++/** Vertical faders. The buttons below move the chosen band one step at a time. */
+ @Composable
+ fun Equalizer(
+     bands: List<UShort>,
+@@ -42,163 +51,122 @@ fun Equalizer(
+     fractionDigits: Short,
+     onValueChange: (index: Int, value: Short) -> Unit,
+ ) {
+-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+-        bands.zip(values).forEachIndexed { index, (hz, value) ->
+-            EqualizerRow(
+-                hz = hz,
+-                value = value,
+-                minValue = minValue,
+-                maxValue = maxValue,
+-                fractionDigits = fractionDigits,
+-                onValueChange = {
+-                    onValueChange(index, it)
+-                },
+-            )
+-        }
+-    }
+-}
+-
+-private val removeSecondDecimalRegex = Regex("^([^.]*\\.[^.]*)\\..*$")
+-
+-@Composable
+-private fun EqualizerRow(
+-    hz: UShort,
+-    value: Short,
+-    minValue: Short,
+-    maxValue: Short,
+-    fractionDigits: Short,
+-    onValueChange: (Short) -> Unit,
+-) {
+-    val (displayedValue, setDisplayedValue) = throttledState(
+-        value,
+-        250,
+-        onValueChange = { onValueChange(it) },
+-    )
+-
+-    Column {
+-        if (hz < 1000u) {
+-            Text(stringResource(R.string.hz, hz.toInt()))
+-        } else {
+-            Text(
+-                stringResource(
+-                    R.string.khz,
+-                    BigDecimal(hz.toInt()).divide(BigDecimal(1000)).toString(),
+-                ),
+-            )
++    var chosen by remember { mutableIntStateOf(0) }
++    val index = chosen.coerceIn(0, (values.size - 1).coerceAtLeast(0))
++    fun shown(value: Short) = BigDecimal(value.toInt()).scaleByPowerOfTen(-fractionDigits).toPlainString()
++    Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
++        Row(Modifier.fillMaxWidth()) {
++            bands.zip(values).forEachIndexed { i, (hz, value) ->
++                Fader(
++                    modifier = Modifier.weight(1f),
++                    name = bandName(hz),
++                    shown = ::shown,
++                    value = value,
++                    min = minValue,
++                    max = maxValue,
++                    isChosen = i == index,
++                    onTouch = { chosen = i },
++                    onChange = { onValueChange(i, it) },
++                )
++            }
+         }
+-        Row(
+-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+-            verticalAlignment = Alignment.CenterVertically,
+-        ) {
+-            EqualizerSlider(
+-                modifier = Modifier.weight(1f),
+-                value = displayedValue,
+-                minValue = minValue,
+-                maxValue = maxValue,
+-                fractionDigits = fractionDigits,
+-                onValueChange = setDisplayedValue,
+-            )
+-            EqualizerTextInput(
+-                modifier = Modifier.width(56.dp),
+-                hz = hz,
+-                value = displayedValue,
+-                minValue = minValue,
+-                maxValue = maxValue,
+-                fractionDigits = fractionDigits,
+-                onValueChange = setDisplayedValue,
+-            )
++        if (values.isNotEmpty()) {
++            Row(
++                Modifier.fillMaxWidth(),
++                horizontalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterHorizontally),
++                verticalAlignment = Alignment.CenterVertically,
++            ) {
++                FilledTonalIconButton(
++                    enabled = values[index] > minValue,
++                    onClick = { onValueChange(index, (values[index] - 1).toShort()) },
++                ) { Icon(painterResource(R.drawable.remove_24px), stringResource(R.string.home_lower)) }
++                Column(horizontalAlignment = Alignment.CenterHorizontally) {
++                    Text("${shown(values[index])} dB", fontSize = 22.sp, fontWeight = FontWeight.Bold)
++                    val hz = bands[index].toInt()
++                    Text(
++                        if (hz < 1000) stringResource(R.string.hz, hz) else stringResource(R.string.khz, bandName(bands[index]).removeSuffix("k")),
++                        color = MaterialTheme.colorScheme.onSurfaceVariant,
++                    )
++                }
++                FilledTonalIconButton(
++                    enabled = values[index] < maxValue,
++                    onClick = { onValueChange(index, (values[index] + 1).toShort()) },
++                ) { Icon(painterResource(R.drawable.add_24px), stringResource(R.string.home_raise)) }
++            }
+         }
+     }
+ }
+ 
+-@Composable
+-private fun EqualizerTextInput(
+-    modifier: Modifier = Modifier,
+-    hz: UShort,
+-    value: Short,
+-    minValue: Short,
+-    maxValue: Short,
+-    fractionDigits: Short,
+-    onValueChange: (Short) -> Unit,
+-) {
+-    var text by remember(hz, value) {
+-        mutableStateOf(BigDecimal(value.toInt()).scaleByPowerOfTen(-fractionDigits).toString())
+-    }
+-    val matches = removeSecondDecimalRegex.matchEntire(text)
+-    val reformattedText = if (matches != null) {
+-        matches.groupValues[1]
+-    } else {
+-        text
+-    }
+-    BasicTextField(
+-        modifier = modifier
+-            .testTag("equalizerInput$hz")
+-            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+-            .padding(5.dp)
+-            .clip(RoundedCornerShape(2.dp)),
+-        textStyle = MaterialTheme.typography.bodyMedium.copy(
+-            color = MaterialTheme.colorScheme.onSurface,
+-        ),
+-        cursorBrush = SolidColor(MaterialTheme.colorScheme.onSurface),
+-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+-        singleLine = true,
+-        value = reformattedText,
+-        onValueChange = {
+-            text = it
+-            try {
+-                val newValue = BigDecimal(it).scaleByPowerOfTen(fractionDigits.toInt()).toShort()
+-                if (newValue in minValue..maxValue) {
+-                    onValueChange(newValue)
+-                }
+-            } catch (_: NumberFormatException) {
+-            }
+-        },
+-    )
++private fun bandName(hz: UShort): String = if (hz < 1000u) {
++    "$hz"
++} else {
++    BigDecimal(hz.toInt()).divide(BigDecimal(1000)).stripTrailingZeros().toPlainString() + "k"
+ }
+ 
+ @Composable
+-private fun EqualizerSlider(
+-    modifier: Modifier = Modifier,
++private fun Fader(
++    modifier: Modifier,
++    name: String,
++    shown: (Short) -> String,
+     value: Short,
+-    minValue: Short,
+-    maxValue: Short,
+-    fractionDigits: Short,
+-    onValueChange: (Short) -> Unit,
++    min: Short,
++    max: Short,
++    isChosen: Boolean,
++    onTouch: () -> Unit,
++    onChange: (Short) -> Unit,
+ ) {
+-    val divisor = 10f.pow(fractionDigits.toInt())
+-    Slider(
+-        modifier = modifier.testTag("equalizerSlider"),
+-        value = value.toFloat() / divisor,
+-        onValueChange = {
+-            onValueChange((it * divisor).roundToInt().toShort())
+-        },
+-        valueRange = (minValue.toFloat() / divisor)..(maxValue.toFloat() / divisor),
+-        // The min/max values are not included in the steps number
+-        steps = (maxValue - minValue) - 1,
+-    )
+-}
+-
+-@Preview(showBackground = true)
+-@Composable
+-private fun PreviewEqualizer() {
+-    val bands = listOf<UShort>(100u, 200u, 400u, 800u, 1600u, 3200u, 6400u, 12000u)
+-    var values by remember { mutableStateOf(listOf<Short>(0, 0, 0, 0, 0, 0, 0, 0)) }
+-    OpenSCQ30Theme {
+-        Equalizer(
+-            bands = bands,
+-            values = values,
+-            minValue = -120,
+-            maxValue = 135,
+-            fractionDigits = 1,
+-            onValueChange = { changedIndex, changedValue ->
+-                values = values.mapIndexed { index, value ->
+-                    if (index == changedIndex) {
+-                        changedValue
+-                    } else {
+-                        value
++    val (displayed, setDisplayed) = throttledState(value, 250, onValueChange = onChange)
++    val change by rememberUpdatedState(setDisplayed)
++    val touch by rememberUpdatedState(onTouch)
++    val span = (max - min).toFloat()
++    fun valueAt(y: Float, height: Float) = (max - (y / height).coerceIn(0f, 1f) * span).roundToInt().toShort()
++    val fill = if (isChosen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)
++    val track = MaterialTheme.colorScheme.surfaceContainerHighest
++    val thumb = if (isChosen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
++    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
++        Text(shown(displayed), fontSize = 11.sp, maxLines = 1, color = MaterialTheme.colorScheme.onSurfaceVariant)
++        Canvas(
++            Modifier
++                .fillMaxWidth()
++                .height(220.dp)
++                .testTag("equalizerSlider")
++                .semantics {
++                    contentDescription = "$name Hz"
++                    progressBarRangeInfo =
++                        ProgressBarRangeInfo(displayed.toFloat(), min.toFloat()..max.toFloat(), (max - min) - 1)
++                    setProgress {
++                        change(it.roundToInt().coerceIn(min.toInt(), max.toInt()).toShort())
++                        true
++                    }
++                }
++                .pointerInput(min, max) {
++                    detectTapGestures {
++                        touch()
++                        change(valueAt(it.y, size.height.toFloat()))
+                     }
+                 }
+-            },
++                .pointerInput(min, max) {
++                    detectVerticalDragGestures(onDragStart = { touch() }) { event, _ ->
++                        event.consume()
++                        change(valueAt(event.position.y, size.height.toFloat()))
++                    }
++                },
++        ) {
++            val width = 6.dp.toPx()
++            val x = size.width / 2
++            fun y(v: Float) = (max - v) / span * size.height
++            drawRoundRect(track, Offset(x - width / 2, 0f), Size(width, size.height), CornerRadius(width / 2))
++            val zero = y(0f.coerceIn(min.toFloat(), max.toFloat()))
++            val at = y(displayed.toFloat())
++            drawRect(fill, Offset(x - width / 2, minOf(zero, at)), Size(width, kotlin.math.abs(zero - at)))
++            drawCircle(thumb, 10.dp.toPx(), Offset(x, at.coerceIn(10.dp.toPx(), size.height - 10.dp.toPx())))
++            drawCircle(Color.White, 3.5.dp.toPx(), Offset(x, at.coerceIn(10.dp.toPx(), size.height - 10.dp.toPx())))
++        }
++        Text(
++            name,
++            fontSize = 12.sp,
++            maxLines = 1,
++            fontWeight = if (isChosen) FontWeight.Bold else FontWeight.Normal,
+         )
+     }
+ }
+diff --git a/android/app/src/main/java/com/oppzippy/openscq30/ui/devicesettings/screens/HomeScreen.kt b/android/app/src/main/java/com/oppzippy/openscq30/ui/devicesettings/screens/HomeScreen.kt
+new file mode 100644
+index 0000000..3840651
+--- /dev/null
++++ b/android/app/src/main/java/com/oppzippy/openscq30/ui/devicesettings/screens/HomeScreen.kt
+@@ -0,0 +1,563 @@
++package com.oppzippy.openscq30.ui.devicesettings.screens
++
++import android.app.Activity
++import android.content.Context
++import android.content.ContextWrapper
++import androidx.annotation.DrawableRes
++import androidx.compose.animation.AnimatedContent
++import androidx.compose.animation.animateColorAsState
++import androidx.compose.animation.core.animateFloatAsState
++import androidx.compose.animation.core.tween
++import androidx.compose.foundation.Canvas
++import androidx.compose.foundation.background
++import androidx.compose.foundation.clickable
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.RowScope
++import androidx.compose.foundation.layout.fillMaxSize
++import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.height
++import androidx.compose.foundation.layout.heightIn
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.layout.size
++import androidx.compose.foundation.rememberScrollState
++import androidx.compose.foundation.selection.selectable
++import androidx.compose.foundation.selection.selectableGroup
++import androidx.compose.foundation.selection.toggleable
++import androidx.compose.foundation.shape.RoundedCornerShape
++import androidx.compose.foundation.verticalScroll
++import androidx.compose.material3.HorizontalDivider
++import androidx.compose.material3.Icon
++import androidx.compose.material3.MaterialTheme
++import androidx.compose.material3.Switch
++import androidx.compose.material3.Text
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.DisposableEffect
++import androidx.compose.runtime.getValue
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.clip
++import androidx.compose.ui.geometry.Offset
++import androidx.compose.ui.geometry.Size
++import androidx.compose.ui.graphics.Brush
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.graphics.StrokeCap
++import androidx.compose.ui.graphics.drawscope.Stroke
++import androidx.compose.ui.graphics.luminance
++import androidx.compose.ui.platform.LocalView
++import androidx.compose.ui.res.painterResource
++import androidx.compose.ui.res.stringResource
++import androidx.compose.ui.semantics.Role
++import androidx.compose.ui.semantics.contentDescription
++import androidx.compose.ui.semantics.semantics
++import androidx.compose.ui.text.font.FontWeight
++import androidx.compose.ui.text.style.TextAlign
++import androidx.compose.ui.text.style.TextOverflow
++import androidx.compose.ui.unit.dp
++import androidx.compose.ui.unit.sp
++import androidx.core.view.WindowCompat
++import com.oppzippy.openscq30.R
++import com.oppzippy.openscq30.lib.bindings.translateSettingId
++import com.oppzippy.openscq30.lib.wrapper.Setting
++import com.oppzippy.openscq30.lib.wrapper.Value
++import com.oppzippy.openscq30.lib.wrapper.toValue
++import com.oppzippy.openscq30.ui.devicesettings.Screen
++import com.oppzippy.openscq30.ui.devicesettings.ScreenInfo
++import com.oppzippy.openscq30.ui.devicesettings.composables.ReadOnlyEqualizer
++import com.oppzippy.openscq30.ui.devicesettings.screens.categoryoverrides.fallbackPresetGradient
++import com.oppzippy.openscq30.ui.devicesettings.screens.categoryoverrides.presetGradients
++import com.oppzippy.openscq30.ui.utils.Buds
++import com.oppzippy.openscq30.ui.utils.Rings
++
++private val canceling = Color(0xFF2E7DFF)
++private val surroundings = Color(0xFF12B5A0)
++private val plain = Color(0xFF7C8AA5)
++
++private fun accentOf(mode: String?) = when (mode) {
++    "NoiseCanceling" -> canceling
++    "Transparency" -> surroundings
++    else -> plain
++}
++
++private tailrec fun Context.findActivity(): Activity? = when (this) {
++    is Activity -> this
++    is ContextWrapper -> baseContext.findActivity()
++    else -> null
++}
++
++private val shape = RoundedCornerShape(24.dp)
++
++/** Everything used daily on a single screen. Settings that a model lacks are simply not shown. */
++@Composable
++fun HomeScreen(
++    settings: List<Pair<String, Setting>>,
++    screens: List<ScreenInfo>,
++    setSettings: (List<Pair<String, Value>>) -> Unit,
++    onNavigation: (Screen) -> Unit,
++) {
++    val all = settings.toMap()
++    val mode = all["ambientSoundMode"] as? Setting.SelectSetting
++    val accent by animateColorAsState(accentOf(mode?.value), tween(600), label = "accent")
++    fun set(id: String, value: Value) = setSettings(listOf(id to value))
++    fun screen(category: String) =
++        screens.find { (it.baseRoute as? Screen.SettingsCategory)?.categoryId == category }?.baseRoute
++
++    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
++        Hero(all, mode?.value, accent)
++        Column(
++            Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 32.dp),
++            verticalArrangement = Arrangement.spacedBy(14.dp),
++        ) {
++            if (mode != null) Modes(all, mode, accent, ::set)
++            screen("equalizer")?.let { route -> EqualizerPanel(all) { onNavigation(route) } }
++            (all["spatialAudio"] as? Setting.ToggleSetting)?.let { spatial ->
++                Spatial(spatial, all["spatialAudioMode"] as? Setting.SelectSetting, ::set)
++            }
++            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
++                screen("buttonConfiguration")?.let {
++                    Tile(R.drawable.radio_button_checked_24px, stringResource(R.string.home_buttons), null) {
++                        onNavigation(it)
++                    }
++                }
++                Tile(R.drawable.bolt_24px, stringResource(R.string.home_presets), null) {
++                    onNavigation(Screen.QuickPresets)
++                }
++            }
++            val dual = screen("dualConnections")
++            val limit = screen("limitHighVolume")
++            if (dual != null || limit != null) {
++                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
++                    dual?.let {
++                        Tile(
++                            R.drawable.devices_other_24px,
++                            stringResource(R.string.home_connections),
++                            (all["dualConnections"] as? Setting.ToggleSetting)?.value,
++                        ) { onNavigation(it) }
++                    }
++                    limit?.let {
++                        Tile(
++                            R.drawable.volume_down_24px,
++                            stringResource(R.string.home_volume_limit),
++                            (all["limitHighVolume"] as? Setting.ToggleSetting)?.value,
++                        ) { onNavigation(it) }
++                    }
++                }
++            }
++            More(screens, onNavigation)
++        }
++    }
++}
++
++@Composable
++private fun Hero(all: Map<String, Setting>, mode: String?, accent: Color) {
++    // the top is always dark, so the clock and the battery of the phone have to be light here
++    val view = LocalView.current
++    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
++    DisposableEffect(view, isDark) {
++        val bars = view.context.findActivity()?.window?.let { WindowCompat.getInsetsController(it, view) }
++        bars?.isAppearanceLightStatusBars = false
++        onDispose { bars?.isAppearanceLightStatusBars = !isDark }
++    }
++    Column(
++        Modifier
++            .fillMaxWidth()
++            .background(
++                Brush.verticalGradient(listOf(Color(0xFF0B0E15), Color(0xFF121B30), accent.copy(alpha = 0.9f))),
++                RoundedCornerShape(bottomStart = 36.dp, bottomEnd = 36.dp),
++            )
++            .clip(RoundedCornerShape(bottomStart = 36.dp, bottomEnd = 36.dp)),
++        horizontalAlignment = Alignment.CenterHorizontally,
++    ) {
++        Buds(
++            Modifier.fillMaxWidth().height(210.dp),
++            accent,
++            when (mode) {
++                "NoiseCanceling" -> Rings.In
++                "Transparency" -> Rings.Out
++                else -> Rings.None
++            },
++        )
++        Row(
++            Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 22.dp, top = 4.dp),
++            horizontalArrangement = Arrangement.SpaceEvenly,
++        ) {
++            Battery(stringResource(R.string.home_left), all["batteryLevelLeft"], all["isChargingLeft"])
++            Battery(stringResource(R.string.home_case), all["caseBatteryLevel"], null)
++            Battery(stringResource(R.string.home_right), all["batteryLevelRight"], all["isChargingRight"])
++        }
++    }
++}
++
++/** Levels arrive as «7/10». */
++private fun levelOf(setting: Setting?): Float? {
++    val parts = (setting as? Setting.InformationSetting)?.value?.split("/") ?: return null
++    val level = parts.getOrNull(0)?.toFloatOrNull() ?: return null
++    val max = parts.getOrNull(1)?.toFloatOrNull() ?: return null
++    return if (max > 0f) (level / max).coerceIn(0f, 1f) else null
++}
++
++@Composable
++private fun Battery(name: String, level: Setting?, charging: Setting?) {
++    val value = levelOf(level) ?: return
++    val shown by animateFloatAsState(value, tween(700), label = "battery")
++    val isCharging = (charging as? Setting.InformationSetting)?.value.let { it == "true" || it == "Yes" }
++    val color = if (value <= 0.2f) Color(0xFFFF7B6E) else Color.White
++    val percentage = "${(value * 100).toInt()} %"
++    Column(
++        Modifier.semantics(mergeDescendants = true) { contentDescription = "$name, $percentage" },
++        horizontalAlignment = Alignment.CenterHorizontally,
++        verticalArrangement = Arrangement.spacedBy(6.dp),
++    ) {
++        Box(Modifier.size(62.dp), contentAlignment = Alignment.Center) {
++            Canvas(Modifier.fillMaxSize()) {
++                val width = 5.dp.toPx()
++                val box = Size(size.width - width, size.height - width)
++                val start = Offset(width / 2, width / 2)
++                drawArc(Color.White.copy(alpha = 0.22f), 0f, 360f, false, start, box, style = Stroke(width))
++                drawArc(color, -90f, 360f * shown, false, start, box, style = Stroke(width, cap = StrokeCap.Round))
++            }
++            if (isCharging) {
++                Icon(painterResource(R.drawable.bolt_24px), null, tint = Color.White)
++            } else {
++                Text("${(value * 100).toInt()}", color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.Bold)
++            }
++        }
++        Text(name, color = Color.White.copy(alpha = 0.88f), fontSize = 13.sp)
++    }
++}
++
++@Composable
++private fun Panel(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
++    Column(
++        modifier
++            .fillMaxWidth()
++            .clip(shape)
++            .background(MaterialTheme.colorScheme.surfaceContainerLow)
++            .padding(16.dp),
++        verticalArrangement = Arrangement.spacedBy(14.dp),
++    ) { content() }
++}
++
++@Composable
++private fun Modes(
++    all: Map<String, Setting>,
++    mode: Setting.SelectSetting,
++    accent: Color,
++    set: (String, Value) -> Unit,
++) {
++    // The usual order, whatever the model answers with. Unknown modes go last with their own name.
++    val order = listOf("NoiseCanceling", "Normal", "Transparency")
++    val options = mode.setting.options.zip(mode.setting.localizedOptions)
++        .sortedBy { (id, _) -> order.indexOf(id).let { if (it < 0) order.size else it } }
++    Panel {
++        Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
++            options.forEach { (id, localized) ->
++                ModeButton(
++                    icon = when (id) {
++                        "NoiseCanceling" -> R.drawable.modo_cancelar
++                        "Transparency" -> R.drawable.modo_entorno
++                        else -> R.drawable.modo_normal
++                    },
++                    text = when (id) {
++                        "NoiseCanceling" -> stringResource(R.string.home_noise_canceling)
++                        "Transparency" -> stringResource(R.string.home_transparency)
++                        "Normal" -> stringResource(R.string.home_normal)
++                        else -> localized
++                    },
++                    color = accentOf(id),
++                    selected = id == mode.value,
++                ) { set("ambientSoundMode", id.toValue()) }
++            }
++        }
++        AnimatedContent(mode.value, label = "mode options") { current ->
++            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
++                when (current) {
++                    "NoiseCanceling" -> {
++                        val kind = all["noiseCancelingMode"] as? Setting.SelectSetting
++                        kind?.let { Segments(it, accent) { id -> set("noiseCancelingMode", id.toValue()) } }
++                        if (kind == null || kind.value == "Manual") {
++                            (all["manualNoiseCanceling"] as? Setting.I32RangeSetting)?.let {
++                                Strength(it, accent) { level -> set("manualNoiseCanceling", level.toValue()) }
++                            }
++                        }
++                        if (kind?.value == "MultiScene") {
++                            (all["multiSceneNoiseCanceling"] as? Setting.SelectSetting)?.let {
++                                Segments(it, accent) { id -> set("multiSceneNoiseCanceling", id.toValue()) }
++                            }
++                        }
++                    }
++
++                    "Transparency" -> (all["transparencyMode"] as? Setting.SelectSetting)?.let {
++                        Segments(it, accent) { id -> set("transparencyMode", id.toValue()) }
++                    }
++                }
++                if (current != "Normal") {
++                    (all["windNoiseSuppression"] as? Setting.ToggleSetting)?.let {
++                        SwitchRow(translateSettingId("windNoiseSuppression"), it.value) { on ->
++                            set("windNoiseSuppression", on.toValue())
++                        }
++                    }
++                }
++            }
++        }
++    }
++}
++
++@Composable
++private fun RowScope.ModeButton(
++    @DrawableRes icon: Int,
++    text: String,
++    color: Color,
++    selected: Boolean,
++    onClick: () -> Unit,
++) {
++    val background by animateColorAsState(
++        if (selected) color else MaterialTheme.colorScheme.surfaceContainerHighest,
++        label = "mode background",
++    )
++    val foreground = if (selected) Color.White else MaterialTheme.colorScheme.onSurface
++    Column(
++        Modifier
++            .weight(1f)
++            .heightIn(min = 98.dp)
++            .clip(RoundedCornerShape(18.dp))
++            .background(background)
++            .selectable(selected, role = Role.RadioButton, onClick = onClick)
++            .padding(horizontal = 6.dp, vertical = 14.dp),
++        horizontalAlignment = Alignment.CenterHorizontally,
++        verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
++    ) {
++        Icon(painterResource(icon), null, Modifier.size(30.dp), tint = foreground)
++        Text(
++            text,
++            color = foreground,
++            fontSize = 14.sp,
++            lineHeight = 17.sp,
++            textAlign = TextAlign.Center,
++            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
++        )
++    }
++}
++
++@Composable
++private fun Segments(setting: Setting.SelectSetting, accent: Color, onSelect: (String) -> Unit) {
++    Row(
++        Modifier
++            .fillMaxWidth()
++            .clip(RoundedCornerShape(14.dp))
++            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
++            .padding(4.dp)
++            .selectableGroup(),
++    ) {
++        setting.setting.options.zip(setting.setting.localizedOptions).forEach { (id, name) ->
++            val selected = id == setting.value
++            Box(
++                Modifier
++                    .weight(1f)
++                    .heightIn(min = 44.dp)
++                    .clip(RoundedCornerShape(11.dp))
++                    .background(if (selected) MaterialTheme.colorScheme.surface else Color.Transparent)
++                    .selectable(selected, role = Role.RadioButton) { onSelect(id) }
++                    .padding(horizontal = 4.dp, vertical = 6.dp),
++                contentAlignment = Alignment.Center,
++            ) {
++                Text(
++                    name,
++                    fontSize = 14.sp,
++                    lineHeight = 17.sp,
++                    textAlign = TextAlign.Center,
++                    maxLines = 2,
++                    overflow = TextOverflow.Ellipsis,
++                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
++                    color = if (selected) accent else MaterialTheme.colorScheme.onSurfaceVariant,
++                )
++            }
++        }
++    }
++}
++
++/** One bar per level: tap the one wanted. */
++@Composable
++private fun Strength(setting: Setting.I32RangeSetting, accent: Color, onChange: (Int) -> Unit) {
++    val range = setting.setting
++    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
++        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
++            Text(stringResource(R.string.home_strength))
++            Text("${setting.value}", fontWeight = FontWeight.Bold, color = accent)
++        }
++        Row(
++            Modifier.fillMaxWidth().height(52.dp).selectableGroup(),
++            horizontalArrangement = Arrangement.spacedBy(6.dp),
++            verticalAlignment = Alignment.Bottom,
++        ) {
++            val levels = (range.start..range.end step range.step.coerceAtLeast(1)).toList()
++            levels.forEachIndexed { index, level ->
++                Box(
++                    Modifier
++                        .weight(1f)
++                        .height(52.dp)
++                        .semantics { contentDescription = "$level" }
++                        .selectable(level == setting.value, role = Role.RadioButton) { onChange(level) },
++                    contentAlignment = Alignment.BottomCenter,
++                ) {
++                    Box(
++                        Modifier
++                            .fillMaxWidth()
++                            .height((16 + 34 * (index + 1) / levels.size).dp)
++                            .clip(RoundedCornerShape(8.dp))
++                            .background(
++                                if (level <= setting.value) {
++                                    accent
++                                } else {
++                                    MaterialTheme.colorScheme.surfaceContainerHighest
++                                },
++                            ),
++                    )
++                }
++            }
++        }
++    }
++}
++
++@Composable
++private fun SwitchRow(name: String, value: Boolean, onChange: (Boolean) -> Unit) {
++    Row(
++        Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(value, role = Role.Switch, onValueChange = onChange),
++        verticalAlignment = Alignment.CenterVertically,
++        horizontalArrangement = Arrangement.spacedBy(12.dp),
++    ) {
++        Text(name, Modifier.weight(1f))
++        Switch(value, onCheckedChange = null)
++    }
++}
++
++@Composable
++private fun EqualizerPanel(all: Map<String, Setting>, onClick: () -> Unit) {
++    val preset = all["presetEqualizerProfile"] as? Setting.PresetEqualizerProfileSelect
++    val custom = all["customEqualizerProfile"] as? Setting.ModifiableSelectSetting
++    val curve = all["volumeAdjustments"] as? Setting.EqualizerSetting
++    val index = preset?.select?.options?.indexOf(preset.value) ?: -1
++    val name = preset?.select?.localizedOptions?.getOrNull(index) ?: custom?.value ?: stringResource(R.string.custom)
++    val gradient = presetGradients[preset?.value] ?: fallbackPresetGradient
++    Column(
++        Modifier
++            .fillMaxWidth()
++            .clip(shape)
++            .background(Brush.linearGradient(listOf(gradient.left, gradient.right)))
++            .background(Color.Black.copy(alpha = 0.16f))
++            .clickable(onClick = onClick)
++            .padding(18.dp),
++        verticalArrangement = Arrangement.spacedBy(12.dp),
++    ) {
++        Row(verticalAlignment = Alignment.CenterVertically) {
++            Column(Modifier.weight(1f)) {
++                Text(stringResource(R.string.home_sound), color = Color.White, fontSize = 14.sp)
++                Text(name, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
++            }
++            Icon(painterResource(R.drawable.chevron_24px), null, tint = Color.White)
++        }
++        if (curve != null && curve.value.size > 1) {
++            ReadOnlyEqualizer(
++                modifier = Modifier.fillMaxWidth().height(64.dp),
++                color = Color.White,
++                bands = curve.setting.bandHz,
++                values = curve.value,
++                minValue = curve.setting.min,
++                maxValue = curve.setting.max,
++                fractionDigits = curve.setting.fractionDigits,
++                drawHorizontalGuide = false,
++                strokeWidthDp = 3.dp,
++            )
++        }
++    }
++}
++
++@Composable
++private fun Spatial(spatial: Setting.ToggleSetting, mode: Setting.SelectSetting?, set: (String, Value) -> Unit) {
++    Panel {
++        Row(
++            Modifier.fillMaxWidth().toggleable(spatial.value, role = Role.Switch) { set("spatialAudio", it.toValue()) },
++            verticalAlignment = Alignment.CenterVertically,
++            horizontalArrangement = Arrangement.spacedBy(14.dp),
++        ) {
++            Icon(painterResource(R.drawable.espacial_24px), null, tint = MaterialTheme.colorScheme.primary)
++            Text(translateSettingId("spatialAudio"), Modifier.weight(1f), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
++            Switch(spatial.value, onCheckedChange = null)
++        }
++        if (spatial.value && mode != null) {
++            Segments(mode, MaterialTheme.colorScheme.primary) { set("spatialAudioMode", it.toValue()) }
++        }
++    }
++}
++
++@Composable
++private fun RowScope.Tile(@DrawableRes icon: Int, name: String, on: Boolean?, onClick: () -> Unit) {
++    Column(
++        Modifier
++            .weight(1f)
++            .heightIn(min = 112.dp)
++            .clip(shape)
++            .background(MaterialTheme.colorScheme.surfaceContainerLow)
++            .clickable(onClick = onClick)
++            .padding(16.dp),
++        verticalArrangement = Arrangement.SpaceBetween,
++    ) {
++        Icon(
++            painterResource(icon),
++            null,
++            Modifier.padding(bottom = 14.dp).size(28.dp),
++            tint = MaterialTheme.colorScheme.primary,
++        )
++        Column {
++            Text(name, fontWeight = FontWeight.SemiBold, lineHeight = 20.sp)
++            if (on != null) {
++                Text(
++                    stringResource(if (on) R.string.home_on else R.string.home_off),
++                    fontSize = 14.sp,
++                    color = MaterialTheme.colorScheme.onSurfaceVariant,
++                )
++            }
++        }
++    }
++}
++
++private val onHome = setOf("equalizer", "buttonConfiguration", "dualConnections", "limitHighVolume")
++
++@Composable
++private fun More(screens: List<ScreenInfo>, onNavigation: (Screen) -> Unit) {
++    val rest = screens.filter {
++        val route = it.baseRoute
++        route != Screen.QuickPresets && (route as? Screen.SettingsCategory)?.categoryId !in onHome
++    }
++    Column {
++        Text(
++            stringResource(R.string.home_more),
++            Modifier.padding(start = 4.dp, top = 12.dp, bottom = 6.dp),
++            fontSize = 17.sp,
++            fontWeight = FontWeight.SemiBold,
++        )
++        rest.forEachIndexed { index, info ->
++            if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
++            Row(
++                Modifier
++                    .fillMaxWidth()
++                    .clickable { onNavigation(info.baseRoute) }
++                    .heightIn(min = 56.dp)
++                    .padding(horizontal = 4.dp),
++                verticalAlignment = Alignment.CenterVertically,
++                horizontalArrangement = Arrangement.spacedBy(16.dp),
++            ) {
++                Icon(painterResource(info.icon), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
++                Text(info.name.translated(), Modifier.weight(1f))
++                Icon(
++                    painterResource(R.drawable.chevron_24px),
++                    null,
++                    Modifier.size(20.dp),
++                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
++                )
++            }
++        }
++    }
++}
+diff --git a/android/app/src/main/java/com/oppzippy/openscq30/ui/theme/Color.kt b/android/app/src/main/java/com/oppzippy/openscq30/ui/theme/Color.kt
+index efcd9de..ad89719 100644
+--- a/android/app/src/main/java/com/oppzippy/openscq30/ui/theme/Color.kt
++++ b/android/app/src/main/java/com/oppzippy/openscq30/ui/theme/Color.kt
+@@ -2,74 +2,74 @@ package com.oppzippy.openscq30.ui.theme
+ 
+ import androidx.compose.ui.graphics.Color
+ 
+-val primaryLight = Color(0xFF4B662C)
++val primaryLight = Color(0xFF1F63D6)
+ val onPrimaryLight = Color(0xFFFFFFFF)
+-val primaryContainerLight = Color(0xFFCCEDA4)
+-val onPrimaryContainerLight = Color(0xFF0F2000)
+-val secondaryLight = Color(0xFF576249)
++val primaryContainerLight = Color(0xFF92BAFF)
++val onPrimaryContainerLight = Color(0xFF000C20)
++val secondaryLight = Color(0xFF495262)
+ val onSecondaryLight = Color(0xFFFFFFFF)
+-val secondaryContainerLight = Color(0xFFDBE7C8)
+-val onSecondaryContainerLight = Color(0xFF151E0B)
+-val tertiaryLight = Color(0xFF386663)
++val secondaryContainerLight = Color(0xFFC8D3E7)
++val onSecondaryContainerLight = Color(0xFF0B121E)
++val tertiaryLight = Color(0xFF38665E)
+ val onTertiaryLight = Color(0xFFFFFFFF)
+-val tertiaryContainerLight = Color(0xFFBBECE8)
+-val onTertiaryContainerLight = Color(0xFF00201E)
++val tertiaryContainerLight = Color(0xFFBBECE3)
++val onTertiaryContainerLight = Color(0xFF00201A)
+ val errorLight = Color(0xFFBA1A1A)
+ val onErrorLight = Color(0xFFFFFFFF)
+ val errorContainerLight = Color(0xFFFFDAD6)
+ val onErrorContainerLight = Color(0xFF410002)
+-val backgroundLight = Color(0xFFF9FAEF)
+-val onBackgroundLight = Color(0xFF1A1C16)
+-val surfaceLight = Color(0xFFF9FAEF)
+-val onSurfaceLight = Color(0xFF1A1C16)
+-val surfaceVariantLight = Color(0xFFE1E4D5)
+-val onSurfaceVariantLight = Color(0xFF44483D)
+-val outlineLight = Color(0xFF75796C)
+-val outlineVariantLight = Color(0xFFC5C8BA)
++val backgroundLight = Color(0xFFF3F6FC)
++val onBackgroundLight = Color(0xFF16181C)
++val surfaceLight = Color(0xFFF3F6FC)
++val onSurfaceLight = Color(0xFF16181C)
++val surfaceVariantLight = Color(0xFFD5DBE4)
++val onSurfaceVariantLight = Color(0xFF3D4148)
++val outlineLight = Color(0xFF6C7179)
++val outlineVariantLight = Color(0xFFBABFC8)
+ val scrimLight = Color(0xFF000000)
+-val inverseSurfaceLight = Color(0xFF2F312A)
+-val inverseOnSurfaceLight = Color(0xFFF0F2E6)
+-val inversePrimaryLight = Color(0xFFB1D18A)
+-val surfaceDimLight = Color(0xFFDADBD0)
+-val surfaceBrightLight = Color(0xFFF9FAEF)
++val inverseSurfaceLight = Color(0xFF2A2D31)
++val inverseOnSurfaceLight = Color(0xFFE6EAF2)
++val inversePrimaryLight = Color(0xFF6A9CF1)
++val surfaceDimLight = Color(0xFFD0D4DB)
++val surfaceBrightLight = Color(0xFFF3F6FC)
+ val surfaceContainerLowestLight = Color(0xFFFFFFFF)
+-val surfaceContainerLowLight = Color(0xFFF3F4E9)
+-val surfaceContainerLight = Color(0xFFEEEFE4)
+-val surfaceContainerHighLight = Color(0xFFE8E9DE)
+-val surfaceContainerHighestLight = Color(0xFFE2E3D8)
++val surfaceContainerLowLight = Color(0xFFFFFFFF)
++val surfaceContainerLight = Color(0xFFE4E8EF)
++val surfaceContainerHighLight = Color(0xFFDEE2E9)
++val surfaceContainerHighestLight = Color(0xFFE1E8F4)
+ 
+-val primaryDark = Color(0xFFB1D18A)
+-val onPrimaryDark = Color(0xFF1F3701)
+-val primaryContainerDark = Color(0xFF344E16)
+-val onPrimaryContainerDark = Color(0xFFCCEDA4)
+-val secondaryDark = Color(0xFFBFCBAD)
+-val onSecondaryDark = Color(0xFF2A331E)
+-val secondaryContainerDark = Color(0xFF404A33)
+-val onSecondaryContainerDark = Color(0xFFDBE7C8)
+-val tertiaryDark = Color(0xFFA0D0CC)
+-val onTertiaryDark = Color(0xFF003735)
+-val tertiaryContainerDark = Color(0xFF1F4E4B)
+-val onTertiaryContainerDark = Color(0xFFBBECE8)
++val primaryDark = Color(0xFF8DB8FF)
++val onPrimaryDark = Color(0xFF001538)
++val primaryContainerDark = Color(0xFF002564)
++val onPrimaryContainerDark = Color(0xFF92BAFF)
++val secondaryDark = Color(0xFFADB8CB)
++val onSecondaryDark = Color(0xFF1E2633)
++val secondaryContainerDark = Color(0xFF333C4A)
++val onSecondaryContainerDark = Color(0xFFC8D3E7)
++val tertiaryDark = Color(0xFFA0D0C7)
++val onTertiaryDark = Color(0xFF00372D)
++val tertiaryContainerDark = Color(0xFF1F4E46)
++val onTertiaryContainerDark = Color(0xFFBBECE3)
+ val errorDark = Color(0xFFFFB4AB)
+ val onErrorDark = Color(0xFF690005)
+ val errorContainerDark = Color(0xFF93000A)
+ val onErrorContainerDark = Color(0xFFFFDAD6)
+-val backgroundDark = Color(0xFF12140E)
+-val onBackgroundDark = Color(0xFFE2E3D8)
+-val surfaceDark = Color(0xFF12140E)
+-val onSurfaceDark = Color(0xFFE2E3D8)
+-val surfaceVariantDark = Color(0xFF44483D)
+-val onSurfaceVariantDark = Color(0xFFC5C8BA)
+-val outlineDark = Color(0xFF8E9285)
+-val outlineVariantDark = Color(0xFF44483D)
++val backgroundDark = Color(0xFF0B0E15)
++val onBackgroundDark = Color(0xFFD8DCE3)
++val surfaceDark = Color(0xFF0B0E15)
++val onSurfaceDark = Color(0xFFD8DCE3)
++val surfaceVariantDark = Color(0xFF3D4148)
++val onSurfaceVariantDark = Color(0xFFBABFC8)
++val outlineDark = Color(0xFF858A92)
++val outlineVariantDark = Color(0xFF3D4148)
+ val scrimDark = Color(0xFF000000)
+-val inverseSurfaceDark = Color(0xFFE2E3D8)
+-val inverseOnSurfaceDark = Color(0xFF2F312A)
+-val inversePrimaryDark = Color(0xFF4B662C)
+-val surfaceDimDark = Color(0xFF12140E)
+-val surfaceBrightDark = Color(0xFF383A32)
+-val surfaceContainerLowestDark = Color(0xFF0C0F09)
+-val surfaceContainerLowDark = Color(0xFF1A1C16)
+-val surfaceContainerDark = Color(0xFF1E201A)
+-val surfaceContainerHighDark = Color(0xFF282B24)
+-val surfaceContainerHighestDark = Color(0xFF33362E)
++val inverseSurfaceDark = Color(0xFFD8DCE3)
++val inverseOnSurfaceDark = Color(0xFF2A2D31)
++val inversePrimaryDark = Color(0xFF123B80)
++val surfaceDimDark = Color(0xFF0B0E15)
++val surfaceBrightDark = Color(0xFF32353A)
++val surfaceContainerLowestDark = Color(0xFF090B0F)
++val surfaceContainerLowDark = Color(0xFF151A25)
++val surfaceContainerDark = Color(0xFF1A1C20)
++val surfaceContainerHighDark = Color(0xFF24272B)
++val surfaceContainerHighestDark = Color(0xFF262D3B)
+diff --git a/android/app/src/main/java/com/oppzippy/openscq30/ui/utils/Buds.kt b/android/app/src/main/java/com/oppzippy/openscq30/ui/utils/Buds.kt
+new file mode 100644
+index 0000000..89a85f3
+--- /dev/null
++++ b/android/app/src/main/java/com/oppzippy/openscq30/ui/utils/Buds.kt
+@@ -0,0 +1,99 @@
++package com.oppzippy.openscq30.ui.utils
++
++import androidx.compose.animation.core.LinearEasing
++import androidx.compose.animation.core.RepeatMode
++import androidx.compose.animation.core.animateFloat
++import androidx.compose.animation.core.infiniteRepeatable
++import androidx.compose.animation.core.rememberInfiniteTransition
++import androidx.compose.animation.core.tween
++import androidx.compose.foundation.Canvas
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.getValue
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.geometry.CornerRadius
++import androidx.compose.ui.geometry.Offset
++import androidx.compose.ui.geometry.Size
++import androidx.compose.ui.graphics.Brush
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.graphics.drawscope.DrawScope
++import androidx.compose.ui.graphics.drawscope.Stroke
++import androidx.compose.ui.graphics.drawscope.rotate
++import androidx.compose.ui.graphics.drawscope.scale
++
++/** What the rings around the earbuds do: come in and fade, go out, or stay still. */
++enum class Rings { In, Out, None }
++
++/** Generic earbuds, drawn by hand. They are not a picture of any real product. */
++@Composable
++fun Buds(modifier: Modifier, accent: Color, rings: Rings) {
++    val transition = rememberInfiniteTransition(label = "rings")
++    val phase by transition.animateFloat(
++        initialValue = 0f,
++        targetValue = 1f,
++        animationSpec = infiniteRepeatable(tween(3600, easing = LinearEasing), RepeatMode.Restart),
++        label = "phase",
++    )
++    Canvas(modifier) {
++        val u = minOf(size.height / 100f, size.width / 150f)
++        val middle = Offset(size.width / 2f, size.height / 2f)
++        if (rings != Rings.None) {
++            for (i in 0 until 3) {
++                val p = (phase + i / 3f) % 1f
++                val growth = if (rings == Rings.Out) p else 1f - p
++                drawCircle(
++                    color = accent.copy(alpha = 0.38f * (1f - growth)),
++                    radius = u * (40f + 62f * growth),
++                    center = middle,
++                    style = Stroke(width = u * 1.3f),
++                )
++            }
++        }
++        drawCircle(
++            brush = Brush.radialGradient(
++                listOf(accent.copy(alpha = 0.55f), Color.Transparent),
++                center = middle,
++                radius = u * 78f,
++            ),
++            radius = u * 78f,
++            center = middle,
++        )
++        bud(middle + Offset(-30f * u, 0f), u, accent)
++        scale(-1f, 1f, pivot = middle) { bud(middle + Offset(-30f * u, 0f), u, accent) }
++    }
++}
++
++private fun DrawScope.bud(center: Offset, u: Float, accent: Color) {
++    fun at(x: Float, y: Float) = center + Offset(x * u, y * u)
++    rotate(-9f, pivot = center) {
++        // tip
++        drawOval(
++            brush = Brush.linearGradient(listOf(Color(0xFF8E96A6), Color(0xFF3B414E)), at(8f, -30f), at(26f, -4f)),
++            topLeft = at(7f, -29f),
++            size = Size(19f * u, 23f * u),
++        )
++        // stem
++        drawRoundRect(
++            brush = Brush.horizontalGradient(
++                listOf(Color(0xFF4B5262), Color(0xFF1B1F28), Color(0xFF0C0E13)),
++                startX = at(-13f, 0f).x,
++                endX = at(3f, 0f).x,
++            ),
++            topLeft = at(-13f, -22f),
++            size = Size(15f * u, 66f * u),
++            cornerRadius = CornerRadius(7.5f * u),
++        )
++        // head
++        drawCircle(
++            brush = Brush.radialGradient(
++                listOf(Color(0xFF6C7588), Color(0xFF272C37), Color(0xFF0E1015)),
++                center = at(-9f, -29f),
++                radius = 31f * u,
++            ),
++            radius = 19f * u,
++            center = at(0f, -18f),
++        )
++        // light and shine
++        drawRoundRect(accent, at(-7.2f, 33f), Size(3.4f * u, 4.6f * u), CornerRadius(1.7f * u))
++        drawRoundRect(Color.White.copy(alpha = 0.28f), at(-10.6f, -6f), Size(1.8f * u, 34f * u), CornerRadius(u))
++    }
++}
+diff --git a/android/app/src/main/res/drawable/chevron_24px.xml b/android/app/src/main/res/drawable/chevron_24px.xml
+new file mode 100644
+index 0000000..8fca10c
+--- /dev/null
++++ b/android/app/src/main/res/drawable/chevron_24px.xml
+@@ -0,0 +1,3 @@
++<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24" android:tint="?attr/colorControlNormal">
++<path android:strokeColor="@android:color/white" android:strokeWidth="1.9" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M9.500,5.500L16,12L9.500,18.500"/>
++</vector>
+diff --git a/android/app/src/main/res/drawable/espacial_24px.xml b/android/app/src/main/res/drawable/espacial_24px.xml
+new file mode 100644
+index 0000000..1696616
+--- /dev/null
++++ b/android/app/src/main/res/drawable/espacial_24px.xml
+@@ -0,0 +1,3 @@
++<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24" android:tint="?attr/colorControlNormal">
++<path android:strokeColor="@android:color/white" android:strokeWidth="1.9" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M12,3L20,7.500V16.500L12,21L4,16.500V7.500ZM4,7.500L12,12L20,7.500M12,12V21"/>
++</vector>
+diff --git a/android/app/src/main/res/drawable/ic_launcher_background.xml b/android/app/src/main/res/drawable/ic_launcher_background.xml
+index 47e1db9..dd38964 100644
+--- a/android/app/src/main/res/drawable/ic_launcher_background.xml
++++ b/android/app/src/main/res/drawable/ic_launcher_background.xml
+@@ -1,20 +1,9 @@
+-<vector xmlns:android="http://schemas.android.com/apk/res/android"
+-    xmlns:aapt="http://schemas.android.com/aapt"
+-    android:width="108dp"
+-    android:height="108dp"
+-    android:viewportWidth="1100"
+-    android:viewportHeight="1100">
+-  <path
+-      android:pathData="M0,0h1100v1100h-1100z">
++<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
++  <path android:pathData="M0,0h108v108h-108z">
+     <aapt:attr name="android:fillColor">
+-      <gradient
+-          android:startX="0"
+-          android:startY="0"
+-          android:endX="1100"
+-          android:endY="1100"
+-          android:type="linear">
+-        <item android:offset="0" android:color="#FF64FFA1"/>
+-        <item android:offset="1" android:color="#FF017C65"/>
++      <gradient android:startX="10" android:startY="0" android:endX="98" android:endY="108" android:type="linear">
++        <item android:offset="0" android:color="#FF3D8BFF"/>
++        <item android:offset="1" android:color="#FF0A1430"/>
+       </gradient>
+     </aapt:attr>
+   </path>
+diff --git a/android/app/src/main/res/drawable/ic_launcher_foreground.xml b/android/app/src/main/res/drawable/ic_launcher_foreground.xml
+index 09b3aa7..6392cbe 100644
+--- a/android/app/src/main/res/drawable/ic_launcher_foreground.xml
++++ b/android/app/src/main/res/drawable/ic_launcher_foreground.xml
+@@ -1,126 +1,4 @@
+-<vector xmlns:android="http://schemas.android.com/apk/res/android"
+-    xmlns:aapt="http://schemas.android.com/aapt"
+-    android:width="108dp"
+-    android:height="108dp"
+-    android:viewportWidth="1100"
+-    android:viewportHeight="1100">
+-  <group android:scaleX="0.6680488"
+-      android:scaleY="0.6680488"
+-      android:translateX="182.57317"
+-      android:translateY="182.57317">
+-    <path
+-        android:pathData="M176.7,783.3m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M923.3,690m38.3,0a38.3,38.3 0,1 0,-76.7 0a38.3,38.3 0,1 0,76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M176.7,690m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M176.7,596.7m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M923.3,596.7m38.3,0a38.3,38.3 0,1 0,-76.7 0a38.3,38.3 0,1 0,76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M270,876.7m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M830,876.7m38.3,0a38.3,38.3 0,1 0,-76.7 0a38.3,38.3 0,1 0,76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M363.3,876.7m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M736.7,876.7m38.3,0a38.3,38.3 0,1 0,-76.7 0a38.3,38.3 0,1 0,76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M270,783.3m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M830,783.3m38.3,0a38.3,38.3 0,1 0,-76.7 0a38.3,38.3 0,1 0,76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M923.3,783.3m38.3,0a38.3,38.3 0,1 0,-76.7 0a38.3,38.3 0,1 0,76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M363.3,783.3m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M736.7,783.3m38.3,0a38.3,38.3 0,1 0,-76.7 0a38.3,38.3 0,1 0,76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M270,690m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M830,690m38.3,0a38.3,38.3 0,1 0,-76.7 0a38.3,38.3 0,1 0,76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M363.3,690m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M736.7,690m38.3,0a38.3,38.3 0,1 0,-76.7 0a38.3,38.3 0,1 0,76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M270,596.7m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M270,503.3m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M830,503.3m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M270,410m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M363.3,410m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M363.3,316.7m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M830,410m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M736.7,410m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M736.7,316.7m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M643.3,316.7m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M643.3,223.3m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M550,316.7m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M550,223.3m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M456.7,316.7m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M456.7,223.3m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M830,596.7m38.3,0a38.3,38.3 0,1 0,-76.7 0a38.3,38.3 0,1 0,76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M363.3,596.7m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M363.3,503.3m-38.3,0a38.3,38.3 0,1 1,76.7 0a38.3,38.3 0,1 1,-76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M736.7,596.7m38.3,0a38.3,38.3 0,1 0,-76.7 0a38.3,38.3 0,1 0,76.7 0"
+-        android:fillColor="#ffffff"/>
+-    <path
+-        android:pathData="M736.7,503.3m38.3,0a38.3,38.3 0,1 0,-76.7 0a38.3,38.3 0,1 0,76.7 0"
+-        android:fillColor="#ffffff"/>
+-  </group>
++<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
++  <path android:fillColor="#ffffff" android:pathData="M44,34a11,11 0,0 1,7 11v23a4.500,4.500 0,0 1,-9 0V56a11.200,11.200 0,1 1,2 -22z"/>
++  <path android:fillColor="#ffffff" android:pathData="M64,34a11,11 0,0 0,-7 11v23a4.500,4.500 0,0 0,9 0V56a11.200,11.200 0,1 0,-2 -22z"/>
+ </vector>
+diff --git a/android/app/src/main/res/drawable/modo_cancelar.xml b/android/app/src/main/res/drawable/modo_cancelar.xml
+new file mode 100644
+index 0000000..c30c375
+--- /dev/null
++++ b/android/app/src/main/res/drawable/modo_cancelar.xml
+@@ -0,0 +1,3 @@
++<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24" android:tint="?attr/colorControlNormal">
++<path android:strokeColor="@android:color/white" android:strokeWidth="1.9" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M12,3L19.5,6V11.5C19.5,16 16.400,19.400 12,21C7.600,19.400 4.500,16 4.500,11.5V6Z"/><path android:strokeColor="@android:color/white" android:strokeWidth="1.9" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M8.500,11v3M12,9v7M15.500,11v3"/>
++</vector>
+diff --git a/android/app/src/main/res/drawable/modo_entorno.xml b/android/app/src/main/res/drawable/modo_entorno.xml
+new file mode 100644
+index 0000000..f01d477
+--- /dev/null
++++ b/android/app/src/main/res/drawable/modo_entorno.xml
+@@ -0,0 +1,3 @@
++<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24" android:tint="?attr/colorControlNormal">
++<path android:strokeColor="@android:color/white" android:strokeWidth="1.9" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M12,12m-2.200,0a2.200,2.200 0,1 1,4.400 0a2.200,2.200 0,1 1,-4.400 0"/><path android:strokeColor="@android:color/white" android:strokeWidth="1.9" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M7.400,7.400a6.500,6.500 0,0 0,0 9.200M16.600,7.400a6.500,6.500 0,0 1,0 9.200M4.300,4.300a10.900,10.900 0,0 0,0 15.400M19.700,4.300a10.900,10.900 0,0 1,0 15.400"/>
++</vector>
+diff --git a/android/app/src/main/res/drawable/modo_normal.xml b/android/app/src/main/res/drawable/modo_normal.xml
+new file mode 100644
+index 0000000..8833d00
+--- /dev/null
++++ b/android/app/src/main/res/drawable/modo_normal.xml
+@@ -0,0 +1,3 @@
++<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24" android:tint="?attr/colorControlNormal">
++<path android:strokeColor="@android:color/white" android:strokeWidth="1.9" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M12,12m-7.500,0a7.500,7.500 0,1 1,15 0a7.500,7.500 0,1 1,-15 0"/>
++</vector>
+diff --git a/android/app/src/main/res/values-es/auriculares.xml b/android/app/src/main/res/values-es/auriculares.xml
+new file mode 100644
+index 0000000..5b1ad59
+--- /dev/null
++++ b/android/app/src/main/res/values-es/auriculares.xml
+@@ -0,0 +1,21 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="home_left">Izquierdo</string>
++    <string name="home_right">Derecho</string>
++    <string name="home_case">Estuche</string>
++    <string name="home_noise_canceling">Cancelar ruido</string>
++    <string name="home_transparency">Oír entorno</string>
++    <string name="home_normal">Normal</string>
++    <string name="home_strength">Intensidad</string>
++    <string name="home_sound">Ecualizador</string>
++    <string name="home_buttons">Controles táctiles</string>
++    <string name="home_connections">Conexión doble</string>
++    <string name="home_volume_limit">Límite de volumen</string>
++    <string name="home_presets">Ajustes rápidos</string>
++    <string name="home_on">Activado</string>
++    <string name="home_off">Desactivado</string>
++    <string name="home_more">Más ajustes</string>
++    <string name="home_tap_to_connect">Toque para conectar</string>
++    <string name="home_lower">Bajar</string>
++    <string name="home_raise">Subir</string>
++</resources>
+diff --git a/android/app/src/main/res/values-ko/strings.xml b/android/app/src/main/res/values-ko/strings.xml
+index c00c442..7b2d9bf 100644
+--- a/android/app/src/main/res/values-ko/strings.xml
++++ b/android/app/src/main/res/values-ko/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">OpenSCQ30</string>
++    <string name="app_name">Auriculares</string>
+     <string name="equalizer">이퀄라이저</string>
+     <string name="hz">%1$d Hz</string>
+     <string name="loading">불러오는 중</string>
+diff --git a/android/app/src/main/res/values-ru/strings.xml b/android/app/src/main/res/values-ru/strings.xml
+index be8d1ba..8fc30ad 100644
+--- a/android/app/src/main/res/values-ru/strings.xml
++++ b/android/app/src/main/res/values-ru/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools">
+-    <string name="app_name">OpenSCQ30</string>
++    <string name="app_name">Auriculares</string>
+     <string name="equalizer">Эквалайзер</string>
+     <string name="hz">%1$d Гц</string>
+     <string name="loading">Загрузка</string>
+diff --git a/android/app/src/main/res/values-uk/strings.xml b/android/app/src/main/res/values-uk/strings.xml
+index e100b2e..114c391 100644
+--- a/android/app/src/main/res/values-uk/strings.xml
++++ b/android/app/src/main/res/values-uk/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools">
+-    <string name="app_name">OpenSCQ30</string>
++    <string name="app_name">Auriculares</string>
+     <string name="equalizer">Еквалайзер</string>
+     <string name="hz">%1$d Гц</string>
+     <string name="loading">Завантаження</string>
+diff --git a/android/app/src/main/res/values/auriculares.xml b/android/app/src/main/res/values/auriculares.xml
+new file mode 100644
+index 0000000..5de77d5
+--- /dev/null
++++ b/android/app/src/main/res/values/auriculares.xml
+@@ -0,0 +1,21 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="home_left">Left</string>
++    <string name="home_right">Right</string>
++    <string name="home_case">Case</string>
++    <string name="home_noise_canceling">Noise canceling</string>
++    <string name="home_transparency">Transparency</string>
++    <string name="home_normal">Normal</string>
++    <string name="home_strength">Strength</string>
++    <string name="home_sound">Equalizer</string>
++    <string name="home_buttons">Touch controls</string>
++    <string name="home_connections">Dual connection</string>
++    <string name="home_volume_limit">Volume limit</string>
++    <string name="home_presets">Quick presets</string>
++    <string name="home_on">On</string>
++    <string name="home_off">Off</string>
++    <string name="home_more">More settings</string>
++    <string name="home_tap_to_connect">Tap to connect</string>
++    <string name="home_lower">Lower</string>
++    <string name="home_raise">Raise</string>
++</resources>
+diff --git a/android/app/src/main/res/values/strings.xml b/android/app/src/main/res/values/strings.xml
+index 5febaf4..36dc887 100644
+--- a/android/app/src/main/res/values/strings.xml
++++ b/android/app/src/main/res/values/strings.xml
+@@ -1,5 +1,5 @@
+ <resources xmlns:tools="http://schemas.android.com/tools">
+-    <string name="app_name">OpenSCQ30</string>
++    <string name="app_name">Auriculares</string>
+     <string name="equalizer">Equalizer</string>
+     <string name="hz">%1$d Hz</string>
+     <string name="loading">Loading</string>

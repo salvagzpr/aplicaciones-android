@@ -1,0 +1,66 @@
+name: auriculares
+on:
+  push: {branches: [main], paths: ['auriculares/**', '.github/workflows/auriculares.yml']}
+  workflow_dispatch: {}
+permissions: {contents: write}
+concurrency: {group: auriculares}
+env: {NUMERO: '${{ github.run_number }}', ORIGINAL: c730b832f8d409b215fcd7f59c07c8a624dea9aa}
+jobs:
+  compila:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy: {fail-fast: false, matrix: {arch: [arm64-v8a, x86_64]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {repository: Oppzippy/OpenSCQ30, ref: '${{ env.ORIGINAL }}', persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {path: propio}
+      - name: Poner encima el diseño propio
+        run: |
+          git apply --whitespace=nowarn propio/auriculares/cambios.patch
+      - uses: ./.github/actions/install-android-build-tools
+        with: {arch: '${{ matrix.arch }}', cache: 'true'}
+      - name: Compilar
+        env: {ARCH: '${{ matrix.arch }}', FIRMA_ANDROID: "${{ matrix.arch == 'arm64-v8a' && secrets.FIRMA_ANDROID || '' }}"}
+        run: |
+          mkdir -p /tmp/pruebas /tmp/apk; pip install -q --break-system-packages 'cryptography>=44'
+          (cd android && ./gradlew --console=plain "assemble${ARCH^}Release" 2>&1 | tee /tmp/pruebas/auriculares-compilacion.txt; exit ${PIPESTATUS[0]})
+          bash propio/herramientas/firma.sh "$(find android/app/build/outputs/apk -name '*release*.apk' | head -1)" "/tmp/apk/auriculares-$ARCH.apk" | tee /tmp/pruebas/auriculares-firma.txt
+      - if: failure() && matrix.arch == 'x86_64'
+        env: {TOKEN: '${{ github.token }}'}
+        run: bash propio/herramientas/guarda_pruebas.sh auriculares
+      - uses: actions/upload-artifact@v4
+        with: {name: 'apk-${{ matrix.arch }}', path: /tmp/apk, retention-days: 7}
+  prueba:
+    needs: compila
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: apk-x86_64, path: /tmp/apk}
+      - run: mkdir -p /tmp/pruebas && echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        continue-on-error: true
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -change-locale es-ES
+          script: |
+            adb install /tmp/apk/auriculares-x86_64.apk
+            python3 herramientas/pantallas.py auriculares /tmp/pruebas 2>&1 | tee /tmp/pruebas/auriculares-recorrido.txt
+      - env: {TOKEN: '${{ github.token }}'}
+        run: bash herramientas/guarda_pruebas.sh auriculares
+  publica:
+    needs: [compila, prueba]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: apk-arm64-v8a, path: /tmp/apk}
+      - env: {GH_TOKEN: '${{ github.token }}', FIRMA: "${{ secrets.FIRMA_ANDROID != '' }}"}
+        run: |
+          [ "$FIRMA" = true ] || { echo "::warning::Falta FIRMA_ANDROID: no se publica."; exit 0; }
+          bash herramientas/publica.sh auriculares /tmp/apk/auriculares-arm64-v8a.apk "$((1029000 + NUMERO))" "Auriculares"
