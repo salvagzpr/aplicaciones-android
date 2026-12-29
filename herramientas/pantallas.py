@@ -1,7 +1,10 @@
 """Recorre una aplicación en un móvil virtual y guarda capturas. Uso: pantallas.py logos|auriculares carpeta"""
 import re, subprocess, sys, time, xml.etree.ElementTree as E
 cual, destino = sys.argv[1:]
-def adb(*a, **k): return subprocess.run(["adb", *a], capture_output=True, timeout=90, **k)
+def adb(*a, **k):
+    try: return subprocess.run(["adb", *a], capture_output=True, timeout=90, **k)
+    except subprocess.TimeoutExpired:  # el móvil virtual a veces se atasca: se sigue con lo demás
+        print("SIN RESPUESTA:", a[1:]); return subprocess.CompletedProcess(a, 1, b"", b"")
 def sh(o): return adb("shell", o).stdout.decode(errors="replace")
 def foto(n):
     time.sleep(1.5); open(f"{destino}/{cual}-{n}.png", "wb").write(adb("exec-out", "screencap", "-p").stdout); print("foto", n)
@@ -24,6 +27,7 @@ def abre(c): return sh(f"am start -W -a android.intent.action.MAIN -c android.in
 def baja(n=1):
     for _ in range(n): sh("input swipe 540 1700 540 600 500"); time.sleep(1)
 for e in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"): sh(f"settings put global {e} 0")
+sh("settings put global hide_error_dialogs 1")  # avisos del propio móvil virtual
 adb("logcat", "-c")
 if cual == "auriculares":
     sh("cmd locale set-app-locales io.github.salvagzpr.auriculares --locales es-ES")
