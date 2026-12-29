@@ -52,8 +52,8 @@ elif cual == "instalacion":
     sh("pm grant com.android.chrome android.permission.POST_NOTIFICATIONS"); time.sleep(20)
     for app in ("logos", "auriculares"):
         sh(f"am start -a android.intent.action.VIEW -d https://github.com/salvagzpr/aplicaciones-android/releases/download/{app}/{app}.apk com.android.chrome"); time.sleep(12); foto(f"{app}-1-enlace")
-        for t in ("Download anyway", "Keep", "Download"): toca(t, 1)
-        time.sleep(15); foto(f"{app}-2-descargado"); toca("Open", 3); time.sleep(4); foto(f"{app}-3-abrir")
+        toca("Download anyway", 3)
+        time.sleep(15); foto(f"{app}-2-descargado"); sh("cmd statusbar expand-notifications"); time.sleep(2); foto(f"{app}-2b-avisos"); toca(f"{app}.apk", 4, False); time.sleep(5); foto(f"{app}-3-abrir")
         if toca("Settings", 1): toca("Allow from this source", 3); sh("input keyevent BACK"); time.sleep(3)
         toca("Install", 3); time.sleep(5); foto(f"{app}-4-instalar"); toca("Scan app", 2); time.sleep(12); foto(f"{app}-5-analizada"); toca("Install", 2); time.sleep(15); foto(f"{app}-6-final"); sh("input keyevent HOME")
     print(sh("pm list packages | grep salvagzpr"))
