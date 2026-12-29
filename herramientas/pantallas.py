@@ -34,9 +34,9 @@ if cual == "auriculares":
     toca("Toque para conectar"); time.sleep(6); foto("02-portada")
     toca("Cancelar ruido"); foto("03-cancelar"); toca("Oír entorno"); foto("04-entorno"); baja(); foto("05-abajo"); baja(2); foto("06-final")
     sh("input swipe 540 600 540 1900 300"); sh("input swipe 540 600 540 1900 300"); time.sleep(1); toca("Ecualizador", exacto=False); foto("07-ecualizador")
-    toca("Personalizado"); foto("08-ecualizador-propio"); baja(); foto("09-ecualizador-abajo"); sh("input keyevent BACK"); time.sleep(2)
+    toca("Personalizado"); foto("08-ecualizador-propio"); baja(); foto("09-ecualizador-abajo"); sh("input keyevent BACK"); time.sleep(2); baja()
     toca("Controles táctiles"); foto("10-controles"); sh("input keyevent BACK"); time.sleep(2)
-    sh("cmd uimode night yes"); time.sleep(4); foto("11-oscuro"); baja(); foto("12-oscuro-abajo")
+    sh("cmd uimode night yes"); time.sleep(4); toca("Toque para conectar", 2); time.sleep(4); foto("11-oscuro"); baja(); foto("12-oscuro-abajo")
 elif cual == "actualizacion":
     # parte de la versión anterior y pulsa el botón, como en el móvil de verdad
     v = lambda: re.findall(r"versionCode=(\d+)", sh("dumpsys package io.github.salvagzpr.logos"))[:1]
