@@ -10,4 +10,4 @@ Una aplicación Android que trae dentro una entrada por cada aplicación web, co
 
 `genera.py` lee los manifiestos web y escribe iconos, colores y actividades. `salvagzpr.github.io/.well-known/assetlinks.json` lleva la huella de la firma: sin ella se vería una barra con la dirección arriba. GitHub apaga las acciones programadas tras 60 días sin cambios en el repositorio: si pasa, lanzarla a mano.
 
-**Pruebas:** la acción `logos` instala una copia con el logo de Piano cambiado, la actualiza y comprueba que el icono cambia en su sitio; `prueba-instalacion` descarga lo publicado con Chrome y enseña los avisos de Android.
+**Pruebas:** la acción `logos` instala una copia con el logo de Garaje cambiado, la actualiza y comprueba que el icono cambia en su sitio; `prueba-instalacion` descarga lo publicado con Chrome y enseña los avisos de Android.

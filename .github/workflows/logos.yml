@@ -30,8 +30,8 @@ jobs:
         env: {FIRMA_ANDROID: '${{ secrets.FIRMA_ANDROID }}'}
         run: |
           mkdir -p /tmp/pruebas
-          # una copia con el logo de Piano cambiado, para comprobar que el botón lo pone bien
-          LOGO_VIEJO=piano python3 logos/genera.py /tmp/repos >/dev/null
+          # una copia con el logo de Garaje cambiado, para comprobar que el botón lo pone bien
+          LOGO_VIEJO=garaje python3 logos/genera.py /tmp/repos >/dev/null
           (cd logos && NUMERO=1 bash gradlew --console=plain assembleRelease 2>&1 | tee /tmp/pruebas/logos-compilacion.txt; exit ${PIPESTATUS[0]})
           bash herramientas/firma.sh logos/app/build/outputs/apk/release/app-release-unsigned.apk /tmp/logos-prueba.apk
           python3 logos/genera.py /tmp/repos >/dev/null
