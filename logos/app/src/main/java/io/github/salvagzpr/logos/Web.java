@@ -10,6 +10,7 @@ import androidx.browser.customtabs.CustomTabColorSchemeParams;
 import androidx.browser.trusted.TrustedWebActivityIntentBuilder;
 import androidx.browser.trusted.sharing.ShareData;
 import com.google.androidbrowserhelper.trusted.QualityEnforcer;
+import com.google.androidbrowserhelper.trusted.SharedPreferencesTokenStore;
 import com.google.androidbrowserhelper.trusted.SharingUtils;
 import com.google.androidbrowserhelper.trusted.TwaLauncher;
 
@@ -50,7 +51,10 @@ public abstract class Web extends Activity {
                 ShareData contenido = SharingUtils.retrieveShareDataFromIntent(getIntent());
                 if (contenido != null) web.setShareParams(SharingUtils.parseShareTargetJson(comparte), contenido);
             }
-            lanzador = new TwaLauncher(this, "com.android.chrome");
+            // Un número de sesión por aplicación. Con el que trae la biblioteca, igual para todas, Chrome creía
+            // que la petición era para la última abierta y la traía delante en lugar de abrir la pedida.
+            int sesion = getClass().getName().hashCode() & 0x7fffffff;
+            lanzador = new TwaLauncher(this, "com.android.chrome", sesion, new SharedPreferencesTokenStore(this));
             lanzador.launch(web, new QualityEnforcer(), null, () -> abierta = true);
         } catch (Exception e) {
             throw new IllegalStateException(e);

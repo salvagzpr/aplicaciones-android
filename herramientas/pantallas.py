@@ -67,6 +67,24 @@ else:
             if n.get("text") == nombre:
                 a = list(map(int, re.findall(r"\d+", n.get("bounds")))); sh(f"input draganddrop {(a[0]+a[2])//2} {(a[1]+a[3])//2} {x} {y} 2500"); time.sleep(2); return
         print("no está en el cajón:", nombre)
+    APPS = {"MisAplicaciones": "Mis aplicaciones", "InspiracionApp": "Inspiración", "Garaje": "Garaje", "Piano": "Piano", "Idiomas": "Idiomas", "CosasSueltas": "Notas y tareas"}
+    def delante():  # la dirección no se ve: manda la tarea que está delante y el título de su página
+        t = re.search(r"topResumedActivity=.*?(\S+) t(\d+)", sh("dumpsys activity activities")); titulo = [n.get("text") for n in arbol() if "WebView" in (n.get("class") or "")]
+        tarea = re.search(r"Task\{[^}]*#%s [^}]*?A=\d+:(\S+)" % (t and t[2]), sh("dumpsys activity activities"))
+        return (tarea[1].split(".")[-1].rstrip("}") if tarea else "?", titulo[:1])
+    def cruza(version):
+        """Abre cada aplicación con otra recién abierta, sin pausa y pasando por el inicio, y mira cuál sale."""
+        print("== cruces,", version); orden = ["MisAplicaciones", "InspiracionApp", "Garaje", "MisAplicaciones", "InspiracionApp", "Piano", "Idiomas", "CosasSueltas", "InspiracionApp", "MisAplicaciones"]
+        for modo in ("seguidas", "por el inicio"):
+            sh("am force-stop com.android.chrome"); sh("am force-stop io.github.salvagzpr.logos")
+            for k, c in enumerate(orden):
+                if modo != "seguidas": sh("input keyevent HOME")
+                abre(f"io.github.salvagzpr.logos/.apps.{c}"); time.sleep(9 if k else 20)
+                print(modo, k, "pedida:", APPS[c], "| sale:", *delante())
+                if k in (1, 4): foto(f"cruce-{version}-{modo[:3]}-{k}")
+    if __import__("os").path.exists("/tmp/publicada.apk"):
+        adb("install", "-r", "/tmp/publicada.apk"); cruza("publicada"); adb("uninstall", "io.github.salvagzpr.logos"); adb("install", "/tmp/logos-prueba.apk")
+    cruza("nueva"); sh("am force-stop com.android.chrome")
     abre("io.github.salvagzpr.logos/.Logos"); time.sleep(8); foto("01-portada"); baja(); foto("01b-abajo")
     sh("input keyevent HOME"); time.sleep(2); sh("input swipe 540 2000 540 500 300"); time.sleep(3); foto("02-cajon")
     for k, n in enumerate(("Garaje", "Francés", "Idiomas")): lleva(n, 200 + 300 * k, 1000)

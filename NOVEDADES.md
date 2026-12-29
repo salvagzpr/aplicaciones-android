@@ -1,5 +1,8 @@
 # Novedades
 
+## 30/12/2026
+- Logos: al abrir una aplicación ya no puede salir otra que estuviera abierta.
+
 ## 29/12/2026
 - Logos: iconos limpios, sin la marca de la esquina. Son aplicaciones normales, en el cajón.
 - Logos: primera versión, con doce aplicaciones.
