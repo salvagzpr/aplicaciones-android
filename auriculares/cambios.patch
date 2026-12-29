@@ -1092,6 +1092,43 @@ index 0000000..3840651
 +        }
 +    }
 +}
+diff --git a/android/app/src/main/java/com/oppzippy/openscq30/ui/devicesettings/screens/SettingCategoryScreen.kt b/android/app/src/main/java/com/oppzippy/openscq30/ui/devicesettings/screens/SettingCategoryScreen.kt
+index 6d770b1..f38b30c 100644
+--- a/android/app/src/main/java/com/oppzippy/openscq30/ui/devicesettings/screens/SettingCategoryScreen.kt
++++ b/android/app/src/main/java/com/oppzippy/openscq30/ui/devicesettings/screens/SettingCategoryScreen.kt
+@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Row
+ import androidx.compose.foundation.layout.Spacer
+ import androidx.compose.foundation.layout.fillMaxWidth
+ import androidx.compose.foundation.layout.height
++import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+ import androidx.compose.foundation.rememberScrollState
+ import androidx.compose.foundation.shape.CircleShape
+@@ -20,6 +21,7 @@ import androidx.compose.foundation.verticalScroll
+ import androidx.compose.material3.AlertDialog
+ import androidx.compose.material3.Button
+ import androidx.compose.material3.ExperimentalMaterial3Api
++import androidx.compose.material3.HorizontalDivider
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.IconButton
+ import androidx.compose.material3.MaterialTheme
+@@ -92,11 +94,13 @@ private fun FallbackSettingCategoryScreen(
+         setSettings(listOf(Pair(settingId, value)))
+     }
+     Column(
+-        modifier = Modifier.verticalScroll(rememberScrollState()),
+-        verticalArrangement = Arrangement.spacedBy(4.dp),
++        modifier = Modifier.verticalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, bottom = 32.dp),
+     ) {
+-        settings.forEach { (settingId, setting) ->
++        settings.forEachIndexed { index, (settingId, setting) ->
+             val name = translateSettingId(settingId)
++            if (index > 0) {
++                HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant)
++            }
+             when (setting) {
+                 is Setting.ToggleSetting -> Toggle(
+                     name = name,
 diff --git a/android/app/src/main/java/com/oppzippy/openscq30/ui/theme/Color.kt b/android/app/src/main/java/com/oppzippy/openscq30/ui/theme/Color.kt
 index efcd9de..ad89719 100644
 --- a/android/app/src/main/java/com/oppzippy/openscq30/ui/theme/Color.kt
@@ -1332,6 +1369,27 @@ index 0000000..89a85f3
 +        drawRoundRect(Color.White.copy(alpha = 0.28f), at(-10.6f, -6f), Size(1.8f * u, 34f * u), CornerRadius(u))
 +    }
 +}
+diff --git a/android/app/src/main/java/com/oppzippy/openscq30/ui/utils/Select.kt b/android/app/src/main/java/com/oppzippy/openscq30/ui/utils/Select.kt
+index 896cccd..1fc2d99 100644
+--- a/android/app/src/main/java/com/oppzippy/openscq30/ui/utils/Select.kt
++++ b/android/app/src/main/java/com/oppzippy/openscq30/ui/utils/Select.kt
+@@ -20,6 +20,7 @@ import androidx.compose.material3.Button
+ import androidx.compose.material3.Card
+ import androidx.compose.material3.ExperimentalMaterial3Api
+ import androidx.compose.material3.FilledIconButton
++import androidx.compose.material3.FilledTonalButton
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.ProvideTextStyle
+@@ -96,7 +97,7 @@ fun Select(
+     @Composable
+     fun Inner() {
+         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+-            Button(
++            FilledTonalButton(
+                 modifier = Modifier
+                     .weight(1f)
+                     .testTag("$name select"),
 diff --git a/android/app/src/main/res/drawable/chevron_24px.xml b/android/app/src/main/res/drawable/chevron_24px.xml
 new file mode 100644
 index 0000000..8fca10c
