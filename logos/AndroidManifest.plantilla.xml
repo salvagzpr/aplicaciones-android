@@ -1,21 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <uses-permission android:name="android.permission.INTERNET"/>
-  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
-  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
-  <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"/>
   <queries>
     <package android:name="com.android.chrome"/>
-    <package android:name="io.github.salvagzpr.auriculares"/>
   </queries>
   <application android:label="@string/nombre" android:icon="@mipmap/logos" android:allowBackup="false" android:supportsRtl="true">
     <activity android:name=".Logos" android:label="@string/nombre" android:icon="@mipmap/logos" android:theme="@style/Logos" android:launchMode="singleTask" android:exported="true">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
       <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="logos" android:host="actualizar"/></intent-filter>
     </activity>
-    <receiver android:name=".Resultado" android:exported="false"/>
-    <service android:name=".Nocturno" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false"/>
+    <activity android:name=".Abre" android:theme="@style/Web" android:taskAffinity="io.github.salvagzpr.logos.otras" android:exported="false"/>
+    <activity android:name=".Entra" android:theme="@android:style/Theme.NoDisplay" android:taskAffinity="" android:excludeFromRecents="true" android:exported="false"/>
 <!--APLICACIONES-->
   </application>
 </manifest>

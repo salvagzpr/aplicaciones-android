@@ -1,13 +1,13 @@
 # Logos
 
-Una aplicación Android con una entrada por cada aplicación web. Cada entrada abre su web a pantalla completa con Chrome, donde están los datos: se ve lo mismo que en la instalada desde el navegador.
+Una aplicación Android que pone los iconos de las aplicaciones web en la pantalla de inicio y les cambia el dibujo cuando hace falta. Cada icono abre su web a pantalla completa con Chrome, donde están los datos: se ve lo mismo que en la instalada desde el navegador.
 
-**Cambiar un logo:** subir los iconos nuevos al repositorio de la aplicación, como siempre. La acción `logos` los recoge sola cada noche; para que sea al momento, Actions → logos → Run workflow. En el móvil: botón «Actualizar logos», pulsación larga en cualquier logo → «Actualizar logos», o nada (de noche, cargando y con wifi, se actualiza sola).
+**Cambiar un logo:** subir los iconos nuevos al repositorio de la aplicación, como siempre. En el móvil, botón «Actualizar logos», o nada: al abrir cualquiera de ellas, una vez al día, se ponen al día solos. No se instala ni se publica nada.
 
-**Añadir una aplicación:** una línea en `logos/aplicaciones.json`.
+**Añadir una aplicación:** una línea en `logos/aplicaciones.json`. Aparece en el móvil al actualizar, sin reinstalar.
 
-`genera.py` lee el manifiesto web (nombre, colores, icono, compartir) y escribe el resto. La web `salvagzpr.github.io/.well-known/assetlinks.json` lleva la huella de la firma: sin ella se vería una barra con la dirección arriba.
+**Por qué así:** Android permite a una aplicación cambiar el dibujo de los accesos que ella ha puesto (`ShortcutManager.updateShortcuts`). No sirve para los que instala Chrome.
 
-**Avisos de Android, comprobados en el móvil virtual (29/12/2026):** la primera vez pide «Permitir de esta fuente». Con cada versión nueva, Play Protect puede pedir «Analizar aplicación», porque no la ha visto antes: se acepta. No desactivar Play Protect para ahorrarlo. Si eso sale de noche, la actualización espera al siguiente toque del botón.
+**Solo hay que publicar una versión** si cambia el código. `genera.py` lee los manifiestos web y escribe iconos, colores y actividades. `salvagzpr.github.io/.well-known/assetlinks.json` lleva la huella de la firma: sin ella se vería una barra con la dirección arriba.
 
-**Prueba completa:** Actions → prueba-actualizacion. Instala la versión anterior y pulsa el botón; el resultado queda en la rama `pruebas-actualizacion`.
+**Pruebas:** la acción `logos` instala una copia con el logo de Piano cambiado y comprueba que el botón lo arregla; `prueba-instalacion` descarga lo publicado con Chrome y enseña los avisos de Android.

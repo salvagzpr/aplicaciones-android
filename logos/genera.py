@@ -4,9 +4,9 @@ Uso: genera.py carpeta_con_los_repositorios
 Cada aplicación tiene su propia actividad: así tiene su logo, su nombre y su hueco en «recientes».
 No cambiar nunca el nombre de una actividad ya publicada: el móvil quitaría su logo de la pantalla.
 """
-import hashlib, io, json, pathlib, shutil, sys
+import hashlib, io, json, os, pathlib, shutil, sys
 from xml.sax.saxutils import escape, quoteattr
-from PIL import Image, ImageFilter
+from PIL import Image, ImageFilter, ImageOps
 
 AQUI = pathlib.Path(__file__).parent
 MAIN = AQUI / "app/src/main"
@@ -45,10 +45,6 @@ def color(c, defecto):
     return "#" + "".join(x * 2 for x in c[1:]) if len(c) == 4 else c
 
 
-ATAJO = '''<shortcut android:shortcutId="logos_{id}" android:enabled="true" android:icon="@mipmap/logos" android:shortcutShortLabel="@string/actualizar">
-    <intent android:action="io.github.salvagzpr.logos.ACTUALIZAR" android:targetPackage="io.github.salvagzpr.logos" android:targetClass="io.github.salvagzpr.logos.Logos"/>
-  </shortcut>'''
-
 for app in datos["aplicaciones"]:
     repo = app["repo"]; carpeta = repos / repo
     archivo = next(p for p in (carpeta / "manifest.json", carpeta / "manifest.webmanifest") if p.exists())
@@ -56,7 +52,10 @@ for app in datos["aplicaciones"]:
     ident = repo.replace("-", "_"); clase = "".join(x.capitalize() for x in repo.split("-"))
     pngs = [i for i in m["icons"] if "512" in i.get("sizes", "") and ".png" in i["src"]]
     elegido = next((i for i in pngs if "maskable" in (i.get("purpose") or "")), pngs[0])
-    icono(ident, Image.open(carpeta / elegido["src"].split("?")[0]))
+    logo = Image.open(carpeta / elegido["src"].split("?")[0])
+    if os.environ.get("LOGO_VIEJO") == repo:  # solo en la prueba: un logo distinto, para ver cómo cambia
+        logo = ImageOps.invert(logo.convert("RGB"))
+    icono(ident, logo)
     nombre = app.get("nombre") or m["name"]; nombres.append(nombre)
     url = datos["sitio"] + repo + "/"
     barra, fondo = color(m.get("theme_color"), "#101418"), color(m.get("background_color"), "#101418")
@@ -65,7 +64,6 @@ for app in datos["aplicaciones"]:
     estilos.append(f'<style name="{ident}" parent="Web"><item name="android:windowSplashScreenBackground">@color/{ident}</item><item name="android:windowBackground">@color/{ident}</item></style>')
     (JAVA / f"{clase}.java").write_text(
         f"package io.github.salvagzpr.logos.apps;\n\n/** Generado por genera.py. */\npublic class {clase} extends io.github.salvagzpr.logos.Web {{}}\n")
-    (RES / f"xml/atajo_{ident}.xml").write_text('<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">\n  ' + ATAJO.format(id=ident) + "\n</shortcuts>\n")
     comparte, extra = m.get("share_target"), ""
     if comparte:
         comparte = dict(comparte, action=url + comparte["action"].removeprefix("./"))
@@ -77,9 +75,7 @@ for app in datos["aplicaciones"]:
         extra += '\n      <intent-filter><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/>' + "".join(f'<data android:mimeType="{t}"/>' for t in dict.fromkeys(tipos)) + "</intent-filter>"
     actividades.append(f'''    <activity android:name=".apps.{clase}" android:label={quoteattr(nombre)} android:icon="@mipmap/{ident}" android:theme="@style/{ident}" android:taskAffinity="io.github.salvagzpr.logos.{ident}" android:exported="true">
       <meta-data android:name="url" android:value="{url}"/>
-      <meta-data android:name="barra" android:resource="@color/{ident}_barra"/>
-      <meta-data android:name="android.app.shortcuts" android:resource="@xml/atajo_{ident}"/>
-      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>{extra}
+      <meta-data android:name="barra" android:resource="@color/{ident}_barra"/>{extra}
     </activity>''')
 
 icono("logos", Image.open(AQUI / "logo.png"))

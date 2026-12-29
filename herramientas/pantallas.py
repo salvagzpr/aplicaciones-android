@@ -46,23 +46,27 @@ if cual == "auriculares":
     toca("Personalizado"); foto("08-ecualizador-propio"); baja(); foto("09-ecualizador-abajo"); sh("input keyevent BACK"); time.sleep(2); baja()
     toca("Controles táctiles"); foto("10-controles"); sh("input keyevent BACK"); time.sleep(2)
     sh("cmd uimode night yes"); time.sleep(4); toca("Toque para conectar", 2); time.sleep(4); foto("11-oscuro"); baja(); foto("12-oscuro-abajo")
-elif cual == "actualizacion":
-    # parte de la versión anterior y pulsa el botón, como en el móvil de verdad
-    v = lambda: re.findall(r"versionCode=(\d+)", sh("dumpsys package io.github.salvagzpr.logos"))[:1]
-    antes = v()
-    abre("io.github.salvagzpr.logos/.Logos"); time.sleep(5); toca("Actualizar logos"); toca("Allow from this source"); time.sleep(2); foto("00-permiso"); sh("input keyevent BACK"); time.sleep(4); foto("01-al-volver"); toca("Scan app", 3); time.sleep(12); foto("01b-analizada"); toca("Install", 2); time.sleep(25); foto("02-despues")
-    print("versión antes", antes, "después", v(), "ACTUALIZADA" if v() != antes else "SIGUE IGUAL")
-    abre("io.github.salvagzpr.logos/.Logos"); time.sleep(5); foto("03-abierta"); toca("Instalar también Auriculares"); time.sleep(20); toca("Install", 2); time.sleep(5); toca("Scan app", 3); time.sleep(12); foto("04-auriculares"); toca("Install", 2); time.sleep(20); foto("05-instalada"); print(sh("pm list packages | grep salvagzpr"))
+elif cual == "instalacion":
+    # el mismo camino que en un móvil de verdad: abrir el enlace en Chrome, descargar e instalar
+    sh("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line"); sh("am set-debug-app --persistent com.android.chrome")
+    time.sleep(20)
+    for app in ("logos", "auriculares"):
+        sh(f"am start -a android.intent.action.VIEW -d https://github.com/salvagzpr/aplicaciones-android/releases/download/{app}/{app}.apk com.android.chrome"); time.sleep(12); foto(f"{app}-1-enlace")
+        for t in ("Download anyway", "Keep", "Download"): toca(t, 1)
+        time.sleep(15); foto(f"{app}-2-descargado"); toca("Open", 3); time.sleep(4); foto(f"{app}-3-abrir")
+        if toca("Settings", 1): toca("Allow from this source", 3); sh("input keyevent BACK"); time.sleep(3)
+        toca("Install", 3); time.sleep(5); foto(f"{app}-4-instalar"); toca("Scan app", 2); time.sleep(12); foto(f"{app}-5-analizada"); toca("Install", 2); time.sleep(15); foto(f"{app}-6-final"); sh("input keyevent HOME")
+    print(sh("pm list packages | grep salvagzpr"))
 else:
     # Chrome recién instalado enseña su bienvenida: se salta para ver la aplicación
     sh("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line"); sh("am set-debug-app --persistent com.android.chrome")
-    abre("io.github.salvagzpr.logos/.Logos"); time.sleep(5); foto("01-portada"); baja(); foto("02-abajo")
-    toca("Actualizar logos"); foto("03-permiso"); sh("input keyevent BACK"); time.sleep(1)
-    sh("appops set io.github.salvagzpr.logos REQUEST_INSTALL_PACKAGES allow"); abre("io.github.salvagzpr.logos/.Logos"); time.sleep(12); foto("04-comprobado")
-    print(sh("cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER | grep salvagzpr"))
-    abre("io.github.salvagzpr.logos/.apps.Piano"); time.sleep(12); foto("05-piano"); print(sh("dumpsys activity activities | grep -E 'topResumed|affinity=.*salvagzpr' | sort -u | head"))
-    sh("input keyevent HOME"); abre("io.github.salvagzpr.logos/.apps.Garaje"); time.sleep(12); foto("06-garaje")
-    sh("input keyevent HOME"); time.sleep(1); sh("input swipe 540 2000 540 500 300"); time.sleep(3); foto("07-cajon")
-    sh("input keyevent HOME"); abre("io.github.salvagzpr.logos/.apps.Piano"); time.sleep(6); foto("08-vuelta-a-piano"); print(sh("dumpsys activity recents | grep -E 'affinity=|Recent #' | head -8"))
+    abre("io.github.salvagzpr.logos/.Logos"); time.sleep(8); foto("01-portada")
+    toca("Poner en la pantalla", exacto=False)
+    for i in range(6): foto(f"02-poner-{i}") if i < 2 else None; toca("Add to home screen", 3) or toca("Add automatically", 2)
+    foto("03-seguir"); toca("Cancel", 2); sh("input keyevent HOME"); time.sleep(3); foto("04-inicio-antes"); sh("input swipe 900 1200 100 1200 200"); foto("04b-inicio-antes")
+    abre("io.github.salvagzpr.logos/.Logos"); toca("Actualizar logos"); time.sleep(20); foto("05-actualizado")
+    sh("input keyevent HOME"); time.sleep(3); foto("06-inicio-despues"); sh("input swipe 900 1200 100 1200 200"); foto("06b-inicio-despues")
+    toca("Piano"); time.sleep(12); foto("07-piano"); toca("Teoría", 2); foto("08-piano-teoria"); sh("input keyevent HOME"); time.sleep(2); sh("input swipe 900 1200 100 1200 200"); toca("Piano"); time.sleep(5); foto("09-piano-otra-vez")
+    print(sh("dumpsys activity recents | grep -E 'affinity=|Recent #' | head -12"))
 open(f"{destino}/{cual}-registro.txt", "w").write("\n".join(l for l in adb("logcat", "-d").stdout.decode(errors="replace").split("\n") if "salvagzpr" in l or "AndroidRuntime" in l or "openscq30" in l)[-60000:])
 errores = adb("logcat", "-d", "-b", "crash").stdout.decode(errors="replace"); open(f"{destino}/{cual}-errores.txt", "w").write(errores); print(errores[:3000])

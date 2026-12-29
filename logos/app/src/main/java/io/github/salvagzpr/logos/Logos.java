@@ -2,11 +2,12 @@ package io.github.salvagzpr.logos;
 
 import android.animation.ObjectAnimator;
 import android.app.Activity;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.PackageInstaller;
-import android.content.pm.PackageManager;
+import android.content.IntentFilter;
+import android.content.pm.ShortcutManager;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
@@ -15,9 +16,7 @@ import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
-import android.net.Uri;
 import android.os.Bundle;
-import android.provider.Settings;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -31,24 +30,34 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.List;
-import org.json.JSONObject;
 
 /** Todos los logos a la vista y un botón para ponerlos al día. */
 public class Logos extends Activity {
     private static final String ACTUALIZAR = "io.github.salvagzpr.logos.ACTUALIZAR";
+    private static final String COLOCADO = "io.github.salvagzpr.logos.COLOCADO";
     private final List<View> logos = new ArrayList<>();
     private Luces luces;
     private Boton boton;
     private TextView estado;
-    private TextView auriculares;
+    private TextView poner;
+    private GridLayout rejilla;
     private boolean ocupado;
-    private String pendiente;
+    private boolean poniendo;
+
+    /** La pantalla de inicio avisa de que ha colocado uno: se sigue con el siguiente. */
+    private final BroadcastReceiver colocado = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context c, Intent i) {
+            poniendo = true;
+            if (hasWindowFocus()) boton.postDelayed(Logos.this::sigue, 300);
+        }
+    };
 
     @Override
     protected void onCreate(Bundle guardado) {
         super.onCreate(guardado);
         getWindow().setDecorFitsSystemWindows(false);
-        Resultado.pantalla = this;
+        registerReceiver(colocado, new IntentFilter(COLOCADO), RECEIVER_NOT_EXPORTED);
         FrameLayout raiz = new FrameLayout(this);
         List<Integer> colores = new ArrayList<>();
         ScrollView rueda = new ScrollView(this);
@@ -62,31 +71,22 @@ public class Logos extends Activity {
         estado.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         columna.addView(estado);
 
-        GridLayout rejilla = new GridLayout(this);
+        rejilla = new GridLayout(this);
         rejilla.setColumnCount(3);
-        for (ActivityInfo a : actividades()) {
-            colores.add(getColor(a.metaData.getInt("barra")));
-            View logo = logo(a);
-            GridLayout.LayoutParams p = new GridLayout.LayoutParams(
-                    GridLayout.spec(GridLayout.UNDEFINED), GridLayout.spec(GridLayout.UNDEFINED, 1f));
-            p.width = 0;
-            p.topMargin = dp(18);
-            rejilla.addView(logo, p);
-            logos.add(logo);
-        }
+        for (Catalogo.App a : pinta()) colores.add(a.barra);
         columna.addView(rejilla);
 
-        auriculares = texto("", 16, true);
-        auriculares.setGravity(Gravity.CENTER);
-        auriculares.setPadding(dp(12), dp(28), dp(12), dp(16));
-        auriculares.setOnClickListener(v -> comprueba(true));
-        columna.addView(auriculares);
+        poner = texto("", 17, true);
+        poner.setGravity(Gravity.CENTER);
+        poner.setPadding(dp(12), dp(28), dp(12), dp(16));
+        poner.setOnClickListener(v -> pon());
+        columna.addView(poner);
         rueda.addView(columna);
         luces = new Luces(this, colores);
         raiz.addView(luces);
         raiz.addView(rueda);
         boton = new Boton(this);
-        boton.setOnClickListener(v -> comprueba(false));
+        boton.setOnClickListener(v -> actualiza());
         FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(-1, dp(68), Gravity.BOTTOM);
         raiz.addView(boton, p);
         raiz.setOnApplyWindowInsetsListener((v, i) -> {
@@ -98,7 +98,6 @@ public class Logos extends Activity {
         });
         setContentView(raiz);
         reposo();
-        Nocturno.programa(this);
         if (guardado == null) pedido(getIntent());
     }
 
@@ -111,83 +110,108 @@ public class Logos extends Activity {
     /** Se llega con la orden dada desde la pulsación larga en un logo o desde «Mis aplicaciones». */
     private void pedido(Intent i) {
         if (ACTUALIZAR.equals(i.getAction()) || (i.getData() != null && "logos".equals(i.getData().getScheme()))) {
-            comprueba(false);
+            actualiza();
         }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        Resultado.pantalla = this;
-        if (pendiente != null && getPackageManager().canRequestPackageInstalls()) {
-            boolean soloAuriculares = pendiente.equals(Actualizador.AURICULARES);
-            pendiente = null;
-            comprueba(soloAuriculares);
-        }
+        if (!ocupado) reposo();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean conFoco) {
+        super.onWindowFocusChanged(conFoco);
+        if (conFoco) boton.postDelayed(this::sigue, 300);
     }
 
     @Override
     protected void onDestroy() {
-        if (Resultado.pantalla == this) Resultado.pantalla = null;
+        unregisterReceiver(colocado);
         super.onDestroy();
     }
 
     private void reposo() {
         ocupado = false;
         boton.pon("Actualizar logos", -1);
-        long a = Actualizador.instalada(this, Actualizador.AURICULARES);
-        auriculares.setText(a == 0 ? "Instalar también Auriculares" : "Auriculares instalada: se actualiza con este mismo botón");
-        auriculares.setClickable(a == 0);
-        if (estado.length() == 0) di("Un toque y todos los logos quedan como la última versión publicada.");
+        int faltan = faltan().size();
+        poner.setText(faltan == 0 ? "Todos están en la pantalla de inicio"
+                : "Poner en la pantalla de inicio (" + faltan + ")");
+        poner.setClickable(faltan > 0);
+        if (estado.length() == 0) di("Los logos que ponga desde aquí cambian con el botón, sin instalar nada.");
     }
 
     private void di(String t) { estado.setText(t); }
 
-    private void comprueba(boolean soloAuriculares) {
+    private void actualiza() {
         if (ocupado) return;
-        if (!getPackageManager().canRequestPackageInstalls()) {
-            pendiente = soloAuriculares ? Actualizador.AURICULARES : Actualizador.LOGOS;
-            di("Solo esta vez: active «Permitir de esta fuente» y vuelva atrás.");
-            startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())));
-            return;
-        }
         ocupado = true;
-        boton.pon("Buscando…", 0);
+        boton.pon("Actualizando…", 60);
         gira();
         new Thread(() -> {
+            String dice;
             try {
-                JSONObject a = soloAuriculares || Actualizador.instalada(this, Actualizador.AURICULARES) > 0
-                        ? Actualizador.nueva(this, Actualizador.AURICULARES) : null;
-                if (a != null) baja(Actualizador.AURICULARES, a, "Auriculares");
-                JSONObject l = soloAuriculares ? null : Actualizador.nueva(this, Actualizador.LOGOS);
-                if (l != null) baja(Actualizador.LOGOS, l, "Logos nuevos");
-                if (a == null && l == null) {
-                    runOnUiThread(() -> { di("Ya está todo al día."); reposo(); });
-                }
+                List<String> cambiadas = Catalogo.actualiza(this);
+                dice = cambiadas.isEmpty() ? "Ya estaban todos al día." : "Al día: " + String.join(", ", cambiadas) + ".";
+            } catch (java.net.UnknownHostException e) {
+                dice = "No hay conexión a internet. No ha cambiado nada.";
             } catch (Exception e) {
-                runOnUiThread(() -> {
-                    di("No se ha podido actualizar: " + e.getMessage() + ". Compruebe la conexión y vuelva a tocar.");
-                    reposo();
-                });
+                dice = "No se ha podido actualizar (" + e.getMessage() + "). No ha cambiado nada.";
             }
+            String fin = dice;
+            runOnUiThread(() -> {
+                di(fin);
+                pinta();
+                reposo();
+            });
         }).start();
     }
 
-    private void baja(String cual, JSONObject v, String nombre) throws Exception {
-        Actualizador.instala(this, cual, v, x -> runOnUiThread(() -> boton.pon(nombre + ": " + x + " %", x)));
-        runOnUiThread(() -> {
-            boton.pon("Instalando…", 100);
-            di(cual.equals(Actualizador.LOGOS)
-                    ? "Poniendo los logos nuevos. Esta pantalla se cerrará sola al terminar."
-                    : "Instalando Auriculares…");
-        });
+    private List<Catalogo.App> faltan() {
+        List<Catalogo.App> r = Catalogo.todas(this);
+        List<String> puestas = Catalogo.puestas(this);
+        r.removeIf(a -> puestas.contains(a.id));
+        return r;
     }
 
-    void resultado(String cual, int codigo, String mensaje) {
-        if (codigo == PackageInstaller.STATUS_SUCCESS) di("Hecho.");
-        else if (codigo == PackageInstaller.STATUS_FAILURE_ABORTED) di("Instalación cancelada. No ha cambiado nada.");
-        else di("Android no ha dejado instalarla (" + mensaje + "). No ha cambiado nada.");
+    private void sigue() {
+        if (poniendo) pon();
+    }
+
+    /** De uno en uno, porque Android pide confirmar cada acceso. */
+    private void pon() {
+        poniendo = false;
         reposo();
+        ShortcutManager inicio = getSystemService(ShortcutManager.class);
+        List<Catalogo.App> faltan = faltan();
+        if (faltan.isEmpty()) {
+            di("Todos están en la pantalla de inicio.");
+            return;
+        }
+        if (!inicio.isRequestPinShortcutSupported()) {
+            di("Esta pantalla de inicio no admite accesos puestos por una aplicación.");
+            return;
+        }
+        PendingIntent aviso = PendingIntent.getBroadcast(this, 1, new Intent(COLOCADO).setPackage(getPackageName()),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        inicio.requestPinShortcut(Catalogo.acceso(this, faltan.get(0)), aviso.getIntentSender());
+    }
+
+    private List<Catalogo.App> pinta() {
+        rejilla.removeAllViews();
+        logos.clear();
+        List<Catalogo.App> todas = Catalogo.todas(this);
+        for (Catalogo.App a : todas) {
+            View logo = logo(a);
+            GridLayout.LayoutParams p = new GridLayout.LayoutParams(
+                    GridLayout.spec(GridLayout.UNDEFINED), GridLayout.spec(GridLayout.UNDEFINED, 1f));
+            p.width = 0;
+            p.topMargin = dp(18);
+            rejilla.addView(logo, p);
+            logos.add(logo);
+        }
+        return todas;
     }
 
     private void gira() {
@@ -200,32 +224,18 @@ public class Logos extends Activity {
         }
     }
 
-    private List<ActivityInfo> actividades() {
-        List<ActivityInfo> r = new ArrayList<>();
-        try {
-            for (ActivityInfo a : getPackageManager().getPackageInfo(
-                    getPackageName(), PackageManager.GET_ACTIVITIES | PackageManager.GET_META_DATA).activities) {
-                if (a.metaData != null && a.metaData.containsKey("url")) r.add(a);
-            }
-        } catch (PackageManager.NameNotFoundException e) {
-            throw new IllegalStateException(e);
-        }
-        return r;
-    }
-
-    private View logo(ActivityInfo a) {
+    private View logo(Catalogo.App a) {
         LinearLayout l = new LinearLayout(this);
         l.setOrientation(LinearLayout.VERTICAL);
         l.setGravity(Gravity.CENTER_HORIZONTAL);
         ImageView i = new ImageView(this);
-        i.setImageDrawable(a.loadIcon(getPackageManager()));
+        i.setImageDrawable(a.logo);
         l.addView(i, new LinearLayout.LayoutParams(dp(76), dp(76)));
-        TextView t = texto(a.loadLabel(getPackageManager()).toString(), 14, false);
+        TextView t = texto(a.nombre, 14, false);
         t.setGravity(Gravity.CENTER);
         t.setPadding(0, dp(6), 0, 0);
         l.addView(t);
-        l.setOnClickListener(v -> startActivity(new Intent(Intent.ACTION_MAIN)
-                .addCategory(Intent.CATEGORY_LAUNCHER).setClassName(this, a.name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
+        l.setOnClickListener(v -> startActivity(Catalogo.abre(this, a.actividad, a.url, a.barra)));
         return l;
     }
 
