@@ -45,9 +45,9 @@ elif cual == "actualizacion":
     # parte de la versión anterior y pulsa el botón, como en el móvil de verdad
     v = lambda: re.findall(r"versionCode=(\d+)", sh("dumpsys package io.github.salvagzpr.logos"))[:1]
     antes = v()
-    abre("io.github.salvagzpr.logos/.Logos"); time.sleep(5); toca("Actualizar logos"); toca("Allow from this source"); time.sleep(2); foto("00-permiso"); sh("input keyevent BACK"); time.sleep(4); foto("01-al-volver"); time.sleep(30); foto("02-despues")
+    abre("io.github.salvagzpr.logos/.Logos"); time.sleep(5); toca("Actualizar logos"); toca("Allow from this source"); time.sleep(2); foto("00-permiso"); sh("input keyevent BACK"); time.sleep(4); foto("01-al-volver"); toca("Scan app", 3); time.sleep(12); foto("01b-analizada"); toca("Install", 2); time.sleep(25); foto("02-despues")
     print("versión antes", antes, "después", v(), "ACTUALIZADA" if v() != antes else "SIGUE IGUAL")
-    abre("io.github.salvagzpr.logos/.Logos"); time.sleep(5); foto("03-abierta"); toca("Instalar también Auriculares"); time.sleep(45); foto("04-auriculares"); toca("Install", 2) ; time.sleep(25); foto("05-instalada"); print(sh("pm list packages | grep salvagzpr"))
+    abre("io.github.salvagzpr.logos/.Logos"); time.sleep(5); foto("03-abierta"); toca("Instalar también Auriculares"); time.sleep(20); toca("Install", 2); time.sleep(5); toca("Scan app", 3); time.sleep(12); foto("04-auriculares"); toca("Install", 2); time.sleep(20); foto("05-instalada"); print(sh("pm list packages | grep salvagzpr"))
 else:
     # Chrome recién instalado enseña su bienvenida: se salta para ver la aplicación
     sh("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line"); sh("am set-debug-app --persistent com.android.chrome")

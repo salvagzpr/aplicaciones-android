@@ -7,3 +7,7 @@ Una aplicación Android con una entrada por cada aplicación web. Cada entrada a
 **Añadir una aplicación:** una línea en `logos/aplicaciones.json`.
 
 `genera.py` lee el manifiesto web (nombre, colores, icono, compartir) y escribe el resto. La web `salvagzpr.github.io/.well-known/assetlinks.json` lleva la huella de la firma: sin ella se vería una barra con la dirección arriba.
+
+**Avisos de Android, comprobados en el móvil virtual (29/12/2026):** la primera vez pide «Permitir de esta fuente». Con cada versión nueva, Play Protect puede pedir «Analizar aplicación», porque no la ha visto antes: se acepta. No desactivar Play Protect para ahorrarlo. Si eso sale de noche, la actualización espera al siguiente toque del botón.
+
+**Prueba completa:** Actions → prueba-actualizacion. Instala la versión anterior y pulsa el botón; el resultado queda en la rama `pruebas-actualizacion`.
