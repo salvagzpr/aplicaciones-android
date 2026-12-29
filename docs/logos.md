@@ -12,4 +12,4 @@ Una aplicación Android que trae dentro una entrada por cada aplicación web, co
 
 **Sesiones:** cada aplicación usa con Chrome su propio número de sesión (`Web.java`), sacado del nombre de su actividad. No volver al constructor corto de `TwaLauncher`: da el mismo a todas y, al abrir una, Chrome puede traer delante la anterior.
 
-**Pruebas:** primero abre las aplicaciones cruzadas con la versión publicada y con la nueva, y anota cuál sale. Después, instala una copia con el logo de Garaje cambiado, la actualiza y comprueba que el icono cambia en su sitio; `prueba-instalacion` descarga lo publicado con Chrome y enseña los avisos de Android.
+**Pruebas:** la acción `prueba-cruces` abre unas aplicaciones con otras a medio cerrar, en la versión anterior y en la publicada, y anota cuál sale. La acción `logos` instala una copia con el logo de Garaje cambiado, la actualiza y comprueba que el icono cambia en su sitio; `prueba-instalacion` descarga lo publicado con Chrome y enseña los avisos de Android.
