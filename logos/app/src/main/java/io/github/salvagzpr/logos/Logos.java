@@ -234,7 +234,7 @@ public class Logos extends Activity {
         t.setText(s);
         t.setTextColor(Color.WHITE);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, tamano);
-        if (fuerte) t.setTypeface(Typeface.create("sans-serif", 700, false));
+        if (fuerte) t.setTypeface(Typeface.create(Typeface.SANS_SERIF, 700, false));
         return t;
     }
 
@@ -278,7 +278,7 @@ public class Logos extends Activity {
             setFocusable(true);
             letra.setColor(Color.WHITE);
             letra.setTextAlign(Paint.Align.CENTER);
-            letra.setTypeface(Typeface.create("sans-serif", 700, false));
+            letra.setTypeface(Typeface.create(Typeface.SANS_SERIF, 700, false));
             letra.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 20, getResources().getDisplayMetrics()));
         }
 
