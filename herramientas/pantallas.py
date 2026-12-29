@@ -27,8 +27,8 @@ for e in ("window_animation_scale", "transition_animation_scale", "animator_dura
 adb("logcat", "-c")
 if cual == "auriculares":
     sh("cmd locale set-app-locales io.github.salvagzpr.auriculares --locales es-ES")
+    for permiso in ("BLUETOOTH_CONNECT", "BLUETOOTH_SCAN", "POST_NOTIFICATIONS"): sh(f"pm grant io.github.salvagzpr.auriculares android.permission.{permiso}")
     print(sh("pm list packages | grep salvagzpr")); print(abre("io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity")); time.sleep(8); foto("00-inicio")
-    for permiso in ("Permitir", "Allow"): toca(permiso, 1)
     toca("Agregar"); toca("Buscar", 2, False) or sh("input tap 540 400"); sh("input text P31i"); time.sleep(3)
     toca("SoundcoreD1202"); toca("Modo demostración"); toca("Soundcore P31i", exacto=True); time.sleep(3); foto("01-lista")
     toca("Toque para conectar"); time.sleep(6); foto("02-portada")
@@ -37,6 +37,13 @@ if cual == "auriculares":
     toca("Personalizado"); foto("08-ecualizador-propio"); baja(); foto("09-ecualizador-abajo"); sh("input keyevent BACK"); time.sleep(2)
     toca("Controles táctiles"); foto("10-controles"); sh("input keyevent BACK"); time.sleep(2)
     sh("cmd uimode night yes"); time.sleep(4); foto("11-oscuro"); baja(); foto("12-oscuro-abajo")
+elif cual == "actualizacion":
+    # parte de la versión anterior y pulsa el botón, como en el móvil de verdad
+    v = lambda: re.findall(r"versionCode=(\d+)", sh("dumpsys package io.github.salvagzpr.logos"))[:1]
+    antes = v(); sh("appops set io.github.salvagzpr.logos REQUEST_INSTALL_PACKAGES allow")
+    abre("io.github.salvagzpr.logos/.Logos"); time.sleep(5); toca("Actualizar logos"); time.sleep(4); foto("01-al-pulsar"); time.sleep(30); foto("02-despues")
+    print("versión antes", antes, "después", v(), "ACTUALIZADA" if v() != antes else "SIGUE IGUAL")
+    abre("io.github.salvagzpr.logos/.Logos"); time.sleep(5); foto("03-abierta"); toca("Instalar también Auriculares"); time.sleep(45); foto("04-auriculares"); toca("Install", 2) ; time.sleep(25); foto("05-instalada"); print(sh("pm list packages | grep salvagzpr"))
 else:
     # Chrome recién instalado enseña su bienvenida: se salta para ver la aplicación
     sh("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line"); sh("am set-debug-app --persistent com.android.chrome")
