@@ -44,8 +44,8 @@ if cual == "auriculares":
 elif cual == "actualizacion":
     # parte de la versión anterior y pulsa el botón, como en el móvil de verdad
     v = lambda: re.findall(r"versionCode=(\d+)", sh("dumpsys package io.github.salvagzpr.logos"))[:1]
-    antes = v(); sh("appops set io.github.salvagzpr.logos REQUEST_INSTALL_PACKAGES allow")
-    abre("io.github.salvagzpr.logos/.Logos"); time.sleep(5); toca("Actualizar logos"); time.sleep(4); foto("01-al-pulsar"); time.sleep(30); foto("02-despues")
+    antes = v()
+    abre("io.github.salvagzpr.logos/.Logos"); time.sleep(5); toca("Actualizar logos"); toca("Allow from this source"); time.sleep(2); foto("00-permiso"); sh("input keyevent BACK"); time.sleep(4); foto("01-al-volver"); time.sleep(30); foto("02-despues")
     print("versión antes", antes, "después", v(), "ACTUALIZADA" if v() != antes else "SIGUE IGUAL")
     abre("io.github.salvagzpr.logos/.Logos"); time.sleep(5); foto("03-abierta"); toca("Instalar también Auriculares"); time.sleep(45); foto("04-auriculares"); toca("Install", 2) ; time.sleep(25); foto("05-instalada"); print(sh("pm list packages | grep salvagzpr"))
 else:

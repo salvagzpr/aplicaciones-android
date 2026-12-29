@@ -1,6 +1,6 @@
 name: logos
 on:
-  push: {branches: [main], paths: ['logos/**', 'herramientas/**', '.github/workflows/logos.yml']}
+  push: {branches: [main], paths: ['logos/**', 'herramientas/firma*', 'herramientas/publica.sh', '.github/workflows/logos.yml']}
   schedule: [{cron: '23 3 * * *'}]
   workflow_dispatch: {}
 permissions: {contents: write}
