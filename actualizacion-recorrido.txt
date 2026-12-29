@@ -1,0 +1,21 @@
+package:/system/framework/framework-res.apk
+Performing Streamed Install
+Success
+foto 00-permiso
+foto 01-al-volver
+foto 01b-analizada
+NO ENCONTRADO: Install ['Harmful app blocked', 'Logos', 'This app may be harmful.', 'More details', 'Got it']
+foto fallo-Install
+foto 02-despues
+versión antes ['9'] después ['9'] SIGUE IGUAL
+foto 03-abierta
+NO ENCONTRADO: Scan app ['Logos', 'Hecho.', 'Mis aplicaciones', 'Periódico', 'Notas y tareas', 'Piano', 'Francés', 'Idiomas', 'Finanzas', 'Garaje', 'Comida', 'Wishlist', 'Natureza', 'Inspiración', 'Auriculares instalada: se actualiza con este mismo botón', 'Actualizar logos']
+foto fallo-Scanapp
+foto 04-auriculares
+NO ENCONTRADO: Install ['Logos', 'Hecho.', 'Mis aplicaciones', 'Periódico', 'Notas y tareas', 'Piano', 'Francés', 'Idiomas', 'Finanzas', 'Garaje', 'Comida', 'Wishlist', 'Natureza', 'Inspiración', 'Auriculares instalada: se actualiza con este mismo botón', 'Actualizar logos']
+foto fallo-Install
+foto 05-instalada
+package:io.github.salvagzpr.auriculares
+package:io.github.salvagzpr.logos
+
+
