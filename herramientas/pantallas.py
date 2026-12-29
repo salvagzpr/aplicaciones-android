@@ -49,13 +49,14 @@ if cual == "auriculares":
 elif cual == "instalacion":
     # el mismo camino que en un móvil de verdad: abrir el enlace en Chrome, descargar e instalar
     sh("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line"); sh("am set-debug-app --persistent com.android.chrome")
-    sh("pm grant com.android.chrome android.permission.POST_NOTIFICATIONS"); time.sleep(20)
+    sh("pm grant com.android.chrome android.permission.POST_NOTIFICATIONS"); sh("appops set --uid com.android.chrome REQUEST_INSTALL_PACKAGES allow"); sh("appops set com.android.chrome REQUEST_INSTALL_PACKAGES allow"); time.sleep(20)
     for app in ("logos", "auriculares"):
         sh(f"am start -a android.intent.action.VIEW -d https://github.com/salvagzpr/aplicaciones-android/releases/download/{app}/{app}.apk com.android.chrome"); time.sleep(12); foto(f"{app}-1-enlace")
         toca("Download anyway", 3)
         time.sleep(15); foto(f"{app}-2-descargado"); sh("cmd statusbar expand-notifications"); time.sleep(2); foto(f"{app}-2b-avisos"); toca(f"{app}.apk", 4, False); time.sleep(5); foto(f"{app}-3-abrir")
-        if toca("Settings", 1): toca("Allow from this source", 3); sh("input keyevent BACK"); time.sleep(3)
-        toca("Install", 3); time.sleep(5); foto(f"{app}-4-instalar"); toca("Scan app", 2); time.sleep(12); foto(f"{app}-5-analizada"); toca("Install", 2); time.sleep(15); foto(f"{app}-6-final"); sh("input keyevent HOME")
+        if toca("Settings", 1):  # al dar el permiso Android cierra Chrome: se vuelve a abrir la descarga
+            toca("Allow from this source", 3); sh("input keyevent HOME"); time.sleep(3); sh("cmd statusbar expand-notifications"); time.sleep(2); toca(f"{app}.apk", 3, False); time.sleep(4)
+        toca("Install", 3); time.sleep(5); foto(f"{app}-4-instalar"); toca("Scan app", 2); time.sleep(12); foto(f"{app}-5-analizada"); toca("Install", 2); time.sleep(15); foto(f"{app}-6-final"); toca("Got it", 1); sh("input keyevent HOME"); sh("am force-stop com.android.chrome"); time.sleep(3)
     print(sh("pm list packages | grep salvagzpr"))
 else:
     # Chrome recién instalado enseña su bienvenida: se salta para ver la aplicación
