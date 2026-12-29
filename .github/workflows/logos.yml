@@ -32,10 +32,10 @@ jobs:
           (cd logos && bash gradlew --console=plain assembleRelease 2>&1 | tee /tmp/pruebas/logos-compilacion.txt; exit ${PIPESTATUS[0]})
           bash herramientas/firma.sh logos/app/build/outputs/apk/release/app-release-unsigned.apk /tmp/logos.apk | tee /tmp/pruebas/logos-firma.txt
       - name: Permitir el móvil virtual
-        if: steps.lee.outputs.cambia == 'si' && github.event_name != 'schedule'
+        if: steps.lee.outputs.cambia == 'si'
         run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Probar en un móvil virtual
-        if: steps.lee.outputs.cambia == 'si' && github.event_name != 'schedule'
+        if: steps.lee.outputs.cambia == 'si'
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -43,7 +43,7 @@ jobs:
           target: google_apis_playstore
           arch: x86_64
           profile: pixel_7
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -change-locale es-ES
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: bash herramientas/prueba.sh logos /tmp/logos.apk
       - name: Guardar las pruebas
         if: always() && steps.lee.outputs.cambia == 'si'
@@ -54,5 +54,6 @@ jobs:
         env: {GH_TOKEN: '${{ github.token }}', FIRMA: "${{ secrets.FIRMA_ANDROID != '' }}"}
         run: |
           [ "$FIRMA" = true ] || { echo "::warning::Falta FIRMA_ANDROID: no se publica."; exit 0; }
+          [ -f /tmp/instalada ] || { echo "::error::No se instaló bien en el móvil virtual: no se publica."; exit 1; }
           bash herramientas/publica.sh logos /tmp/logos.apk "$NUMERO" "Logos"
           gh release upload logos /tmp/huella.txt --clobber

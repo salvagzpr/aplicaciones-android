@@ -19,10 +19,10 @@ jobs:
         continue-on-error: true
         with:
           api-level: 35
-          target: google_apis
+          target: google_apis_playstore
           arch: x86_64
           profile: pixel_7
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -change-locale es-ES
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: bash herramientas/prueba.sh auriculares /tmp/apk/auriculares-x86_64.apk
       - env: {TOKEN: '${{ github.token }}'}
         run: bash herramientas/guarda_pruebas.sh auriculares

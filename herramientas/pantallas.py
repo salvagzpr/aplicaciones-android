@@ -26,6 +26,7 @@ def baja(n=1):
 for e in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"): sh(f"settings put global {e} 0")
 adb("logcat", "-c")
 if cual == "auriculares":
+    sh("cmd locale set-app-locales io.github.salvagzpr.auriculares --locales es-ES")
     print(sh("pm list packages | grep salvagzpr")); print(abre("io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity")); time.sleep(8); foto("00-inicio")
     for permiso in ("Permitir", "Allow"): toca(permiso, 1)
     toca("Agregar"); toca("Buscar", 2, False) or sh("input tap 540 400"); sh("input text P31i"); time.sleep(3)

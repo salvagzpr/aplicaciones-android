@@ -72,8 +72,9 @@ for app in datos["aplicaciones"]:
         # el nombre del archivo va siempre en lista, que es como lo lee la biblioteca de Google
         nombres_xml = quoteattr(json.dumps(comparte))
         extra = f'\n      <meta-data android:name="comparte" android:value={nombres_xml}/>'
-        tipos = ["text/plain"] + [t for f in comparte["params"].get("files", []) for t in f["accept"]]
-        extra += '\n      <intent-filter><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/>' + "".join(f'<data android:mimeType="{t}"/>' for t in tipos) + "</intent-filter>"
+        # la web admite extensiones (.gpx); Android solo tipos con barra
+        tipos = ["text/plain"] + [t for f in comparte["params"].get("files", []) for t in f["accept"] if "/" in t]
+        extra += '\n      <intent-filter><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/>' + "".join(f'<data android:mimeType="{t}"/>' for t in dict.fromkeys(tipos)) + "</intent-filter>"
     actividades.append(f'''    <activity android:name=".apps.{clase}" android:label={quoteattr(nombre)} android:icon="@mipmap/{ident}" android:theme="@style/{ident}" android:taskAffinity="io.github.salvagzpr.logos.{ident}" android:exported="true">
       <meta-data android:name="url" android:value="{url}"/>
       <meta-data android:name="barra" android:resource="@color/{ident}_barra"/>
