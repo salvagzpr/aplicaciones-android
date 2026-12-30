@@ -2,6 +2,8 @@
   <string name="nombre">Logos</string>
   <!-- es lo que enseña Android al desinstalar: tiene que decir que se van todas -->
   <string name="conjunto">TODAS sus aplicaciones (Logos)</string>
+  <!-- la pantalla de inicio enseña el largo solo si cabe entero -->
+  <string name="unida_corta">No desinstalar</string>
   <string name="unida">No desinstalar: se borran todas</string>
   <string name="actualizar">Actualizar logos</string>
   <style name="Web" parent="android:Theme.Material.NoActionBar"/>
