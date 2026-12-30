@@ -71,7 +71,7 @@ for app in datos["aplicaciones"]:
     # al mantener pulsado el icono, junto a «Desinstalar»: avisa de que es parte del conjunto. Cada uno, su propio id
     (RES / f"xml/{ident}_aviso.xml").write_text(
         '<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">'
-        f'<shortcut android:shortcutId="aviso_{ident}" android:icon="@mipmap/logos" android:shortcutShortLabel="@string/unida" android:shortcutLongLabel="@string/unida">'
+        f'<shortcut android:shortcutId="aviso_{ident}" android:icon="@mipmap/logos" android:shortcutShortLabel="@string/unida_corta" android:shortcutLongLabel="@string/unida">'
         '<intent android:action="android.intent.action.MAIN" android:targetPackage="io.github.salvagzpr.logos" android:targetClass="io.github.salvagzpr.logos.Logos"/>'
         '</shortcut></shortcuts>')
     comparte, extra = m.get("share_target"), ""
