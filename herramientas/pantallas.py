@@ -74,6 +74,16 @@ else:
     abre("io.github.salvagzpr.logos/.Logos"); toca("Actualizar logos"); time.sleep(12); foto("04-actualizar")
     print("encima:", adb("install", "-r", "/tmp/logos.apk").stdout.decode()); time.sleep(6)
     sh("input keyevent HOME"); time.sleep(4); foto("05-inicio-despues")
+    # lo que se ve al ir a desinstalar: tiene que quedar claro que se van todas
+    for n in arbol():
+        if n.get("text") == "Garaje":
+            a = list(map(int, re.findall(r"\d+", n.get("bounds")))); x, y = (a[0]+a[2])//2, (a[1]+a[3])//2; sh(f"input swipe {x} {y} {x} {y} 1200"); time.sleep(2); foto("08-pulsacion-larga"); break
+    sh("input keyevent HOME"); sh("am start -a android.intent.action.DELETE -d 'package:io.github.salvagzpr.logos#io.github.salvagzpr.logos.apps.Garaje'"); time.sleep(4); foto("09-desinstalar")
+    print("AVISO:", [n.get("text") for n in arbol() if n.get("text")]); sh("input keyevent BACK"); time.sleep(2)
+    # una copia de Garaje como las que instala Chrome (herramientas/copia.sh)
+    print("copia:", adb("install", "-r", "/tmp/copia.apk").stdout.decode()); sh("am force-stop io.github.salvagzpr.logos"); abre("io.github.salvagzpr.logos/.Logos"); time.sleep(5); foto("10-repetida")
+    toca("Quitar la copia", 3, False); time.sleep(3); foto("11-ficha-de-la-copia"); print("FICHA:", [n.get("text") for n in arbol() if n.get("text")])
+    adb("uninstall", "org.chromium.webapk.prueba"); abre("io.github.salvagzpr.logos/.Logos"); time.sleep(4); foto("12-sin-repetidas"); sh("input keyevent HOME"); time.sleep(3)
     toca("Garaje"); time.sleep(12); foto("06-garaje"); baja(); sh("input keyevent HOME"); time.sleep(2); toca("Garaje"); time.sleep(5); foto("07-garaje-otra-vez")
 open(f"{destino}/{cual}-registro.txt", "w").write("\n".join(l for l in adb("logcat", "-d").stdout.decode(errors="replace").split("\n") if "salvagzpr" in l or "AndroidRuntime" in l or "openscq30" in l)[-60000:])
 errores = adb("logcat", "-d", "-b", "crash").stdout.decode(errors="replace"); open(f"{destino}/{cual}-errores.txt", "w").write(errores); print(errores[:3000])
