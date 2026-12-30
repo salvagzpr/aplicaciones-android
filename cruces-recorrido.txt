@@ -1,0 +1,16 @@
+nueva Success ['versionCode=21']
+BIEN nueva rapida0 0 | pedida: Inspiración | sale: Inspiración
+BIEN nueva rapida0 1 | pedida: Idiomas | sale: Idiomas
+BIEN nueva rapida1 0 | pedida: Inspiración | sale: Inspiración
+BIEN nueva rapida1 1 | pedida: Idiomas | sale: Idiomas
+BIEN nueva rapida2 0 | pedida: Inspiración | sale: Inspiración
+BIEN nueva rapida2 1 | pedida: Idiomas | sale: Idiomas
+MAL  nueva rapida3 0 | pedida: Inspiración | sale: (sin página: [])
+BIEN nueva rapida3 1 | pedida: Idiomas | sale: Idiomas
+BIEN nueva rapida4 0 | pedida: Inspiración | sale: Inspiración
+BIEN nueva rapida4 1 | pedida: Idiomas | sale: Idiomas
+BIEN nueva rapida5 0 | pedida: Inspiración | sale: Inspiración
+BIEN nueva rapida5 1 | pedida: Idiomas | sale: Idiomas
+BIEN nueva vuelta 0 | pedida: Mis aplicaciones | sale: Mis aplicaciones
+BIEN nueva vuelta 1 | pedida: Mis aplicaciones | sale: Mis aplicaciones
+BIEN nueva vuelta 2 | pedida: Mis aplicaciones | sale: Mis aplicaciones
