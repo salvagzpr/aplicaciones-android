@@ -62,10 +62,12 @@ else:
     # Chrome recién instalado enseña su bienvenida: se salta para ver la aplicación
     sh("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line"); sh("am set-debug-app --persistent com.android.chrome")
     def lleva(nombre, x, y):  # del cajón a la pantalla de inicio, arrastrando
-        sh("input keyevent HOME"); time.sleep(2); sh("input swipe 540 2000 540 500 300"); time.sleep(3)
-        for n in arbol():
-            if n.get("text") == nombre:
-                a = list(map(int, re.findall(r"\d+", n.get("bounds")))); sh(f"input draganddrop {(a[0]+a[2])//2} {(a[1]+a[3])//2} {x} {y} 2500"); time.sleep(2); return
+        for _ in range(4):  # el lanzador del móvil virtual a veces se atasca: se le deja seguir y se repite
+            if any("isn't responding" in (n.get("text") or "") for n in arbol()): toca("Wait", 1); time.sleep(5)
+            sh("input keyevent HOME"); time.sleep(2); sh("input swipe 540 2000 540 500 300"); time.sleep(3)
+            for n in arbol():
+                if n.get("text") == nombre:
+                    a = list(map(int, re.findall(r"\d+", n.get("bounds")))); sh(f"input draganddrop {(a[0]+a[2])//2} {(a[1]+a[3])//2} {x} {y} 2500"); time.sleep(2); return
         print("no está en el cajón:", nombre)
     abre("io.github.salvagzpr.logos/.Logos"); time.sleep(8); foto("01-portada"); baja(); foto("01b-abajo")
     sh("input keyevent HOME"); time.sleep(2); sh("input swipe 540 2000 540 500 300"); time.sleep(3); foto("02-cajon")
@@ -77,7 +79,7 @@ else:
     # lo que se ve al ir a desinstalar: tiene que quedar claro que se van todas
     for n in arbol():
         if n.get("text") == "Garaje":
-            a = list(map(int, re.findall(r"\d+", n.get("bounds")))); x, y = (a[0]+a[2])//2, (a[1]+a[3])//2; sh(f"input swipe {x} {y} {x} {y} 1200"); time.sleep(2); foto("08-pulsacion-larga"); break
+            a = list(map(int, re.findall(r"\d+", n.get("bounds")))); x, y = (a[0]+a[2])//2, (a[1]+a[3])//2; sh(f"input swipe {x} {y} {x} {y} 1200"); time.sleep(2); foto("08-pulsacion-larga"); print("PULSACIÓN:", [n.get("text") or n.get("content-desc") for n in arbol() if n.get("text") or n.get("content-desc")]); break
     sh("input keyevent HOME"); sh("am start -a android.intent.action.DELETE -d 'package:io.github.salvagzpr.logos#io.github.salvagzpr.logos.apps.Garaje'"); time.sleep(4); foto("09-desinstalar")
     print("AVISO:", [n.get("text") for n in arbol() if n.get("text")]); sh("input keyevent BACK"); time.sleep(2)
     # una copia de Garaje como las que instala Chrome (herramientas/copia.sh)
