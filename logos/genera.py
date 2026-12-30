@@ -14,7 +14,7 @@ RES = MAIN / "res"
 JAVA = MAIN / "java/io/github/salvagzpr/logos/apps"
 repos = pathlib.Path(sys.argv[1])
 datos = json.loads((AQUI / "aplicaciones.json").read_text())
-for d in (RES / "mipmap-xxxhdpi", RES / "mipmap-anydpi-v26", RES / "xml", JAVA):
+for d in (RES / "mipmap-xxxhdpi", RES / "mipmap-anydpi-v26", RES / "xml", RES / "drawable", JAVA):
     shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True)
 (RES / "values").mkdir(exist_ok=True)
 
@@ -61,7 +61,11 @@ for app in datos["aplicaciones"]:
     barra, fondo = color(m.get("theme_color"), "#101418"), color(m.get("background_color"), "#101418")
     huella.update(json.dumps([repo, nombre, barra, fondo, m.get("share_target")]).encode())
     colores.append(f'<color name="{ident}">{fondo}</color><color name="{ident}_barra">{barra}</color>')
-    estilos.append(f'<style name="{ident}" parent="Web"><item name="android:windowSplashScreenBackground">@color/{ident}</item><item name="android:windowBackground">@color/{ident}</item></style>')
+    estilos.append(f'<style name="{ident}" parent="Web"><item name="android:windowSplashScreenBackground">@color/{ident}</item><item name="android:windowBackground">@drawable/{ident}_arranque</item></style>')
+    # mientras Chrome abre la web se sigue viendo el logo, en el mismo sitio que en la pantalla de arranque de Android
+    (RES / f"drawable/{ident}_arranque.xml").write_text(
+        '<layer-list xmlns:android="http://schemas.android.com/apk/res/android">'
+        f'<item android:drawable="@color/{ident}"/><item android:drawable="@mipmap/{ident}" android:width="160dp" android:height="160dp" android:gravity="center"/></layer-list>')
     (JAVA / f"{clase}.java").write_text(
         f"package io.github.salvagzpr.logos.apps;\n\n/** Generado por genera.py. */\npublic class {clase} extends io.github.salvagzpr.logos.Web {{}}\n")
     comparte, extra = m.get("share_target"), ""

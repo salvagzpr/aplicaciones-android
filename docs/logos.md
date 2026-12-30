@@ -10,6 +10,8 @@ Una aplicación Android que trae dentro una entrada por cada aplicación web, co
 
 `genera.py` lee los manifiestos web y escribe iconos, colores y actividades. `salvagzpr.github.io/.well-known/assetlinks.json` lleva la huella de la firma: sin ella se vería una barra con la dirección arriba. GitHub apaga las acciones programadas tras 60 días sin cambios en el repositorio: si pasa, lanzarla a mano.
 
+**Arranque:** el logo se ve desde la pulsación hasta que Chrome enseña la web (`*_arranque.xml`, que escribe `genera.py`), sin pantalla vacía ni doble animación. La velocidad de la web depende de su `sw.js`: ver `ops/docs/informes/apertura-rapida.md`.
+
 **Sesiones:** cada aplicación usa con Chrome su propio número de sesión (`Web.java`), sacado del nombre de su actividad. No volver al constructor corto de `TwaLauncher`: da el mismo a todas y, al abrir una, Chrome puede traer delante la anterior. Si se cambia de aplicación antes de que la primera abra su web, `onStop` la cancela y se abre al volver.
 
 **Pruebas:** la acción `prueba-cruces` abre unas aplicaciones con otras a medio cerrar, en la versión anterior y en la publicada, y anota cuál sale. La acción `logos` instala una copia con el logo de Garaje cambiado, la actualiza y comprueba que el icono cambia en su sitio; `prueba-instalacion` descarga lo publicado con Chrome y enseña los avisos de Android.

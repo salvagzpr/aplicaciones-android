@@ -2,6 +2,7 @@
 
 ## 30/12/2026
 - Logos: al abrir una aplicación ya no puede salir otra que estuviera abierta.
+- Logos: el logo se ve desde que se pulsa hasta que aparece la aplicación, sin pantalla vacía.
 
 ## 29/12/2026
 - Logos: iconos limpios, sin la marca de la esquina. Son aplicaciones normales, en el cajón.

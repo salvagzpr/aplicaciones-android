@@ -61,7 +61,10 @@ public abstract class Web extends Activity {
             // que la petición era para la última abierta y la traía delante en lugar de abrir la pedida.
             int sesion = getClass().getName().hashCode() & 0x7fffffff;
             lanzador = new TwaLauncher(this, "com.android.chrome", sesion, new SharedPreferencesTokenStore(this));
-            lanzador.launch(web, new QualityEnforcer(), null, () -> abierta = true);
+            lanzador.launch(web, new QualityEnforcer(), null, () -> {
+                abierta = true;
+                overridePendingTransition(0, 0);  // sin una segunda animación al pasar del logo a la web
+            });
         } catch (Exception e) {
             throw new IllegalStateException(e);
         }
