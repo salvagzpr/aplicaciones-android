@@ -38,6 +38,12 @@ public abstract class Web extends Activity {
             finish();
             return;
         }
+        abreWeb();
+    }
+
+    /** Conectar con Chrome tarda un momento, y la web se abre al terminar. */
+    private void abreWeb() {
+        boolean compartido = SharingUtils.isShareIntent(getIntent());
         try {
             Bundle datos = getPackageManager().getActivityInfo(
                     new ComponentName(this, getClass()), PackageManager.GET_META_DATA).metaData;
@@ -61,11 +67,22 @@ public abstract class Web extends Activity {
         }
     }
 
-    /** Se vuelve aquí al salir de la aplicación web: no hay nada que enseñar. */
+    /** Si se ha pasado a otra cosa antes de abrir la web, se deja para la vuelta: abrirla ahora la pondría encima. */
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (!abierta && lanzador != null) {
+            lanzador.destroy();
+            lanzador = null;
+        }
+    }
+
+    /** Se vuelve aquí al salir de la aplicación web, y entonces no hay nada que enseñar, o porque quedó a medio abrir. */
     @Override
     protected void onRestart() {
         super.onRestart();
         if (abierta) finish();
+        else if (lanzador == null && !isFinishing()) abreWeb();
     }
 
     @Override

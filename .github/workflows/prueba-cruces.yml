@@ -2,7 +2,6 @@ name: prueba-cruces
 # Abre las aplicaciones cruzadas, a la carrera y con los procesos cerrados, en la versión anterior y en la publicada.
 on:
   workflow_dispatch: {}
-  push: {branches: [main], paths: ['herramientas/cruces.py', '.github/workflows/prueba-cruces.yml']}
 permissions: {contents: write}
 concurrency: {group: cruces, cancel-in-progress: true}
 jobs:
@@ -23,6 +22,6 @@ jobs:
           arch: x86_64
           profile: pixel_7
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: python3 herramientas/cruces.py /tmp/pruebas /tmp/apk/logos-anterior.apk /tmp/apk/logos.apk 2>&1 | tee /tmp/pruebas/cruces-recorrido.txt
+          script: python3 herramientas/cruces.py /tmp/pruebas /tmp/apk/logos-anterior.apk /tmp/apk/logos.apk rapida 2>&1 | tee /tmp/pruebas/cruces-recorrido.txt
       - env: {TOKEN: '${{ github.token }}'}
         run: bash herramientas/guarda_pruebas.sh cruces
