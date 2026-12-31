@@ -13,6 +13,7 @@ import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.net.Uri;
+import android.provider.Settings;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -27,6 +28,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /** Todos los logos a la vista y un botón para ponerlos al día. */
 public class Logos extends Activity {
@@ -37,6 +39,7 @@ public class Logos extends Activity {
     private TextView estado;
     private TextView ayuda;
     private GridLayout rejilla;
+    private LinearLayout copias;
     private boolean ocupado;
 
     @Override
@@ -55,6 +58,10 @@ public class Logos extends Activity {
         estado.setMinLines(2);
         estado.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         columna.addView(estado);
+
+        copias = new LinearLayout(this);
+        copias.setOrientation(LinearLayout.VERTICAL);
+        columna.addView(copias);
 
         rejilla = new GridLayout(this);
         rejilla.setColumnCount(3);
@@ -100,6 +107,7 @@ public class Logos extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        pintaCopias();
         if (!ocupado) reposo();
     }
 
@@ -107,7 +115,8 @@ public class Logos extends Activity {
         ocupado = false;
         boton.pon("Actualizar logos", -1);
         int viejos = Catalogo.conMarca(this);
-        ayuda.setText((viejos > 0 ? "Quite de la pantalla de inicio los iconos con la marca en la esquina (" + viejos + "). " : "")
+        ayuda.setText("Todas son una sola aplicación: si desinstala una, se van las " + logos.size()
+                + ". Para quitar un icono, quítelo solo de la pantalla de inicio.\n\n" + (viejos > 0 ? "Quite de la pantalla de inicio los iconos con la marca en la esquina (" + viejos + "). " : "")
                 + "Para poner los limpios: abra el cajón de aplicaciones, mantenga pulsado uno y arrástrelo a la pantalla.");
         if (estado.length() == 0) di("Sus aplicaciones, con el logo al día.");
     }
@@ -155,6 +164,26 @@ public class Logos extends Activity {
             logos.add(logo);
         }
         return todas;
+    }
+
+    /** Un aviso por cada copia instalada aparte; lleva a su ficha, donde desinstalar quita solo esa. */
+    private void pintaCopias() {
+        copias.removeAllViews();
+        Map<String, String> r = Catalogo.repetidas(this);
+        if (r.isEmpty()) return;
+        TextView t = texto("Hay iconos repetidos, instalados aparte desde Chrome. Toque uno y pulse «Desinstalar»: "
+                + "solo se quita esa copia. Si Android ofrece borrar también los datos, no lo acepte.", 16, false);
+        t.setPadding(0, dp(12), 0, dp(4));
+        copias.addView(t);
+        for (Map.Entry<String, String> e : r.entrySet()) {
+            TextView b = texto("Quitar la copia de " + e.getValue() + "  →", 18, true);
+            b.setTextColor(0xFFFFC857);
+            b.setMinHeight(dp(52));
+            b.setGravity(Gravity.CENTER_VERTICAL);
+            b.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.fromParts("package", e.getKey(), null))));
+            copias.addView(b);
+        }
     }
 
     private void gira() {

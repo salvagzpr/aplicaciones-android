@@ -5,16 +5,20 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.content.pm.ShortcutManager;
 import android.graphics.drawable.Drawable;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import android.net.Uri;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import org.json.JSONObject;
 
 /** Las aplicaciones que trae esta versión y la forma de saber si hay otra más nueva. */
@@ -25,7 +29,7 @@ final class Catalogo {
     static final String APK = DESCARGAS + "logos.apk";
 
     static final class App {
-        String nombre, actividad;
+        String nombre, actividad, url;
         int barra;
         Drawable logo;
     }
@@ -40,6 +44,7 @@ final class Catalogo {
                 App x = new App();
                 x.nombre = a.loadLabel(pm).toString();
                 x.actividad = a.name;
+                x.url = a.metaData.getString("url");
                 x.barra = c.getColor(a.metaData.getInt("barra"));
                 x.logo = a.loadIcon(pm);
                 r.add(x);
@@ -60,6 +65,19 @@ final class Catalogo {
     /** Iconos de la primera versión, a los que Android ponía una marca en la esquina. */
     static int conMarca(Context c) {
         return c.getSystemService(ShortcutManager.class).getShortcuts(ShortcutManager.FLAG_MATCH_PINNED).size();
+    }
+
+    /** Copias de estas mismas aplicaciones instaladas aparte desde Chrome: paquete y nombre. */
+    static Map<String, String> repetidas(Context c) {
+        Map<String, String> r = new LinkedHashMap<>();
+        for (App a : todas(c)) {
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(a.url)).addCategory(Intent.CATEGORY_BROWSABLE);
+            for (ResolveInfo x : c.getPackageManager().queryIntentActivities(i, PackageManager.MATCH_ALL)) {
+                String paquete = x.activityInfo.packageName;
+                if (paquete.startsWith("org.chromium.webapk.")) r.put(paquete, a.nombre);
+            }
+        }
+        return r;
     }
 
     static boolean hayNueva(Context c) throws Exception {

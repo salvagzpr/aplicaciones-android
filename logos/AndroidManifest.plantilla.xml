@@ -3,8 +3,10 @@
   <uses-permission android:name="android.permission.INTERNET"/>
   <queries>
     <package android:name="com.android.chrome"/>
+    <!-- para encontrar las copias que se instalaron desde Chrome -->
+    <intent><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="https" android:host="salvagzpr.github.io"/></intent>
   </queries>
-  <application android:label="@string/nombre" android:icon="@mipmap/logos" android:allowBackup="false" android:supportsRtl="true">
+  <application android:label="@string/conjunto" android:icon="@mipmap/logos" android:allowBackup="false" android:supportsRtl="true">
     <activity android:name=".Logos" android:label="@string/nombre" android:icon="@mipmap/logos" android:theme="@style/Logos" android:launchMode="singleTask" android:exported="true">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
       <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="logos" android:host="actualizar"/></intent-filter>

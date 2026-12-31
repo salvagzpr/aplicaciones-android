@@ -68,6 +68,12 @@ for app in datos["aplicaciones"]:
         f'<item android:drawable="@color/{ident}"/><item android:drawable="@mipmap/{ident}" android:width="160dp" android:height="160dp" android:gravity="center"/></layer-list>')
     (JAVA / f"{clase}.java").write_text(
         f"package io.github.salvagzpr.logos.apps;\n\n/** Generado por genera.py. */\npublic class {clase} extends io.github.salvagzpr.logos.Web {{}}\n")
+    # al mantener pulsado el icono, junto a «Desinstalar»: avisa de que es parte del conjunto. Cada uno, su propio id
+    (RES / f"xml/{ident}_aviso.xml").write_text(
+        '<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">'
+        f'<shortcut android:shortcutId="aviso_{ident}" android:icon="@mipmap/logos" android:shortcutShortLabel="@string/unida_corta" android:shortcutLongLabel="@string/unida">'
+        '<intent android:action="android.intent.action.MAIN" android:targetPackage="io.github.salvagzpr.logos" android:targetClass="io.github.salvagzpr.logos.Logos"/>'
+        '</shortcut></shortcuts>')
     comparte, extra = m.get("share_target"), ""
     if comparte:
         comparte = dict(comparte, action=url + comparte["action"].removeprefix("./"))
@@ -80,6 +86,7 @@ for app in datos["aplicaciones"]:
     actividades.append(f'''    <activity android:name=".apps.{clase}" android:label={quoteattr(nombre)} android:icon="@mipmap/{ident}" android:theme="@style/{ident}" android:taskAffinity="io.github.salvagzpr.logos.{ident}" android:exported="true">
       <meta-data android:name="url" android:value="{url}"/>
       <meta-data android:name="barra" android:resource="@color/{ident}_barra"/>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/{ident}_aviso"/>
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>{extra}
     </activity>''')
 
