@@ -2,7 +2,11 @@
 
 Una aplicación Android que trae dentro una entrada por cada aplicación web, con su logo y su nombre. Para el móvil son aplicaciones normales: salen en el cajón y sus iconos no llevan marca. Cada una abre su web a pantalla completa con Chrome, donde están los datos.
 
-**Cambiar un logo:** subir los iconos nuevos al repositorio de la aplicación, como siempre. La acción `logos` los recoge cada noche y publica una versión; para que sea al momento, Actions → logos → Run workflow. En el móvil, el botón «Actualizar logos» abre la descarga en Chrome y se instala encima: los iconos cambian en su sitio, sin perder datos.
+**Cambiar un logo:** subir los iconos nuevos al repositorio de la aplicación, como siempre. La acción `logos` los recoge cada noche y publica una versión; para que sea al momento, Actions → logos → Run workflow. En el móvil, Logos mira al abrirse si hay versión nueva y el botón pasa a «Instalar logos nuevos»: abre la descarga en Chrome y se instala encima; los iconos cambian en su sitio, sin perder datos.
+
+**Recuperarlas si se desinstalan:** `salvagzpr.github.io/logos` (repositorio `salvagzpr.github.io`, `logos/index.html`). No depende de que Logos esté instalada y lee la lista de `aplicaciones.json`.
+
+**Nombre de la descarga:** cada versión se publica como `logos-N.apk`, y `version.json` lo anuncia en `archivo`. `logos.apk` sigue existiendo para los enlaces fijos. No volver a abrir desde la aplicación el nombre fijo: ver `decisiones.md`, 01/01/2027.
 
 **Añadir una aplicación:** una línea en `logos/aplicaciones.json` y publicar.
 
