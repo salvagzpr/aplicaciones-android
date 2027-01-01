@@ -8,9 +8,13 @@ def adb(*a, t=120):
 def sh(o, t=120): return adb("shell", o, t=t).stdout.decode(errors="replace")
 def foto(n): open(f"{d}/{n}.png", "wb").write(adb("exec-out", "screencap", "-p").stdout); print("foto", n)
 def toca(*textos):
-    for _ in range(8):
+    for _ in range(14):
         sh("uiautomator dump /sdcard/v.xml"); t = sh("cat /sdcard/v.xml")
         nodos = list(E.fromstring(t[t.index("<hierarchy"):]).iter("node")) if "<hierarchy" in t else []
+        if any("isn't responding" in (n.get("text") or "") for n in nodos):   # se atasca el móvil virtual, no el widget
+            for n in nodos:
+                if n.get("text") == "Wait": a = list(map(int, re.findall(r"\d+", n.get("bounds")))); sh(f"input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}")
+            print("móvil virtual atascado: se espera"); time.sleep(10); continue
         for n in nodos:
             if any(x.lower() == (n.get("text") or "").lower() for x in textos):
                 a = list(map(int, re.findall(r"\d+", n.get("bounds")))); sh(f"input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}"); return True
@@ -23,6 +27,7 @@ for _ in range(4):
     time.sleep(10)
 [sh(f"settings put global {e} 1") for e in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale")]; sh("settings put global hide_error_dialogs 1"); sh("settings put system screen_off_timeout 600000"); adb("logcat", "-c")
 def abre(): sh(f"am start -W -n {P}/.Pantalla"); time.sleep(4)
+time.sleep(30)   # el móvil virtual recién arrancado va muy lento
 abre(); foto("1-aplicacion")
 toca("Añadir a la pantalla de inicio"); time.sleep(5); foto("2-poner"); toca("Add to home screen", "Add automatically", "Add"); time.sleep(5)
 bien = []
