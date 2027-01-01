@@ -64,6 +64,9 @@ public class Medida extends Service {
         reloj.removeCallbacksAndMessages(null);
         SharedPreferences.Editor e = getSharedPreferences("prueba", 0).edit();
         if (error == null) for (List<Double> d : datos) if (d.size() < 20) error = "El móvil no ha dado lecturas suficientes de la batería.";
+        // Una lectura que no cambia nunca no mide nada: mejor decirlo que dar un «gasta poco» falso.
+        if (error == null && dispersion(datos.get(0)) == 0 && dispersion(datos.get(1)) == 0 && dispersion(datos.get(2)) == 0)
+            error = "El móvil da siempre la misma lectura de batería: así no se puede medir.";
         if (error != null) e.putString("error", error);
         else {
             // La norma de Android son microamperios, pero algunos Samsung responden en miliamperios.

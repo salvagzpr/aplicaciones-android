@@ -1,5 +1,6 @@
 """Instala la prueba en un móvil virtual, pone el widget, graba la lluvia y hace una medición. Uso: prueba.py archivo.apk carpeta"""
-import re, subprocess, sys, time, xml.etree.ElementTree as E
+import io, re, subprocess, sys, time, xml.etree.ElementTree as E
+from PIL import Image, ImageChops
 apk, d = sys.argv[1:]; P = "io.github.salvagzpr.lluvia"
 def adb(*a, t=120):
     try: return subprocess.run(["adb", *a], capture_output=True, timeout=t)
@@ -20,13 +21,17 @@ for _ in range(4):
     r = adb("install", "-r", apk, t=200); print(r.stdout, r.stderr)
     if b"Success" in r.stdout: open("/tmp/instalada", "w").close(); break
     time.sleep(10)
-sh("settings put global hide_error_dialogs 1"); sh("settings put system screen_off_timeout 600000"); adb("logcat", "-c")
+[sh(f"settings put global {e} 1") for e in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale")]; sh("settings put global hide_error_dialogs 1"); sh("settings put system screen_off_timeout 600000"); adb("logcat", "-c")
 def abre(): sh(f"am start -W -n {P}/.Pantalla"); time.sleep(4)
 abre(); foto("1-aplicacion")
 toca("Añadir a la pantalla de inicio"); time.sleep(5); foto("2-poner"); toca("Add to home screen", "Add automatically", "Add"); time.sleep(5)
 for boton, n in (("Fluida", "fluida"), ("Fotogramas", "fotogramas"), ("Quieta", "quieta")):
     abre(); toca(boton); sh("input keyevent 3"); time.sleep(4); foto(f"3-{n}")
-    if n != "quieta": sh(f"screenrecord --time-limit 6 /sdcard/{n}.mp4"); adb("pull", f"/sdcard/{n}.mp4", f"{d}/{n}.mp4")
+    # ¿sigue moviéndose al cabo de un rato? Seis capturas del widget a lo largo de unos 12 segundos
+    caras = []
+    for i in range(6):
+        im = Image.open(io.BytesIO(adb("exec-out", "screencap", "-p").stdout)).convert("L").crop((200, 540, 620, 780)); im.save(f"{d}/serie-{n}-{i}.png"); caras.append(im); time.sleep(1.7)
+    print(n, "puntos que cambian entre capturas:", [sum(ImageChops.difference(a, b).point(lambda v: v > 20 and 1).histogram()[1:]) for a, b in zip(caras, caras[1:])])
 print(sh("dumpsys appwidget | grep -A3 lluvia | head -20"))
 sh("dumpsys battery unplug"); abre(); toca("Medir ahora"); time.sleep(30); foto("4-midiendo"); time.sleep(145); foto("5-terminado"); abre(); sh("input swipe 540 1700 540 500 400"); time.sleep(2); foto("6-resultado")
 sh("dumpsys battery reset")
