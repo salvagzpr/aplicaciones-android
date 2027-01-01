@@ -1,0 +1,1 @@
+01-01 23:43:39.608  3532  3532 E alvagzpr.lluvia: Not starting debugger since process cannot load the jdwp agent.

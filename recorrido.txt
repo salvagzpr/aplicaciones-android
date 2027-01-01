@@ -1,0 +1,26 @@
+b'Performing Streamed Install\nSuccess\n' b''
+foto 1-aplicacion
+foto 2-poner
+foto 3-rafagas
+rafagas puntos distintos de la primera captura: [729, 0, 0, 0, 0, 720, 0, 0, 0, 940, 0, 577, 0] 
+foto 3-gotas
+gotas puntos distintos de la primera captura: [545, 803, 819, 514, 394, 514, 822, 394, 803, 819, 545, 803, 394] 
+foto 3-luz
+luz puntos distintos de la primera captura: [0, 0, 0, 91307, 91307, 91307, 91307, 91307, 91307, 0, 0, 0, 0] 
+foto 3-quieta
+quieta puntos distintos de la primera captura: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 
+  [33] provider ProviderId{user:0, app:10209, cmp:ComponentInfo{io.github.salvagzpr.lluvia/io.github.salvagzpr.lluvia.Widget}}
+    min=(64001x46081)   minResize=(64001x46081) updatePeriodMillis=0 resizeMode=3 widgetCategory=1 autoAdvanceViewId=-1 initialLayout=#7f040004 initialKeyguardLayout=#0   zombie=false
+ 
+Widgets:
+--
+    provider=ProviderId{user:0, app:10209, cmp:ComponentInfo{io.github.salvagzpr.lluvia/io.github.salvagzpr.lluvia.Widget}}
+    host.callbacks=com.android.internal.appwidget.IAppWidgetHost$Stub$Proxy@fa93211
+    views=android.widget.RemoteViews@271af76
+ 
+
+foto 4-midiendo
+foto 5-terminado
+foto 6-resultado
+01-01 23:43:39.608  3532  3532 E alvagzpr.lluvia: Not starting debugger since process cannot load the jdwp agent.
+
