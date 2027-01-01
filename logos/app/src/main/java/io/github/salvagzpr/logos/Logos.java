@@ -40,7 +40,8 @@ public class Logos extends Activity {
     private TextView ayuda;
     private GridLayout rejilla;
     private LinearLayout copias;
-    private boolean ocupado;
+    private boolean ocupado, abrir;
+    private String descarga;
 
     @Override
     protected void onCreate(Bundle guardado) {
@@ -104,48 +105,63 @@ public class Logos extends Activity {
         }
     }
 
+    /** Al entrar, o al volver de instalar, se mira solo si hay algo nuevo: el botón ya dice qué hará. */
     @Override
     protected void onResume() {
         super.onResume();
         pintaCopias();
-        if (!ocupado) reposo();
+        if (!ocupado) busca(false);
     }
 
     private void reposo() {
         ocupado = false;
-        boton.pon("Actualizar logos", -1);
+        boton.pon(descarga != null ? "Instalar logos nuevos" : "Actualizar logos", -1);
         int viejos = Catalogo.conMarca(this);
         ayuda.setText("Todas son una sola aplicación: si desinstala una, se van las " + logos.size()
-                + ". Para quitar un icono, quítelo solo de la pantalla de inicio.\n\n" + (viejos > 0 ? "Quite de la pantalla de inicio los iconos con la marca en la esquina (" + viejos + "). " : "")
-                + "Para poner los limpios: abra el cajón de aplicaciones, mantenga pulsado uno y arrástrelo a la pantalla.");
-        if (estado.length() == 0) di("Sus aplicaciones, con el logo al día.");
+                + ". Para quitar un icono, quítelo solo de la pantalla de inicio.\n\nSi un día faltan, se recuperan en "
+                + "salvagzpr.github.io/logos\n\n" + (viejos > 0 ? "Quite de la pantalla de inicio los iconos con la marca en la esquina (" + viejos + "). " : "")
+                + "Para poner un icono: abra el cajón de aplicaciones, manténgalo pulsado y arrástrelo a la pantalla.");
     }
 
     private void di(String t) { estado.setText(t); }
 
     private void actualiza() {
-        if (ocupado) return;
+        if (descarga != null) abreDescarga();
+        else if (ocupado) abrir = true;  // ya se está mirando: en cuanto acabe, se abre
+        else busca(true);
+    }
+
+    private void abreDescarga() {
+        di("En Chrome: acepte la descarga, pulse «Abrir» y «Actualizar». Los iconos cambian en su sitio.");
+        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(descarga)).setPackage("com.android.chrome"));
+    }
+
+    /** pedida: lo ha pulsado Salvador. Entonces se ve el giro y, si hay versión nueva, se abre la descarga. */
+    private void busca(boolean pedida) {
         ocupado = true;
-        boton.pon("Buscando…", 60);
-        gira();
+        abrir = pedida;
+        if (pedida) {
+            boton.pon("Buscando…", 60);
+            gira();
+        }
         new Thread(() -> {
-            String dice;
-            boolean nueva = false;
+            String dice, hallada = null;
             try {
-                nueva = Catalogo.hayNueva(this);
-                dice = nueva ? "Hay logos nuevos. Abra la descarga e instálela encima: no se borra nada."
-                        : "Ya están todos al día.";
+                hallada = Catalogo.nueva(this);
+                dice = hallada != null ? "Hay logos nuevos. Se instalan encima: no se borra nada."
+                        : "Todos al día (versión " + Catalogo.instalada(this) + ").";
             } catch (java.net.UnknownHostException e) {
                 dice = "No hay conexión a internet. No ha cambiado nada.";
             } catch (Exception e) {
                 dice = "No se ha podido comprobar (" + e.getMessage() + "). No ha cambiado nada.";
             }
-            String fin = dice;
-            boolean descarga = nueva;
+            String fin = dice, enlace = hallada;
             runOnUiThread(() -> {
+                descarga = enlace;
                 di(fin);
                 reposo();
-                if (descarga) startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(Catalogo.APK)).setPackage("com.android.chrome"));
+                if (abrir && descarga != null && !isFinishing()) abreDescarga();
+                abrir = false;
             });
         }).start();
     }
@@ -171,8 +187,8 @@ public class Logos extends Activity {
         copias.removeAllViews();
         Map<String, String> r = Catalogo.repetidas(this);
         if (r.isEmpty()) return;
-        TextView t = texto("Hay iconos repetidos, instalados aparte desde Chrome. Toque uno y pulse «Desinstalar»: "
-                + "solo se quita esa copia. Si Android ofrece borrar también los datos, no lo acepte.", 16, false);
+        TextView t = texto("Estos iconos están repetidos: los instaló Chrome y su logo no se actualiza desde aquí. Toque uno y pulse "
+                + "«Desinstalar»: solo se quita esa copia. Si Android ofrece borrar también los datos, no lo acepte.", 16, false);
         t.setPadding(0, dp(12), 0, dp(4));
         copias.addView(t);
         for (Map.Entry<String, String> e : r.entrySet()) {
