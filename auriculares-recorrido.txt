@@ -1,0 +1,29 @@
+package:/system/framework/framework-res.apk
+Performing Streamed Install
+Success
+package:io.github.salvagzpr.auriculares
+
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity
+TotalTime: 1853
+WaitTime: 1854
+Complete
+
+foto 00-inicio
+foto 01-lista
+foto 02-portada
+foto 03-cancelar
+foto 04-entorno
+foto 05-abajo
+foto 06-final
+foto 07-ecualizador
+foto 08-ecualizador-propio
+foto 09-ecualizador-abajo
+foto 10-controles
+NO ENCONTRADO: Toque para conectar ['Izquierdo, 10 %', '10', 'Izquierdo', 'Estuche, 10 %', '10', 'Estuche', 'Derecho, 10 %', '10', 'Derecho', 'Cancelar ruido', 'Normal', 'Oír entorno', 'Totalmente transparente', 'Modo vocal', 'Supresión del ruido del viento', 'Ecualizador', 'Firma de Soundcore', '100 Hz: 0.0, 200 Hz: 0.0, 400 Hz: 0.0, 800 Hz: 0.0, 2 kHz: 0.0, 3 kHz: 0.0, 6 kHz: 0.0, 10 kHz: 0.0', 'Atrás', 'Soundcore P31i']
+foto fallo-Toqueparaconectar
+foto 11-oscuro
+foto 12-oscuro-abajo
+

@@ -1,0 +1,277 @@
+01-01 20:09:02.719   537  1621 W PackageConfigPersister: App-specific configuration not found for packageName: io.github.salvagzpr.auriculares and userId: 0
+01-01 20:09:03.348   537  2548 E PermissionService: Permission android.permission.BLUETOOTH_SCAN isn't requested by package io.github.salvagzpr.auriculares
+01-01 20:09:03.534  1176  1215 D SessionCommitReceiver: Removing PromiseIcon for package: io.github.salvagzpr.auriculares, install reason: 0, alreadyAddedPromiseIcon: false
+01-01 20:09:03.564   878   918 V WindowManagerShell: Transition requested (#15): android.os.BinderProxy@683857e TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity } baseActivity=ComponentInfo{io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity} topActivity=ComponentInfo{io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity} numActivities=1 lastActiveTime=38353 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@6206adf} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{3d7a32c com.oppzippy.openscq30.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 15 }
+01-01 20:09:03.564   537   609 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 20:09:03.566   537  1222 I AppsFilter: interaction: PackageSetting{fdb9cd4 com.android.microdroid.empty_payload/10189} -> PackageSetting{a428e7d io.github.salvagzpr.auriculares/10209} BLOCKED
+01-01 20:09:03.568  1176  1176 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=8, baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity }
+01-01 20:09:04.075   537   557 V WindowManager: Sent Transition (#15) createdAt=01-01 20:09:03.533 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity } baseActivity=ComponentInfo{io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity} topActivity=ComponentInfo{io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity} numActivities=1 lastActiveTime=38353 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{63a5bc6 Task{411fd9d #8 type=standard A=10209:io.github.salvagzpr.auriculares}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{ff39787 com.oppzippy.openscq30.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 15 }
+01-01 20:09:04.145   537   557 V WindowManager:         {WCT{RemoteToken{63a5bc6 Task{411fd9d #8 type=standard A=10209:io.github.salvagzpr.auriculares}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x777e553 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+01-01 20:09:04.167   537   855 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10209, mPackageName='io.github.salvagzpr.auriculares, mAppProcessToken='null'}
+01-01 20:09:04.245   537   570 I ActivityManager: Start proc 2910:io.github.salvagzpr.auriculares/u0a209 for next-top-activity {io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity}
+01-01 20:09:04.304  2910  2910 D nativeloader: Configuring clns-7 for other apk /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/lib/x86_64:/data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.salvagzpr.auriculares
+01-01 20:09:04.316  2910  2910 D nativeloader: Load /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk!/lib/x86_64/libopenscq30_android.so using ns clns-7 from class loader (caller=/data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk): ok
+01-01 20:09:04.317  2910  2910 D nativeloader: Load /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk!/lib/x86_64/libjnidispatch.so using ns clns-7 from class loader (caller=/data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk): ok
+01-01 20:09:04.367  2910  2910 I openscq30-lib: openscq30_android: init_native_i18n; languages=[LanguageIdentifier { language: "es", script: None, region: Some("ES"), variants: [] }, LanguageIdentifier { language: "en", script: None, region: Some("US"), variants: [] }]
+01-01 20:09:04.368  2910  2910 V openscq30-lib: openscq30_android: -> init_native_i18n;
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Attempting to load language file: "en/openscq30-lib.ftl"
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed::fluent: Loaded language file: "en/openscq30-lib.ftl" for language: "en"
+01-01 20:09:04.368  2910  2910 I openscq30-lib: i18n_embed: Selecting translations for domain "openscq30-lib"
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Searching for available languages, found language file: "arz/openscq30-lib.ftl"
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Searching for available languages, found language file: "bn/openscq30-lib.ftl"
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Searching for available languages, found language file: "de/openscq30-lib.ftl"
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Searching for available languages, found language file: "en/openscq30-lib.ftl"
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Searching for available languages, found language file: "es/openscq30-lib.ftl"
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Searching for available languages, found language file: "fr/openscq30-lib.ftl"
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Searching for available languages, found language file: "he/openscq30-lib.ftl"
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Searching for available languages, found language file: "id/openscq30-lib.ftl"
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Searching for available languages, found language file: "it/openscq30-lib.ftl"
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Searching for available languages, found language file: "ja/openscq30-lib.ftl"
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Searching for available languages, found language file: "ko/openscq30-lib.ftl"
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Searching for available languages, found language file: "pl/openscq30-lib.ftl"
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Searching for available languages, found language file: "pt-BR/openscq30-lib.ftl"
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Searching for available languages, found language file: "ru/openscq30-lib.ftl"
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Searching for available languages, found language file: "tr/openscq30-lib.ftl"
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Searching for available languages, found language file: "uk/openscq30-lib.ftl"
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Requested Languages: [LanguageIdentifier { language: Language(Some("es")), script: None, region: Some(Region("ES")), variants: None }, LanguageIdentifier { language: Language(Some("en")), script: None, region: Some(Region("US")), variants: None }]
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Available Languages: [LanguageIdentifier { language: Language(Some("arz")), script: None, region: None, variants: None }, LanguageIdentifier { language: Language(Some("bn")), script: None, region: None, variants: None }, LanguageIdentifier { language: Language(Some("de")), script: None, region: None, variants: None }, LanguageIdentifier { language: Language(Some("en")), script: None, region: None, variants: None }, LanguageIdentifier { language: Language(Some("es")), script: None, region: None, variants: None }, LanguageIdentifier { language: Language(Some("fr")), script: None, region: None, variants: None }, LanguageIdentifier { language: Language(Some("he")), script: None, region: None, variants: None }, LanguageIdentifier { language: Language(Some("id")), script: None, region: None, variants: None }, LanguageIdentifier { language: Language(Some("it")), script: None, region: None, variants: None }, LanguageIdentifier { language: Language(Some("ja")), script: None, region: None, variants: None }, LanguageIdentifier { language: Language(Some("ko")), script: None, region: None, variants: None }, LanguageIdentifier { language: Language(Some("pl")), script: None, region: None, variants: None }, LanguageIdentifier { language: Language(Some("pt")), script: None, region: Some(Region("BR")), variants: None }, LanguageIdentifier { language: Language(Some("ru")), script: None, region: None, variants: None }, LanguageIdentifier { language: Language(Some("tr")), script: None, region: None, variants: None }, LanguageIdentifier { language: Language(Some("uk")), script: None, region: None, variants: None }]
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Supported Languages: [LanguageIdentifier { language: Language(Some("es")), script: None, region: None, variants: None }, LanguageIdentifier { language: Language(Some("en")), script: None, region: None, variants: None }]
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed: Attempting to load language file: "es/openscq30-lib.ftl"
+01-01 20:09:04.368  2910  2910 D openscq30-lib: i18n_embed::fluent: Loaded language file: "es/openscq30-lib.ftl" for language: "es"
+01-01 20:09:04.369  2910  2910 D openscq30-lib: i18n_embed: Attempting to load language file: "en/openscq30-lib.ftl"
+01-01 20:09:04.370  2910  2910 D openscq30-lib: i18n_embed::fluent: Loaded language file: "en/openscq30-lib.ftl" for language: "en"
+01-01 20:09:04.370  2910  2910 V openscq30-lib: openscq30_android: <- init_native_i18n;
+01-01 20:09:04.370  2910  2910 V openscq30-lib: openscq30_android: -- init_native_i18n;
+01-01 20:09:04.443  2910  2949 I openscq30-lib: openscq30_lib::storage: OpenSCQ30Database;
+01-01 20:09:04.443  2910  2949 V openscq30-lib: openscq30_lib::storage: -> OpenSCQ30Database;
+01-01 20:09:04.444  2910  2949 I openscq30-lib: openscq30_lib::storage::migration: migrate;
+01-01 20:09:04.445  2910  2949 V openscq30-lib: openscq30_lib::storage::migration: -> migrate;
+01-01 20:09:04.446  2910  2949 D openscq30-lib: openscq30_lib::storage::migration: on migration version 0
+01-01 20:09:04.446  2910  2949 D openscq30-lib: openscq30_lib::storage::migration: starting migration 0
+01-01 20:09:04.453  2910  2949 D openscq30-lib: openscq30_lib::storage::migration: migrated to 1
+01-01 20:09:04.466  2910  2949 V openscq30-lib: openscq30_lib::storage::migration: <- migrate;
+01-01 20:09:04.466  2910  2949 V openscq30-lib: openscq30_lib::storage::migration: -- migrate;
+01-01 20:09:04.502   537   987 D CoreBackPreview: Window{7c2c645 u0 io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@64e81c1, mPriority=-1, mIsAnimationCallback=false}
+01-01 20:09:04.536  2910  2949 I openscq30-lib: openscq30_lib::storage::paired_device: fetch_all;
+01-01 20:09:04.537  2910  2949 V openscq30-lib: openscq30_lib::storage::paired_device: -> fetch_all;
+01-01 20:09:04.537  2910  2949 V openscq30-lib: openscq30_lib::storage::paired_device: <- fetch_all;
+01-01 20:09:04.537  2910  2949 V openscq30-lib: openscq30_lib::storage::paired_device: -- fetch_all;
+01-01 20:09:04.539  2910  2949 I openscq30-lib: openscq30_lib::storage::paired_device: fetch_all;
+01-01 20:09:04.539  2910  2949 V openscq30-lib: openscq30_lib::storage::paired_device: -> fetch_all;
+01-01 20:09:04.539  2910  2949 V openscq30-lib: openscq30_lib::storage::paired_device: <- fetch_all;
+01-01 20:09:04.539  2910  2949 V openscq30-lib: openscq30_lib::storage::paired_device: -- fetch_all;
+01-01 20:09:04.664   537   987 D CoreBackPreview: Window{7c2c645 u0 io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@eb1e959, mPriority=0, mIsAnimationCallback=true}
+01-01 20:09:04.664   537   987 D CoreBackPreview: Window{7c2c645 u0 io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d4a0e7e, mPriority=-1, mIsAnimationCallback=false}
+01-01 20:09:04.739   537   841 D ShortcutService: adding package: io.github.salvagzpr.auriculares userId0
+01-01 20:09:04.739   537   841 D ShortcutService: handlePackageAdded: io.github.salvagzpr.auriculares user=0
+01-01 20:09:04.739   537   841 D ShortcutService: rescanPackageIfNeeded 0@io.github.salvagzpr.auriculares, forceRescan=true , isNewApp=true
+01-01 20:09:04.739   537   841 D ShortcutService: Package io.github.salvagzpr.auriculares has 0 manifest shortcut(s), and 0 share target(s)
+01-01 20:09:05.122  1409  1409 I AiAiEcho: AppFetcherImplV2 updateApps package:[io.github.salvagzpr.auriculares], userId:[0], reason:[package is added.].
+01-01 20:09:05.291   537   537 I AppsFilter: interaction: PackageSetting{fdb9cd4 com.android.microdroid.empty_payload/10189} -> PackageSetting{a428e7d io.github.salvagzpr.auriculares/10209} BLOCKED
+01-01 20:09:05.295  1409  1409 I AiAiEcho: AppFetcherImpl onPackageChanged io.github.salvagzpr.auriculares.
+01-01 20:09:05.308  1409  2559 I AiAiEcho: AppIndexer Package:[io.github.salvagzpr.auriculares] UserProfile:[0] Enabled:[true].
+01-01 20:09:05.308  1409  2559 I AiAiEcho: AppFetcherImplV2 updateApps package:[io.github.salvagzpr.auriculares], userId:[0], reason:[package is updated.].
+01-01 20:09:05.386  2910  2949 I openscq30-lib: openscq30_lib::storage::paired_device: fetch_all;
+01-01 20:09:05.386  2910  2949 V openscq30-lib: openscq30_lib::storage::paired_device: -> fetch_all;
+01-01 20:09:05.386  2910  2949 V openscq30-lib: openscq30_lib::storage::paired_device: <- fetch_all;
+01-01 20:09:05.386  2910  2949 V openscq30-lib: openscq30_lib::storage::paired_device: -- fetch_all;
+01-01 20:09:05.421   537   657 I ImeTracker: io.github.salvagzpr.auriculares:fa360d38: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 20:09:05.421   537   657 I ImeTracker: io.github.salvagzpr.auriculares:fa360d38: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 20:09:05.424  1295  1295 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=io.github.salvagzpr.auriculares, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 20:09:05.445   537   557 I ActivityTaskManager: Displayed io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity for user 0: +1s853ms
+01-01 20:09:05.611   537  1929 W InputManager-JNI: Input channel object 'ed52591 Splash Screen io.github.salvagzpr.auriculares (client)' was disposed without first being removed with the input manager!
+01-01 20:09:06.084   891   891 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: io.github.salvagzpr.auriculares, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+01-01 20:09:06.429   537   841 D ShortcutService: changing package: io.github.salvagzpr.auriculares userId0
+01-01 20:09:06.429   537   841 D ShortcutService: handlePackageChanged: io.github.salvagzpr.auriculares user=0
+01-01 20:09:06.429   537   841 D ShortcutService: rescanPackageIfNeeded 0@io.github.salvagzpr.auriculares, forceRescan=true , isNewApp=true
+01-01 20:09:06.430   537   841 D ShortcutService: Package io.github.salvagzpr.auriculares has 0 manifest shortcut(s), and 0 share target(s)
+01-01 20:09:06.433  1176  1215 D PackageUpdatedTask: Package updated: mOp=ADD packages=[io.github.salvagzpr.auriculares]
+01-01 20:09:06.917  1041  1041 D CarrierSvcBindHelper: onPackageAdded: io.github.salvagzpr.auriculares
+01-01 20:09:07.064  1041  1251 D ImsResolver: maybeAddedImsService, packageName: io.github.salvagzpr.auriculares
+01-01 20:09:07.078  1176  1215 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[io.github.salvagzpr.auriculares]
+01-01 20:09:07.707  1176  1185 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 1 weak references
+01-01 20:09:07.839   878   886 W ndroid.systemui: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 2 weak references
+01-01 20:09:08.380  1041  1041 D CarrierSvcBindHelper: onPackageModified: io.github.salvagzpr.auriculares
+01-01 20:09:08.415  1041  1251 D ImsResolver: maybeAddedImsService, packageName: io.github.salvagzpr.auriculares
+01-01 20:09:09.087  1304  1314 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 1 weak references
+01-01 20:09:09.763  2910  3262 D ProfileInstaller: Installing profile for io.github.salvagzpr.auriculares
+01-01 20:09:11.958  1176  1185 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 1 weak references
+01-01 20:09:12.735  1049  1057 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 1 weak references
+01-01 20:09:13.250  1304  1314 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 1 weak references
+01-01 20:09:14.014  1409  1425 W ogle.android.as: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 1 weak references
+01-01 20:09:15.577  3567  3567 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 20:09:15.592  3567  3567 I AndroidRuntime: Using default boot image
+01-01 20:09:15.592  3567  3567 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:09:15.818  3567  3567 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 20:09:16.145  1342  1350 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 1 weak references
+01-01 20:09:16.671  1304  1314 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 1 weak references
+01-01 20:09:16.939  3567  3567 D AndroidRuntime: Shutting down VM
+01-01 20:09:17.775  1342  1350 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 1 weak references
+01-01 20:09:17.850   537  1629 D CoreBackPreview: Window{7c2c645 u0 io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7963ae0, mPriority=0, mIsAnimationCallback=true}
+01-01 20:09:20.052  3762  3762 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 20:09:20.060  3762  3762 I AndroidRuntime: Using default boot image
+01-01 20:09:20.060  3762  3762 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:09:20.262  3762  3762 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 20:09:21.515  3762  3762 D AndroidRuntime: Shutting down VM
+01-01 20:09:22.541  2910  2910 I ImeTracker: io.github.salvagzpr.auriculares:ad6aa2c0: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false
+01-01 20:09:22.603   537  1222 D ContentCapturePerUserService: Notified activity assist data for activity: Token{1127d37 ActivityRecord{249f447 u0 io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity t8}} without a session Id
+01-01 20:09:22.607  2910  2910 I ImeTracker: io.github.salvagzpr.auriculares:b58d115: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 20:09:22.815  1295  1295 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=io.github.salvagzpr.auriculares, inputType=8001, inputTypeString=Normal, enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=2000003, privateImeOptions=null, actionName=SEARCH, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=-1, fieldName=null, extras=Bundle[mParcelledData.dataSize=404], hintText=null, hintLocales=[]}}, false)
+01-01 20:09:22.868  1295  1295 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=io.github.salvagzpr.auriculares, inputType=8001, inputTypeString=Normal, enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=2000003, privateImeOptions=null, actionName=SEARCH, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=-1, fieldName=null, extras=Bundle[mParcelledData.dataSize=404], hintText=null, hintLocales=[]}}, true)
+01-01 20:09:22.907  1295  1295 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():2098 onStartInputView(EditorInfo{EditorInfo{packageName=io.github.salvagzpr.auriculares, inputType=8001, inputTypeString=Normal, enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=2000003, privateImeOptions=null, actionName=SEARCH, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=-1, fieldName=null, extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}], hintText=null, hintLocales=[]}}, false)
+01-01 20:09:23.004  1295  1295 I AndroidIME: AbstractIme.onActivate():89 LatinIme.onActivate() : EditorInfo = EditorInfo{packageName=io.github.salvagzpr.auriculares, inputType=8001, inputTypeString=Normal, enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=2000003, privateImeOptions=null, actionName=SEARCH, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=-1, fieldName=null, extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}], hintText=null, hintLocales=[]}, IncognitoMode = false, DeviceLocked = false
+01-01 20:09:23.263   537  1619 D ImeInsetsSourceProvider: showImePostLayout cancelled, isScheduledAndReadyToShowIme: false, mImeRequester: Window{7c2c645 u0 io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity}, serverVisible: false, frozen: false, mWindowContainer is: non-null, windowState: Window{95d1149 u0 InputMethod}, isDrawn: false, mGivenInsetsPending: false, dcTarget: Window{7c2c645 u0 io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity}, controlTarget: Window{7c2c645 u0 io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity}
+01-01 20:09:23.264   537  1619 I ImeTracker: io.github.salvagzpr.auriculares:ad6aa2c0: onCancelled at PHASE_WM_SHOW_IME_RUNNER
+01-01 20:09:23.267   537  1618 D CoreBackPreview: Window{7c2c645 u0 io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f19d535, mPriority=0, mIsAnimationCallback=true}
+01-01 20:09:23.298  1295  1295 I AndroidIME: AbstractIme.onActivate():89 LatinIme.onActivate() : EditorInfo = EditorInfo{packageName=io.github.salvagzpr.auriculares, inputType=8001, inputTypeString=Normal, enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=2000003, privateImeOptions=null, actionName=SEARCH, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=-1, fieldName=null, extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}], hintText=null, hintLocales=[]}, IncognitoMode = false, DeviceLocked = false
+01-01 20:09:23.478  1295  1295 I AndroidIME: AbstractIme.onActivate():89 LatinIme.onActivate() : EditorInfo = EditorInfo{packageName=io.github.salvagzpr.auriculares, inputType=8001, inputTypeString=Normal, enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=2000003, privateImeOptions=null, actionName=SEARCH, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=-1, fieldName=null, extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}], hintText=null, hintLocales=[]}, IncognitoMode = false, DeviceLocked = false
+01-01 20:09:24.865  2910  2910 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=io.github.salvagzpr.auriculares
+01-01 20:09:24.869  2910  2910 I ImeTracker: io.github.salvagzpr.auriculares:b58d115: onShown
+01-01 20:09:28.198  1049  1057 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 1 weak references
+01-01 20:09:29.673  3937  3937 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 20:09:29.687  3937  3937 I AndroidRuntime: Using default boot image
+01-01 20:09:29.687  3937  3937 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:09:30.233  3937  3937 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 20:09:31.779  3937  3937 D AndroidRuntime: Shutting down VM
+01-01 20:09:33.037  2910  2910 I ImeTracker: io.github.salvagzpr.auriculares:bee2cebe: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_BY_INSETS_API fromUser false
+01-01 20:09:33.037  2910  2910 I ImeTracker: io.github.salvagzpr.auriculares:9f696892: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser false
+01-01 20:09:33.156  1295  1295 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=io.github.salvagzpr.auriculares, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 20:09:33.356  2910  2910 I ImeTracker: io.github.salvagzpr.auriculares:c7578f4c: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_ON_ANIMATION_STATE_CHANGED fromUser false
+01-01 20:09:33.358   537   657 I ImeTracker: io.github.salvagzpr.auriculares:c7578f4c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 20:09:33.358  2910  2910 I ImeTracker: io.github.salvagzpr.auriculares:bee2cebe: onHidden
+01-01 20:09:33.376  2910  2910 I ImeTracker: io.github.salvagzpr.auriculares:9f696892: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 20:09:33.376   537  1623 D CoreBackPreview: Window{7c2c645 u0 io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ac70a6e, mPriority=0, mIsAnimationCallback=true}
+01-01 20:09:35.266  4060  4060 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 20:09:35.295  4060  4060 I AndroidRuntime: Using default boot image
+01-01 20:09:35.295  4060  4060 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:09:35.640  4060  4060 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 20:09:36.742  4060  4060 D AndroidRuntime: Shutting down VM
+01-01 20:09:39.475  1737  1756 W android.vending: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 1 weak references
+01-01 20:09:39.981  4142  4142 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 20:09:39.996  4142  4142 I AndroidRuntime: Using default boot image
+01-01 20:09:39.996  4142  4142 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:09:40.499  4142  4142 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 20:09:41.617  4142  4142 D AndroidRuntime: Shutting down VM
+01-01 20:09:42.823  2910  2949 I openscq30-lib: openscq30_lib::storage::paired_device: fetch_all;
+01-01 20:09:42.823  2910  2949 V openscq30-lib: openscq30_lib::storage::paired_device: -> fetch_all;
+01-01 20:09:42.823  2910  2949 V openscq30-lib: openscq30_lib::storage::paired_device: <- fetch_all;
+01-01 20:09:42.823  2910  2949 V openscq30-lib: openscq30_lib::storage::paired_device: -- fetch_all;
+01-01 20:09:42.824  2910  2949 I openscq30-lib: openscq30_lib::storage::paired_device: fetch_all;
+01-01 20:09:42.824  2910  2949 V openscq30-lib: openscq30_lib::storage::paired_device: -> fetch_all;
+01-01 20:09:42.824  2910  2949 V openscq30-lib: openscq30_lib::storage::paired_device: <- fetch_all;
+01-01 20:09:42.824  2910  2949 V openscq30-lib: openscq30_lib::storage::paired_device: -- fetch_all;
+01-01 20:09:42.824   537   609 D CoreBackPreview: Window{7c2c645 u0 io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@89e3ead, mPriority=-1, mIsAnimationCallback=false}
+01-01 20:09:46.642  4223  4225 I artd    : Dex parent of /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk is not writable: Permission denied
+01-01 20:09:46.642  4223  4225 I artd    : GetBestInfo checking odex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~N6JTw942CC6Bqs9tZQtRAg==@io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==@base.apk@classes.dex)
+01-01 20:09:46.642  4223  4225 I artd    : Loading /data/dalvik-cache/x86_64/data@app@~~N6JTw942CC6Bqs9tZQtRAg==@io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==@base.apk@classes.dex with executable: 0
+01-01 20:09:46.642  4223  4225 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~N6JTw942CC6Bqs9tZQtRAg==@io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==@base.apk@classes.dex: File /data/dalvik-cache/x86_64/data@app@~~N6JTw942CC6Bqs9tZQtRAg==@io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==@base.apk@classes.vdex does not exist.
+01-01 20:09:46.642  4223  4225 I artd    : GetBestInfo checking odex next to the dex file (/data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/oat/x86_64/base.odex)
+01-01 20:09:46.643  4223  4225 I artd    : Loading /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/oat/x86_64/base.odex with executable: 0
+01-01 20:09:46.647  4223  4225 I artd    : Successfully loaded /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/oat/x86_64/base.odex with executable: 0
+01-01 20:09:46.648  4223  4225 I artd    : /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/oat/x86_64/base.odex is kOatUpToDate with filter verify
+01-01 20:09:49.968  4267  4267 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 20:09:49.970  4267  4267 I AndroidRuntime: Using default boot image
+01-01 20:09:49.970  4267  4267 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:09:50.199  4267  4267 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 20:09:51.247  4267  4267 D AndroidRuntime: Shutting down VM
+01-01 20:09:51.881  1342  1350 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 1 weak references
+01-01 20:09:52.133   537  2253 I ActivityManager: Background started FGS: Allowed [callingPackage: io.github.salvagzpr.auriculares; callingUid: 10209; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=io.github.salvagzpr.auriculares/com.oppzippy.openscq30.features.soundcoredevice.service.DeviceService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+01-01 20:09:52.154   537  2253 E NotificationService: No Channel found for pkg=io.github.salvagzpr.auriculares, channelId=com.oppzippy.openscq30.notification.DeviceServiceChannel, id=1, tag=null, opPkg=io.github.salvagzpr.auriculares, callingUid=10209, userId=0, incomingUserId=0, notificationUid=10209, notification=Notification(channel=com.oppzippy.openscq30.notification.DeviceServiceChannel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE color=0x00000000 actions=1 vis=PRIVATE)
+01-01 20:09:52.161   537  2253 E NotificationService: No Channel found for pkg=io.github.salvagzpr.auriculares, channelId=com.oppzippy.openscq30.notification.DeviceServiceChannel, id=1, tag=null, opPkg=io.github.salvagzpr.auriculares, callingUid=10209, userId=0, incomingUserId=0, notificationUid=10209, notification=Notification(channel=com.oppzippy.openscq30.notification.DeviceServiceChannel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE color=0x00000000 actions=1 vis=PRIVATE)
+01-01 20:09:52.170   537  1622 I ActivityManager: Background started FGS: Allowed [callingPackage: io.github.salvagzpr.auriculares; callingUid: 10209; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=io.github.salvagzpr.auriculares/com.oppzippy.openscq30.features.soundcoredevice.service.DeviceService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+01-01 20:09:52.174  2910  2949 I openscq30-lib: openscq30_lib::storage::paired_device: fetch; mac_address=MacAddr6([0, 0, 0, 0, 0, 37])
+01-01 20:09:52.174  2910  2949 V openscq30-lib: openscq30_lib::storage::paired_device: -> fetch;
+01-01 20:09:52.174  2910  2949 V openscq30-lib: openscq30_lib::storage::paired_device: <- fetch;
+01-01 20:09:52.174  2910  2949 V openscq30-lib: openscq30_lib::storage::paired_device: -- fetch;
+01-01 20:09:52.181  2910  2910 I openscq30-lib: openscq30_lib::devices::soundcore::common::packet::packet_io_controller: packet handler;
+01-01 20:09:52.181  2910  2948 V openscq30-lib: openscq30_lib::devices::soundcore::common::packet::packet_io_controller: -> packet handler;
+01-01 20:09:52.181  2910  2948 V openscq30-lib: openscq30_lib::devices::soundcore::common::packet::packet_io_controller: <- packet handler;
+01-01 20:09:52.185  2910  2910 I openscq30-lib: openscq30_lib::devices::soundcore::common::packet::packet_io_controller: send_with_response; packet=Packet { command: Command([1, 1]), body: [] }
+01-01 20:09:52.185  2910  2910 D openscq30-lib: openscq30_lib::devices::soundcore::common::packet::packet_io_controller: sending packet (1)
+01-01 20:09:52.185  2910  2910 D openscq30-lib: openscq30_lib::devices::soundcore::common::demo: writing packet [8, 238, 0, 0, 0, 1, 1, 10, 0, 2]
+01-01 20:09:52.185  2910  2948 D openscq30-lib: openscq30_lib::devices::soundcore::common::demo: received packet [9, 255, 0, 0, 1, 1, 1, 149, 0, 0, 1, 0, 0, 0, 0, 48, 48, 46, 48, 48, 48, 48, 46, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 0, 0, 0, 0, 0, 0, 0, 0, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 80, 0, 0, 0, 21]
+01-01 20:09:52.185  2910  2948 V openscq30-lib: openscq30_lib::devices::soundcore::common::packet::packet_io_controller: -> packet handler;
+01-01 20:09:52.185  2910  2948 D openscq30-lib: openscq30_lib::devices::soundcore::common::packet::packet_io_controller: received packet Packet { command: Command([1, 1]), body: [0, 1, 0, 0, 0, 0, 48, 48, 46, 48, 48, 48, 48, 46, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 0, 0, 0, 0, 0, 0, 0, 0, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 80, 0, 0, 0] }
+01-01 20:09:52.185  2910  2948 V openscq30-lib: openscq30_lib::devices::soundcore::common::packet::packet_io_controller: <- packet handler;
+01-01 20:09:52.185  2910  2910 V openscq30-lib: openscq30_lib::devices::soundcore::common::packet::packet_io_controller: -- send_with_response;
+01-01 20:09:52.241  2910  2910 I openscq30-lib: openscq30_lib::devices::soundcore::common::modules::equalizer::import_export_setting_handler: new; change_notify=Sender { shared: Shared { value: RwLock(RwLock { data: (), poisoned: false, .. }), version: Version(0), is_closed: false, ref_count_rx: 0 } }
+01-01 20:09:52.241  2910  2910 V openscq30-lib: openscq30_lib::devices::soundcore::common::modules::equalizer::import_export_setting_handler: -> new;
+01-01 20:09:52.241  2910  2910 V openscq30-lib: openscq30_lib::devices::soundcore::common::modules::equalizer::import_export_setting_handler: <- new;
+01-01 20:09:52.241  2910  2910 V openscq30-lib: openscq30_lib::devices::soundcore::common::modules::equalizer::import_export_setting_handler: -- new;
+01-01 20:09:52.242  2910  2910 D openscq30-lib: openscq30_lib::devices::soundcore::common::modules: ModuleCollectionSpawnPacketHandlerExt::spawn_packet_handler;
+01-01 20:09:52.242  2910  2948 V openscq30-lib: openscq30_lib::devices::soundcore::common::modules: -> ModuleCollectionSpawnPacketHandlerExt::spawn_packet_handler;
+01-01 20:09:52.242  2910  2948 V openscq30-lib: openscq30_lib::devices::soundcore::common::modules: started receiving
+01-01 20:09:52.242  2910  2948 V openscq30-lib: openscq30_lib::devices::soundcore::common::modules: <- ModuleCollectionSpawnPacketHandlerExt::spawn_packet_handler;
+01-01 20:09:52.257  2910  2949 I openscq30-lib: openscq30_lib::storage::quick_preset: fetch_all; connection=Connection { path: Some("/data/data/io.github.salvagzpr.auriculares/openscq30_lib.sqlite") } model=SoundcoreD1202
+01-01 20:09:52.257  2910  2949 V openscq30-lib: openscq30_lib::storage::quick_preset: -> fetch_all;
+01-01 20:09:52.265  2910  2949 V openscq30-lib: openscq30_lib::storage::quick_preset: <- fetch_all;
+01-01 20:09:52.265  2910  2949 V openscq30-lib: openscq30_lib::storage::quick_preset: -- fetch_all;
+01-01 20:09:52.270   537  1622 D CoreBackPreview: Window{7c2c645 u0 io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@506675f, mPriority=0, mIsAnimationCallback=true}
+01-01 20:09:55.253  1342  1350 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 1 weak references
+01-01 20:09:56.535  4282  4293 W android.vending: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 1 weak references
+01-01 20:10:02.891  4801  4801 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 20:10:02.911  4801  4801 I AndroidRuntime: Using default boot image
+01-01 20:10:02.911  4801  4801 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:10:03.254  4801  4801 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 20:10:04.414  4801  4801 D AndroidRuntime: Shutting down VM
+01-01 20:10:05.388  2910  2939 D openscq30-lib: openscq30_lib::devices::soundcore::common::device: set values: [(AmbientSoundMode, String("NoiseCanceling"))]
+01-01 20:10:10.122  4935  4935 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 20:10:10.132  4935  4935 I AndroidRuntime: Using default boot image
+01-01 20:10:10.133  4935  4935 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:10:10.461  4935  4935 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 20:10:11.669  4935  4935 D AndroidRuntime: Shutting down VM
+01-01 20:10:12.695  2910  2939 D openscq30-lib: openscq30_lib::devices::soundcore::common::device: set values: [(AmbientSoundMode, String("Transparency"))]
+01-01 20:10:12.806  2910  2939 I openscq30-lib: openscq30_lib::devices::soundcore::common::packet::packet_io_controller: send_with_response; packet=Packet { command: Command([6, 129]), body: [1, 16, 0, 0, 0, 0, 0, 0] }
+01-01 20:10:12.831  2910  2939 D openscq30-lib: openscq30_lib::devices::soundcore::common::packet::packet_io_controller: sending packet (1)
+01-01 20:10:12.831  2910  2939 D openscq30-lib: openscq30_lib::devices::soundcore::common::demo: writing packet [8, 238, 0, 0, 0, 6, 129, 18, 0, 1, 16, 0, 0, 0, 0, 0, 0, 160]
+01-01 20:10:12.851  2910  2948 D openscq30-lib: openscq30_lib::devices::soundcore::common::demo: received packet [9, 255, 0, 0, 1, 6, 129, 10, 0, 154]
+01-01 20:10:12.853  2910  2948 V openscq30-lib: openscq30_lib::devices::soundcore::common::packet::packet_io_controller: -> packet handler;
+01-01 20:10:12.853  2910  2948 D openscq30-lib: openscq30_lib::devices::soundcore::common::packet::packet_io_controller: received packet Packet { command: Command([6, 129]), body: [] }
+01-01 20:10:12.853  2910  2948 V openscq30-lib: openscq30_lib::devices::soundcore::common::packet::packet_io_controller: <- packet handler;
+01-01 20:10:12.853  2910  2939 V openscq30-lib: openscq30_lib::devices::soundcore::common::packet::packet_io_controller: -- send_with_response;
+01-01 20:10:27.070  5152  5152 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 20:10:27.073  5152  5152 I AndroidRuntime: Using default boot image
+01-01 20:10:27.073  5152  5152 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:10:27.204  5152  5152 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 20:10:28.053  1342  1350 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 1 weak references
+01-01 20:10:28.242  5152  5152 D AndroidRuntime: Shutting down VM
+01-01 20:10:30.771  5177  5184 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 1 weak references
+01-01 20:10:31.898  5177  5184 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 1 weak references
+01-01 20:10:33.155  5608  5608 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 20:10:33.162  5608  5608 I AndroidRuntime: Using default boot image
+01-01 20:10:33.162  5608  5608 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:10:33.226  5608  5608 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 20:10:34.255  5608  5608 D AndroidRuntime: Shutting down VM
+01-01 20:10:39.913  5712  5712 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=io.github.salvagzpr.auriculares, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 20:10:45.583  5820  5820 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 20:10:45.585  5820  5820 I AndroidRuntime: Using default boot image
+01-01 20:10:45.585  5820  5820 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:10:45.640  5820  5820 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 20:10:46.658  5820  5820 D AndroidRuntime: Shutting down VM
+01-01 20:10:52.062  5566  5572 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 1 weak references
+01-01 20:10:53.231   537  1627 D CoreBackPreview: Window{7c2c645 u0 io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@47e3dd8, mPriority=-1, mIsAnimationCallback=false}
+01-01 20:10:53.231   537  1627 D CoreBackPreview: Window{7c2c645 u0 io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity}: Setting back callback null
+01-01 20:10:53.233   537  1627 W InputManager-JNI: Input channel object '7c2c645 io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 20:10:53.274   537  1627 D CoreBackPreview: Window{dfc136d u0 io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8e9a033, mPriority=-1, mIsAnimationCallback=false}
+01-01 20:10:53.275   537  1179 D CoreBackPreview: Window{dfc136d u0 io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4baeff0, mPriority=0, mIsAnimationCallback=true}
+01-01 20:10:53.353  5712  5712 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=io.github.salvagzpr.auriculares, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 20:10:53.355   537  1224 I WindowManager: finishDrawing of relaunch: Window{dfc136d u0 io.github.salvagzpr.auriculares/com.oppzippy.openscq30.MainActivity} 131ms
+01-01 20:10:53.539   537   657 I ImeTracker: io.github.salvagzpr.auriculares:1c7d01a: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 20:10:53.539   537   657 I ImeTracker: io.github.salvagzpr.auriculares:1c7d01a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 20:10:53.625  5712  5712 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=io.github.salvagzpr.auriculares, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 20:10:53.872   537   552 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N6JTw942CC6Bqs9tZQtRAg==/io.github.salvagzpr.auriculares-dEoseFyeuZ6dllk6vOepVA==/base.apk' with 1 weak references
+01-01 20:10:57.281  5880  5880 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 20:10:57.283  5880  5880 I AndroidRuntime: Using default boot image
+01-01 20:10:57.283  5880  5880 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:10:57.334  5880  5880 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 20:10:58.407  5880  5880 D AndroidRuntime: Shutting down VM
+01-01 20:11:01.281  5900  5900 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 20:11:01.283  5900  5900 I AndroidRuntime: Using default boot image
+01-01 20:11:01.283  5900  5900 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:11:01.336  5900  5900 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 20:11:02.354  5900  5900 D AndroidRuntime: Shutting down VM
+01-01 20:11:05.223  5933  5933 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 20:11:05.225  5933  5933 I AndroidRuntime: Using default boot image
+01-01 20:11:05.225  5933  5933 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:11:05.274  5933  5933 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 20:11:06.290  5933  5933 D AndroidRuntime: Shutting down VM
