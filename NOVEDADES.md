@@ -1,5 +1,10 @@
 # Novedades
 
+## 01/01/2027
+- Logos: al abrirla mira sola si hay logos nuevos; un toque menos.
+- Logos: cada descarga lleva su número, para no instalar por error una antigua.
+- Página para recuperar todas las aplicaciones: salvagzpr.github.io/logos
+
 ## 31/12/2026
 - Logos: aviso al mantener pulsado un icono y al desinstalar, para no quitar todas las aplicaciones sin querer.
 - Logos: encuentra los iconos repetidos que vienen de Chrome y ayuda a quitar solo esos.
