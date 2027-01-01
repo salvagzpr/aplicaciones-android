@@ -17,7 +17,7 @@ jobs:
       - name: Compilar y firmar
         env: {FIRMA_ANDROID: '${{ secrets.FIRMA_ANDROID }}'}
         run: |
-          pip install -q --break-system-packages 'cryptography>=44'
+          pip install -q --break-system-packages 'cryptography>=44' 'pillow>=11'
           mkdir -p /tmp/pruebas; bash lluvia/prepara.sh /tmp/app
           (cd /tmp/app && bash gradlew --console=plain assembleRelease 2>&1 | tee /tmp/pruebas/compilacion.txt; exit ${PIPESTATUS[0]})
           bash herramientas/firma.sh "$(ls /tmp/app/build/outputs/apk/release/*-unsigned.apk)" /tmp/lluvia.apk | tee /tmp/pruebas/firma.txt
@@ -31,6 +31,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_7
+          disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: python3 lluvia/prueba.py /tmp/lluvia.apk /tmp/pruebas > /tmp/pruebas/recorrido.txt 2>&1
       - name: Guardar las pruebas
