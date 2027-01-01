@@ -12,7 +12,8 @@ def texto(t, sp, mas="", fuente="sans-serif-condensed"):
 def hora(h, i, t):
     return f'<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">{texto(h, 13)}<ImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_marginTop="4dp" android:layout_marginBottom="4dp" android:src="@drawable/{i}" android:importantForAccessibility="no" />{texto(t, 16)}</LinearLayout>'
 HORAS = "".join(hora(*x) for x in (("23 h", "lluvia", "9°"), ("0 h", "lluvia", "9°"), ("1 h", "lluvia", "8°"), ("2 h", "lluvia", "8°"), ("3 h", "nube", "8°"), ("4 h", "nube", "7°"), ("5 h", "nube", "7°")))
-LLENO = '<View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />'
+# un widget no admite <View>: el hueco es un texto vacío
+LLENO = '<TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />'
 for nombre, capa in CAPAS.items():
     open(nombre + ".xml", "w").write(f'''<?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent"

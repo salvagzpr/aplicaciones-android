@@ -18,6 +18,10 @@ Orden de las capas: paisaje, lluvia, velo que oscurece arriba y abajo para leer 
 
 Seis tramos de 26 s en orden simétrico (quieta, fotogramas, fluida, fluida, fotogramas, quieta), leyendo la corriente de la batería cada segundo y descartando los 7 primeros. El resultado es la diferencia con «quieta» y su margen. Límite propuesto por Claude, a confirmar por Salvador: 1 % de batería por cada hora mirando la pantalla de inicio.
 
+## Aprendido
+
+- Un widget no admite `<View>` como separador: sale «Can't load widget». Se usa un `TextView` vacío. La versión 3 se publicó rota por esto; ahora solo se publica si el widget carga y la lluvia se mueve en el móvil virtual.
+
 ## Archivos
 
 Los de Android van sueltos en esta carpeta y `prepara.sh` los coloca. `genera_lluvia.py` y `genera_disenos.py` se ejecutan a mano al cambiar la lluvia o el diseño. Capturas y vídeos de la última prueba: rama `pruebas-lluvia`.
