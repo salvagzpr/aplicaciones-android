@@ -1,6 +1,7 @@
 # Novedades
 
 ## 01/01/2027
+- Prueba de lluvia: widget con lluvia en movimiento que mide cuánta batería gasta.
 - Logos: al abrirla mira sola si hay logos nuevos; un toque menos.
 - Logos: cada descarga lleva su número, para no instalar por error una antigua.
 - Página para recuperar todas las aplicaciones: salvagzpr.github.io/logos
