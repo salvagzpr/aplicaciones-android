@@ -1,0 +1,33 @@
+"""Instala la prueba en un móvil virtual, pone el widget, graba la lluvia y hace una medición. Uso: prueba.py archivo.apk carpeta"""
+import re, subprocess, sys, time, xml.etree.ElementTree as E
+apk, d = sys.argv[1:]; P = "io.github.salvagzpr.lluvia"
+def adb(*a, t=120):
+    try: return subprocess.run(["adb", *a], capture_output=True, timeout=t)
+    except subprocess.TimeoutExpired: print("SIN RESPUESTA", a[:3]); return subprocess.CompletedProcess(a, 1, b"", b"")
+def sh(o, t=120): return adb("shell", o, t=t).stdout.decode(errors="replace")
+def foto(n): open(f"{d}/{n}.png", "wb").write(adb("exec-out", "screencap", "-p").stdout); print("foto", n)
+def toca(*textos):
+    for _ in range(8):
+        sh("uiautomator dump /sdcard/v.xml"); t = sh("cat /sdcard/v.xml")
+        nodos = list(E.fromstring(t[t.index("<hierarchy"):]).iter("node")) if "<hierarchy" in t else []
+        for n in nodos:
+            if any(x.lower() == (n.get("text") or "").lower() for x in textos):
+                a = list(map(int, re.findall(r"\d+", n.get("bounds")))); sh(f"input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}"); return True
+        time.sleep(2)
+    print("NO ENCONTRADO", textos, [n.get("text") for n in nodos if n.get("text")]); return False
+adb("wait-for-device"); sh('while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done')
+for _ in range(4):
+    r = adb("install", "-r", apk, t=200); print(r.stdout, r.stderr)
+    if b"Success" in r.stdout: open("/tmp/instalada", "w").close(); break
+    time.sleep(10)
+sh("settings put global hide_error_dialogs 1"); sh("settings put system screen_off_timeout 600000"); adb("logcat", "-c")
+def abre(): sh(f"am start -W -n {P}/.Pantalla"); time.sleep(4)
+abre(); foto("1-aplicacion")
+toca("Añadir a la pantalla de inicio"); time.sleep(5); foto("2-poner"); toca("Add to home screen", "Add automatically", "Add"); time.sleep(5)
+for boton, n in (("Fluida", "fluida"), ("Fotogramas", "fotogramas"), ("Quieta", "quieta")):
+    abre(); toca(boton); sh("input keyevent 3"); time.sleep(4); foto(f"3-{n}")
+    if n != "quieta": sh(f"screenrecord --time-limit 6 /sdcard/{n}.mp4"); adb("pull", f"/sdcard/{n}.mp4", f"{d}/{n}.mp4")
+print(sh("dumpsys appwidget | grep -A3 lluvia | head -20"))
+sh("dumpsys battery unplug"); abre(); toca("Medir ahora"); time.sleep(30); foto("4-midiendo"); time.sleep(145); foto("5-terminado"); abre(); sh("input swipe 540 1700 540 500 400"); time.sleep(2); foto("6-resultado")
+sh("dumpsys battery reset")
+err = sh("logcat -d *:E | grep -iE 'salvagzpr|lluvia|RemoteViews|AppWidgetHostView' | tail -40"); open(f"{d}/errores.txt", "w").write(err); print(err)
