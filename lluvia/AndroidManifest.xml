@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <application android:label="Prueba de lluvia" android:icon="@drawable/icono" android:allowBackup="false"
         android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
         <activity android:name=".Pantalla" android:exported="true" android:launchMode="singleTask" android:screenOrientation="portrait">
@@ -13,6 +15,8 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget" />
         </receiver>
-        <service android:name=".Medida" android:exported="false" android:foregroundServiceType="shortService" />
+        <service android:name=".Medida" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Medir unos minutos el consumo del widget, a petición del usuario" />
+        </service>
     </application>
 </manifest>

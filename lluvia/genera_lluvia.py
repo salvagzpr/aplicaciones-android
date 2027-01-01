@@ -1,5 +1,6 @@
 """Dibuja la lluvia. Se ejecuta a mano cuando se quiera cambiar; las imágenes se guardan en el repositorio.
-Dos capas (lejos y cerca). Cada una es una tesela que se repite en vertical: al bajar su altura entera queda igual que al empezar."""
+«rafaga_a» y «rafaga_b»: dos tandas de gotas que cruzan el widget de arriba abajo y dejan una pausa.
+«gota_NN»: pocas gotas, en ocho fotogramas que se repiten."""
 import random
 from PIL import Image, ImageDraw
 W, H, CORTE, DX, E = 1482, 918, 180, -178, 2   # ancho con márgenes, alto, margen de cada lado, deriva del viento, sobremuestreo
@@ -10,12 +11,10 @@ def tesela(n, largo, grueso, alfa, semilla):
         for ox, oy in ((0, 0), (-DX, -H)):
             x0, y0 = x + ox, y + oy; d.line([(x0 * E, y0 * E), ((x0 + DX * l / H) * E, (y0 + l) * E)], fill=(206, 220, 255, a), width=max(1, round(grueso * E)))
     return im.resize((W, H), Image.LANCZOS)
-lejos, cerca = tesela(225, 34, 1.5, 120, 5), tesela(96, 62, 2.2, 205, 9)
-lejos.save("lluvia_lejos.webp", lossless=True); cerca.save("lluvia_cerca.webp", lossless=True)
-N = 14
+for n, s in (("a", 9), ("b", 31)): tesela(58, 62, 2.2, 205, s).save(f"rafaga_{n}.webp", lossless=True)
+pocas, N = tesela(20, 80, 2.2, 190, 14), 8
 for k in range(N):
     f = Image.new("RGBA", (W, H))
-    for capa in (lejos, cerca):
-        for j in (0, -1):
-            g = Image.new("RGBA", (W, H)); g.paste(capa, (round(DX * (k / N + j)), round(H * (k / N + j)))); f.alpha_composite(g)
-    f.crop((CORTE, 0, W - CORTE, H)).resize((748, 612), Image.LANCZOS).save(f"gotas_{k:02d}.webp", lossless=True)
+    for j in (0, -1):
+        g = Image.new("RGBA", (W, H)); g.paste(pocas, (round(DX * (k / N + j)), round(H * (k / N + j)))); f.alpha_composite(g)
+    f.crop((CORTE, 0, W - CORTE, H)).resize((748, 612), Image.LANCZOS).save(f"gota_{k:02d}.webp", lossless=True)

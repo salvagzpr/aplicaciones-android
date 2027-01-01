@@ -6,9 +6,14 @@ Aplicación temporal para decidir si «El Tiempo» deja de ser un widget de Clau
 
 Un widget no puede ejecutar código para animar, pero Android admite `ViewFlipper`, que pasa solo de una vista a otra:
 
-- **Fluida:** dos capas (lejos y cerca). Cada una son dos copias de la misma imagen que se relevan deslizándose hacia abajo. La imagen no se vuelve a dibujar, solo se desplaza.
-- **Fotogramas:** catorce imágenes, una cada 75 ms.
-- **Quieta:** sin movimiento. Es la referencia para medir.
+Versión 6, tras medir que el movimiento continuo gasta demasiado (fotogramas +72 mA, fluida +152 mA en el Galaxy S25):
+
+- **Ráfagas:** una tanda de gotas cruza en 1,7 s y deja 3,3 s de calma.
+- **Pocas gotas:** veinte gotas a ocho fotogramas por segundo.
+- **Cambio de luz:** el paisaje pasa de soleado a nublado en 2,5 s y se queda quieto 12,5 s. Vale también para brillo y niebla.
+- **Quieta:** la referencia.
+
+Hipótesis que se pone a prueba: lo caro es que la pantalla se redibuje sin parar, más que la cantidad de gotas.
 
 `ViewFlipper` se para cuando su ventana deja de verse (`onWindowVisibilityChanged`, código de Android): no debería gastar con otra aplicación delante ni con la pantalla apagada.
 
@@ -16,7 +21,7 @@ Orden de las capas: paisaje, lluvia, velo que oscurece arriba y abajo para leer 
 
 ## Cómo se mide
 
-Seis tramos de 26 s en orden simétrico (quieta, fotogramas, fluida, fluida, fotogramas, quieta), leyendo la corriente de la batería cada segundo y descartando los 7 primeros. El resultado es la diferencia con «quieta» y su margen. Límite propuesto por Claude, a confirmar por Salvador: 1 % de batería por cada hora mirando la pantalla de inicio.
+Ocho tramos de 38 s en orden simétrico, leyendo la corriente cada segundo y descartando los 6 primeros. La pantalla se mantiene encendida. El resultado es la diferencia con «quieta» y su margen. Límite propuesto por Claude, a confirmar por Salvador: 1 % de batería por cada hora mirando la pantalla de inicio.
 
 ## Aprendido
 
@@ -25,3 +30,5 @@ Seis tramos de 26 s en orden simétrico (quieta, fotogramas, fluida, fluida, fot
 ## Archivos
 
 Los de Android van sueltos en esta carpeta y `prepara.sh` los coloca. `genera_lluvia.py` y `genera_disenos.py` se ejecutan a mano al cambiar la lluvia o el diseño. Capturas y vídeos de la última prueba: rama `pruebas-lluvia`.
+
+Ya no se usan (versiones 1 a 5): `fluida.xml`, `fotogramas.xml`, `entra_*`, `sale_*`, `gotas_*`, `lluvia_lejos.webp`, `lluvia_cerca.webp` y `arquitectura.webp`.

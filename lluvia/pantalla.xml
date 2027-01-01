@@ -6,14 +6,17 @@
       <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Prueba de lluvia" android:fontFamily="sans-serif-condensed-light" android:textColor="#FFFFFF" android:textSize="52sp" />
       <TextView style="@style/Paso" android:text="1. Ponga el widget" />
       <TextView android:id="@+id/poner" style="@style/Boton" android:text="Añadir a la pantalla de inicio" />
-      <TextView style="@style/Paso" android:text="2. Elija cómo llueve y mírelo" />
+      <TextView style="@style/Paso" android:text="2. Elija el movimiento y mírelo" />
       <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-        <TextView android:id="@+id/fluida" style="@style/Opcion" android:text="Fluida" />
-        <TextView android:id="@+id/fotogramas" style="@style/Opcion" android:text="Fotogramas" />
+        <TextView android:id="@+id/rafagas" style="@style/Opcion" android:text="Ráfagas" />
+        <TextView android:id="@+id/gotas" style="@style/Opcion" android:text="Pocas gotas" />
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView android:id="@+id/luz" style="@style/Opcion" android:text="Cambio de luz" />
         <TextView android:id="@+id/quieta" style="@style/Opcion" android:text="Quieta" />
       </LinearLayout>
       <TextView style="@style/Paso" android:text="3. Mida la batería" />
-      <TextView style="@style/Texto" android:text="Dura unos 2 minutos y medio. Con el móvil desenchufado, deje el widget a la vista, no toque la pantalla y evite que se apague." />
+      <TextView style="@style/Texto" android:text="Dura unos 5 minutos. Con el móvil desenchufado, deje el widget a la vista y no toque la pantalla: se queda encendida sola." />
       <TextView android:id="@+id/medir" style="@style/Boton" android:text="Medir ahora" />
       <TextView android:id="@+id/resultado" style="@style/Texto" android:textSize="18sp" android:layout_marginTop="20dp" />
     </LinearLayout>

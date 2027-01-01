@@ -1,12 +1,16 @@
 """Escribe los tres diseños del widget, iguales salvo la capa de lluvia. Los datos del tiempo son de muestra."""
 IMG = '<ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="{e}" android:src="@drawable/{s}" android:importantForAccessibility="no" />'
-def desliza(img, ms, n):
-    v = IMG.format(e="fitXY", s=img)
-    return f'''<ViewFlipper android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginStart="-60dp" android:layout_marginEnd="-60dp"
-        android:autoStart="true" android:flipInterval="{ms}" android:inAnimation="@anim/entra_{n}" android:outAnimation="@anim/sale_{n}">{v}{v}</ViewFlipper>'''
-CAPAS = {"quieta": IMG.format(e="fitXY", s="gotas_00"),
-  "fotogramas": '<ViewFlipper android:layout_width="match_parent" android:layout_height="match_parent" android:autoStart="true" android:flipInterval="75">' + "".join(IMG.format(e="fitXY", s=f"gotas_{k:02d}") for k in range(14)) + "</ViewFlipper>",
-  "fluida": desliza("lluvia_lejos", 1700, "lejos") + "\n    " + desliza("lluvia_cerca", 1080, "cerca")}
+FL = '<ViewFlipper android:layout_width="match_parent" android:layout_height="match_parent" {m} android:autoStart="true" android:flipInterval="{ms}" {a}>{v}</ViewFlipper>'
+ANCHO = 'android:layout_marginStart="-60dp" android:layout_marginEnd="-60dp"'
+foto = lambda s: IMG.format(e="centerCrop", s=s)
+# fondo y capa que se mueve. Lo caro es redibujar la pantalla sin parar: por eso hay pausas o pocos fotogramas.
+CAPAS = {"quieta": (foto("paisaje"), ""),
+  # una tanda de gotas cruza en 1,7 s y luego hay 3,3 s de calma
+  "rafagas": (foto("paisaje"), FL.format(m=ANCHO, ms=5000, a='android:inAnimation="@anim/cruza"', v=IMG.format(e="fitXY", s="rafaga_a") + IMG.format(e="fitXY", s="rafaga_b"))),
+  # veinte gotas, ocho fotogramas por segundo
+  "gotas": (foto("paisaje"), FL.format(m="", ms=125, a="", v="".join(IMG.format(e="fitXY", s=f"gota_{k:02d}") for k in range(8)))),
+  # de soleado a nublado: 2,5 s de fundido y 12,5 s quieto
+  "luz": (foto("paisaje_nublado"), FL.format(m="", ms=15000, a='android:inAnimation="@anim/aparece" android:outAnimation="@anim/desaparece"', v=foto("paisaje_sol") + '<TextView android:layout_width="match_parent" android:layout_height="match_parent" />'))}
 def texto(t, sp, mas="", fuente="sans-serif-condensed"):
     return f'<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="{fuente}" android:textColor="#FFFFFF" android:textSize="{sp}dp" android:includeFontPadding="false" android:maxLines="1" android:text="{t}" {mas} />'
 def hora(h, i, t):
@@ -14,12 +18,12 @@ def hora(h, i, t):
 HORAS = "".join(hora(*x) for x in (("23 h", "lluvia", "9°"), ("0 h", "lluvia", "9°"), ("1 h", "lluvia", "8°"), ("2 h", "lluvia", "8°"), ("3 h", "nube", "8°"), ("4 h", "nube", "7°"), ("5 h", "nube", "7°")))
 # un widget no admite <View>: el hueco es un texto vacío
 LLENO = '<TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />'
-for nombre, capa in CAPAS.items():
+for nombre, (fondo, capa) in CAPAS.items():
     open(nombre + ".xml", "w").write(f'''<?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent"
     android:background="@drawable/marco" android:clipToOutline="true">
   <FrameLayout android:id="@+id/todo" android:layout_width="match_parent" android:layout_height="match_parent">
-    {IMG.format(e="centerCrop", s="paisaje")}
+    {fondo}
     {capa}
     {IMG.format(e="fitXY", s="velo")}
     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingStart="18dp" android:paddingEnd="18dp" android:paddingTop="14dp" android:paddingBottom="14dp">
@@ -40,6 +44,7 @@ for nombre, capa in CAPAS.items():
   </FrameLayout>
 </FrameLayout>
 ''')
-for n, ms in (("lejos", 1700), ("cerca", 1080)):
-    for v, (x0, x1, y0, y1) in {"entra": (12.01, 0, -100, 0), "sale": (0, -12.01, 0, 100)}.items():
-        open(f"{v}_{n}.xml", "w").write(f'<?xml version="1.0" encoding="utf-8"?>\n<translate xmlns:android="http://schemas.android.com/apk/res/android" android:duration="{ms}" android:fromXDelta="{x0}%" android:toXDelta="{x1}%" android:fromYDelta="{y0}%" android:toYDelta="{y1}%" android:interpolator="@android:anim/linear_interpolator" />\n')
+CAB = '<?xml version="1.0" encoding="utf-8"?>\n'; NS = 'xmlns:android="http://schemas.android.com/apk/res/android"'
+# fillAfter: al terminar se queda fuera del widget, no en medio
+open("cruza.xml", "w").write(CAB + f'<translate {NS} android:duration="1700" android:fillAfter="true" android:fromXDelta="12.01%" android:toXDelta="-12.01%" android:fromYDelta="-100%" android:toYDelta="100%" android:interpolator="@android:anim/linear_interpolator" />\n')
+for n, a, b in (("aparece", 0, 1), ("desaparece", 1, 0)): open(n + ".xml", "w").write(CAB + f'<alpha {NS} android:duration="2500" android:fromAlpha="{a}" android:toAlpha="{b}" />\n')

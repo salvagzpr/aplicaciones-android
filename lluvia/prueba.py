@@ -31,17 +31,17 @@ time.sleep(30)   # el móvil virtual recién arrancado va muy lento
 abre(); foto("1-aplicacion")
 toca("Añadir a la pantalla de inicio"); time.sleep(5); foto("2-poner"); toca("Add to home screen", "Add automatically", "Add"); time.sleep(5)
 bien = []
-for boton, n in (("Fluida", "fluida"), ("Fotogramas", "fotogramas"), ("Quieta", "quieta")):
+for boton, n in (("Ráfagas", "rafagas"), ("Pocas gotas", "gotas"), ("Cambio de luz", "luz"), ("Quieta", "quieta")):
     abre(); toca(boton); sh("input keyevent 3"); time.sleep(4); foto(f"3-{n}")
-    # ¿sigue moviéndose al cabo de un rato? Seis capturas del widget a lo largo de unos 12 segundos
+    # ¿sigue moviéndose al cabo de un rato? Catorce capturas a lo largo de unos 20 segundos
     caras = []; roto = "load widget" in (sh("uiautomator dump /sdcard/v.xml") + sh("cat /sdcard/v.xml"))
-    for i in range(6):
-        im = Image.open(io.BytesIO(adb("exec-out", "screencap", "-p").stdout)).convert("L").crop((120, 560, 960, 700)); im.save(f"{d}/serie-{n}-{i}.png"); caras.append(im); time.sleep(1.7)
+    for i in range(14):
+        im = Image.open(io.BytesIO(adb("exec-out", "screencap", "-p").stdout)).convert("L").crop((120, 560, 960, 700)); im.save(f"{d}/serie-{n}-{i}.png"); caras.append(im); time.sleep(1.3)
     cambios = [sum(ImageChops.difference(a, b).point(lambda v: v > 20 and 1).histogram()[1:]) for a, b in zip(caras, caras[1:])]
     print(n, "puntos que cambian entre capturas:", cambios, "NO CARGA" if roto else "")
-    bien.append(not roto and (n == "quieta" or min(cambios) > 200))
-if len(bien) == 3 and all(bien): open("/tmp/instalada", "w").close()   # solo así se publica
+    bien.append(not roto and (n == "quieta" or max(cambios) > 200))
+if len(bien) == 4 and all(bien): open("/tmp/instalada", "w").close()   # solo así se publica
 print(sh("dumpsys appwidget | grep -A3 lluvia | head -20"))
-sh("dumpsys battery unplug"); abre(); toca("Medir ahora"); time.sleep(30); foto("4-midiendo"); time.sleep(145); foto("5-terminado"); abre(); sh("input swipe 540 1700 540 500 400"); time.sleep(2); foto("6-resultado")
+sh("dumpsys battery unplug"); abre(); toca("Medir ahora"); time.sleep(30); foto("4-midiendo"); time.sleep(290); foto("5-terminado"); abre(); sh("input swipe 540 1700 540 500 400"); time.sleep(2); foto("6-resultado")
 sh("dumpsys battery reset")
 err = sh("logcat -d *:E | grep -iE 'salvagzpr|lluvia|RemoteViews|AppWidgetHostView' | tail -40"); open(f"{d}/errores.txt", "w").write(err); print(err)

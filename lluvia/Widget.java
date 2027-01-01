@@ -8,14 +8,14 @@ import android.content.Context;
 import android.content.Intent;
 import android.widget.RemoteViews;
 
-/** El mismo widget de tres maneras: sin movimiento, con la lluvia a fotogramas y con la lluvia deslizándose. */
+/** El mismo widget quieto y con tres movimientos pensados para gastar poco. */
 public class Widget extends AppWidgetProvider {
-    static final int QUIETA = 0, FOTOGRAMAS = 1, FLUIDA = 2;
-    static final String[] NOMBRES = {"Quieta", "A fotogramas", "Fluida"};
-    private static final int[] DISENOS = {R.layout.quieta, R.layout.fotogramas, R.layout.fluida};
+    static final int QUIETA = 0, RAFAGAS = 1, GOTAS = 2, LUZ = 3;
+    static final String[] NOMBRES = {"Quieta", "Ráfagas", "Pocas gotas", "Cambio de luz"};
+    private static final int[] DISENOS = {R.layout.quieta, R.layout.rafagas, R.layout.gotas, R.layout.luz};
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
-        pinta(c, c.getSharedPreferences("prueba", 0).getInt("modo", FLUIDA), null);
+        pinta(c, c.getSharedPreferences("prueba", 0).getInt("forma", RAFAGAS), null);
     }
 
     static boolean puesto(Context c) {
@@ -24,7 +24,7 @@ public class Widget extends AppWidgetProvider {
 
     static void pinta(Context c, int modo, String aviso) {
         RemoteViews v = new RemoteViews(c.getPackageName(), DISENOS[modo]);
-        v.setTextViewText(R.id.modo, aviso != null ? aviso : "Lluvia " + NOMBRES[modo].toLowerCase());
+        v.setTextViewText(R.id.modo, aviso != null ? aviso : NOMBRES[modo]);
         v.setOnClickPendingIntent(R.id.todo, PendingIntent.getActivity(c, 0, new Intent(c, Pantalla.class), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
         AppWidgetManager.getInstance(c).updateAppWidget(new ComponentName(c, Widget.class), v);
     }
