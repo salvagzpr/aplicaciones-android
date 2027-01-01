@@ -30,7 +30,7 @@ for boton, n in (("Fluida", "fluida"), ("Fotogramas", "fotogramas"), ("Quieta", 
     # ¿sigue moviéndose al cabo de un rato? Seis capturas del widget a lo largo de unos 12 segundos
     caras = []
     for i in range(6):
-        im = Image.open(io.BytesIO(adb("exec-out", "screencap", "-p").stdout)).convert("L").crop((200, 540, 620, 780)); im.save(f"{d}/serie-{n}-{i}.png"); caras.append(im); time.sleep(1.7)
+        im = Image.open(io.BytesIO(adb("exec-out", "screencap", "-p").stdout)).convert("L").crop((120, 560, 960, 700)); im.save(f"{d}/serie-{n}-{i}.png"); caras.append(im); time.sleep(1.7)
     print(n, "puntos que cambian entre capturas:", [sum(ImageChops.difference(a, b).point(lambda v: v > 20 and 1).histogram()[1:]) for a, b in zip(caras, caras[1:])])
 print(sh("dumpsys appwidget | grep -A3 lluvia | head -20"))
 sh("dumpsys battery unplug"); abre(); toca("Medir ahora"); time.sleep(30); foto("4-midiendo"); time.sleep(145); foto("5-terminado"); abre(); sh("input swipe 540 1700 540 500 400"); time.sleep(2); foto("6-resultado")

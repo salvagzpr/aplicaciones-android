@@ -7,12 +7,12 @@ Aplicación temporal para decidir si «El Tiempo» deja de ser un widget de Clau
 Un widget no puede ejecutar código para animar, pero Android admite `ViewFlipper`, que pasa solo de una vista a otra:
 
 - **Fluida:** dos capas (lejos y cerca). Cada una son dos copias de la misma imagen que se relevan deslizándose hacia abajo. La imagen no se vuelve a dibujar, solo se desplaza.
-- **Fotogramas:** doce imágenes, una cada 70 ms.
+- **Fotogramas:** catorce imágenes, una cada 75 ms.
 - **Quieta:** sin movimiento. Es la referencia para medir.
 
 `ViewFlipper` se para cuando su ventana deja de verse (`onWindowVisibilityChanged`, código de Android): no debería gastar con otra aplicación delante ni con la pantalla apagada.
 
-Orden de las capas: paisaje, lluvia, arquitectura con el hueco transparente y textos. Para usar una foto basta con cambiar `paisaje.webp`.
+Orden de las capas: paisaje, lluvia, velo que oscurece arriba y abajo para leer los textos, y datos de muestra. Desde la versión 3 la prueba va en 4×3 y llueve en todo el widget, como el diseño que quiere Salvador (foto a sangre, sin óculo): con más superficie en movimiento, la medición de la versión 2 no serviría. El paisaje es provisional; la foto real no se sube aquí, porque este repositorio es público.
 
 ## Cómo se mide
 
