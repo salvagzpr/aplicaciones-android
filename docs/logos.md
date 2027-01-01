@@ -24,3 +24,7 @@ Una aplicación Android que trae dentro una entrada por cada aplicación web, co
 - la aplicación Logos busca copias instaladas desde Chrome (`org.chromium.webapk.*`) y lleva a la ficha de cada una para quitar solo esa.
 
 **Pruebas:** la acción `prueba-cruces` abre unas aplicaciones con otras a medio cerrar, en la versión anterior y en la publicada, y anota cuál sale. La acción `logos` instala una copia con el logo de Garaje cambiado, la actualiza y comprueba que el icono cambia en su sitio; `prueba-instalacion` descarga lo publicado con Chrome y enseña los avisos de Android.
+
+**Si dice que un logo no cambia,** en este orden: 1) la línea de arriba de Logos dice qué versión tiene puesta; compararla con `version.json`; 2) si es la última, mirar si Logos señala copias de Chrome: ese icono no se actualiza desde aquí; 3) si es anterior, instalar desde `salvagzpr.github.io/logos`; 4) solo entonces, comparar los logos del APK con los de los repositorios.
+
+**Para publicar cambios del código:** subirlos todos a una rama y fusionarla de una vez. Cada subida suelta a `main` en `logos/` lanza una versión, y Salvador tendría que instalarlas todas.
