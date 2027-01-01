@@ -73,7 +73,7 @@ else:
     sh("input keyevent HOME"); time.sleep(2); sh("input swipe 540 2000 540 500 300"); time.sleep(3); foto("02-cajon")
     for k, n in enumerate(("Garaje", "Francés", "Idiomas")): lleva(n, 200 + 300 * k, 1000)
     sh("input keyevent HOME"); time.sleep(3); foto("03-inicio-antes")
-    abre("io.github.salvagzpr.logos/.Logos"); toca("Actualizar logos"); time.sleep(12); foto("04-actualizar")
+    abre("io.github.salvagzpr.logos/.Logos"); toca("Instalar logos nuevos"); time.sleep(12); foto("04-actualizar")
     print("encima:", adb("install", "-r", "/tmp/logos.apk").stdout.decode()); time.sleep(6)
     sh("input keyevent HOME"); time.sleep(4); foto("05-inicio-despues")
     # lo que se ve al ir a desinstalar: tiene que quedar claro que se van todas

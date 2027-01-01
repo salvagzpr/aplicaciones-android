@@ -26,7 +26,6 @@ final class Catalogo {
     static final String SITIO = "https://salvagzpr.github.io/";
     private static final String DESCARGAS =
             "https://github.com/salvagzpr/aplicaciones-android/releases/download/logos/";
-    static final String APK = DESCARGAS + "logos.apk";
 
     static final class App {
         String nombre, actividad, url;
@@ -80,7 +79,19 @@ final class Catalogo {
         return r;
     }
 
-    static boolean hayNueva(Context c) throws Exception {
+    static long instalada(Context c) {
+        try {
+            return c.getPackageManager().getPackageInfo(c.getPackageName(), 0).getLongVersionCode();
+        } catch (PackageManager.NameNotFoundException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /**
+     * La descarga de la versión nueva, o null si ya está puesta. Cada versión tiene su propio nombre de archivo:
+     * con uno fijo, Chrome preguntaba si repetir la descarga y era fácil abrir la antigua, que no cambia nada.
+     */
+    static String nueva(Context c) throws Exception {
         HttpURLConnection red = (HttpURLConnection)
                 new URL(DESCARGAS + "version.json?t=" + System.currentTimeMillis()).openConnection();
         red.setConnectTimeout(15000);
@@ -93,8 +104,11 @@ final class Catalogo {
             try (InputStream e = red.getInputStream()) {
                 for (int n; (n = e.read(b)) > 0 && s.size() < 100_000; ) s.write(b, 0, n);
             }
-            long publicada = new JSONObject(new String(s.toByteArray(), StandardCharsets.UTF_8)).getLong("numero");
-            return publicada > c.getPackageManager().getPackageInfo(c.getPackageName(), 0).getLongVersionCode();
+            JSONObject v = new JSONObject(new String(s.toByteArray(), StandardCharsets.UTF_8));
+            if (v.getLong("numero") <= instalada(c)) return null;
+            String archivo = v.optString("archivo", "logos.apk");
+            if (!archivo.matches("logos[-0-9]*\\.apk")) throw new IOException("archivo desconocido");
+            return DESCARGAS + archivo;
         } finally {
             red.disconnect();
         }
