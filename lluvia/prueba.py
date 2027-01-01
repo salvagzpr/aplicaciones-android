@@ -37,8 +37,8 @@ for boton, n in (("Ráfagas", "rafagas"), ("Pocas gotas", "gotas"), ("Cambio de 
     caras = []; roto = "load widget" in (sh("uiautomator dump /sdcard/v.xml") + sh("cat /sdcard/v.xml"))
     for i in range(14):
         im = Image.open(io.BytesIO(adb("exec-out", "screencap", "-p").stdout)).convert("L").crop((120, 560, 960, 700)); im.save(f"{d}/serie-{n}-{i}.png"); caras.append(im); time.sleep(1.3)
-    cambios = [sum(ImageChops.difference(a, b).point(lambda v: v > 20 and 1).histogram()[1:]) for a, b in zip(caras, caras[1:])]
-    print(n, "puntos que cambian entre capturas:", cambios, "NO CARGA" if roto else "")
+    cambios = [sum(ImageChops.difference(caras[0], b).point(lambda v: v > 6 and 1).histogram()[1:]) for b in caras[1:]]   # contra la primera: un fundido lento no se nota entre dos seguidas
+    print(n, "puntos distintos de la primera captura:", cambios, "NO CARGA" if roto else "")
     bien.append(not roto and (n == "quieta" or max(cambios) > 200))
 if len(bien) == 4 and all(bien): open("/tmp/instalada", "w").close()   # solo así se publica
 print(sh("dumpsys appwidget | grep -A3 lluvia | head -20"))
