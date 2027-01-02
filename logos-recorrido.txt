@@ -1,0 +1,52 @@
+package:/system/framework/framework-res.apk
+Performing Streamed Install
+Success
+foto 01-portada
+foto 01b-abajo
+foto 02-cajon
+foto 03-inicio-antes
+foto 04-actualizar
+encima: Performing Streamed Install
+Success
+
+foto 05-inicio-despues
+foto 08-pulsacion-larga
+PULSACIÓN: ['App info', 'Pause app', 'No desinstalar']
+foto 09-desinstalar
+AVISO: ['TODAS sus aplicaciones (Logos)', 'Garaje is part of the following app: TODAS sus aplicaciones (Logos).\n\nDo you want to uninstall this app?', 'Cancel', 'OK']
+copia: Serving...
+Performing Incremental Install
+Success
+Install command complete in 87 ms
+
+foto 10-repetida
+foto 11-ficha-de-la-copia
+FICHA: ['Garaje', 'Archive', 'Uninstall', 'Force stop', 'Notifications', 'Off', 'Permissions', 'No permissions requested', 'Storage & cache', '82.43 kB used in internal storage', 'Mobile data usage', 'No data used', 'Screen time', '0 minutes today', 'App battery usage', 'No battery use since last full charge', 'App info']
+foto 12-sin-repetidas
+foto 06-garaje
+foto 07-garaje-otra-vez
+--------- beginning of crash
+01-02 10:41:26.903  5951  5972 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x4aa06008 in tid 5972 (lowpool[0]), pid 5951 (gle.android.gms)
+01-02 10:41:28.476  6218  6218 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-02 10:41:28.476  6218  6218 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys'
+01-02 10:41:28.476  6218  6218 F DEBUG   : Revision: '0'
+01-02 10:41:28.476  6218  6218 F DEBUG   : ABI: 'x86_64'
+01-02 10:41:28.477  6218  6218 F DEBUG   : Timestamp: 2027-01-02 10:41:27.587186576+0000
+01-02 10:41:28.477  6218  6218 F DEBUG   : Process uptime: 4s
+01-02 10:41:28.477  6218  6218 F DEBUG   : Cmdline: com.google.android.gms
+01-02 10:41:28.477  6218  6218 F DEBUG   : pid: 5951, tid: 5972, name: lowpool[0]  >>> com.google.android.gms <<<
+01-02 10:41:28.477  6218  6218 F DEBUG   : uid: 10144
+01-02 10:41:28.477  6218  6218 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x000000004aa06008
+01-02 10:41:28.477  6218  6218 F DEBUG   :     rax 000000004aa06000  rbx 000000001408c948  rcx 00000000000176ef  rdx 0000000071e04c90
+01-02 10:41:28.477  6218  6218 F DEBUG   :     r8  00000000000010f1  r9  0000000000000000  r10 199999999999999a  r11 28f5c28f5c28f5c3
+01-02 10:41:28.477  6218  6218 F DEBUG   :     r12 00000000000176c1  r13 00000000149354e8  r14 000000007310c3a0  r15 0000000000000025
+01-02 10:41:28.477  6218  6218 F DEBUG   :     rdi 000000006f4270d0  rsi 00000000000176dd
+01-02 10:41:28.477  6218  6218 F DEBUG   :     rbp 000000006f1fdf90  rsp 0000714b0011bc60  rip 00000000707c504b
+01-02 10:41:28.477  6218  6218 F DEBUG   : 32 total frames
+01-02 10:41:28.477  6218  6218 F DEBUG   : backtrace:
+01-02 10:41:28.477  6218  6218 F DEBUG   :       #00 pc 000000000010504b  /system/framework/x86_64/boot.oat (java.util.zip.ZipFile$Source.getEntryPos+571) (BuildId: 68b5d9df423be4ebd4a6c38087fc90e635afb135)
+01-02 10:41:28.477  6218  6218 F DEBUG   :       #01 pc 000000000028dd1a  /system/framework/x86_64/boot.oat (java.util.jar.JarFile.getEntry+122) (BuildId: 68b5d9df423be4ebd4a6c38087fc90e635afb135)
+01-02 10:41:28.477  6218  6218 F DEBUG   :       #02 pc 000000000002b9ed  /system/framework/x86_64/boot-core-libart.oat (libcore.io.ClassPathURLStreamHandler.isEntryStored+61) (BuildId: 2745a90d2047b0ef078df0f659dab52c701a4608)
+01-02 10:41:28.477  6218  6218 F DEBUG   :       #03 pc 000000000001f95a  /system/framework/x86_64/boot-core-libart.oat (dalvik.system.DexPathList$NativeLibraryElement.findNativeLibrary+346) (BuildId: 2745a90d2047b0ef078df0f659dab52c701a4608)
+01-02 10:41:28.477  6218  6218 F DEBUG   :       #04 pc 000000000001d4d3  /system/framework/x86_64/boot-core-libart.oat (dalvik.system.BaseDexClassLoader.findLibrary+115) (BuildId: 2745a90d2047b0ef078df0f659dab52c701a4608)
+01-02 10:41:28.477  6218  6218 F DEBUG   :       #05 pc 00000000000b0511  /system/framework/x86_64/boot.oat (java
