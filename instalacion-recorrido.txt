@@ -1,0 +1,54 @@
+foto logos-1-enlace
+foto logos-2-descargado
+foto logos-2b-avisos
+foto logos-3-abrir
+NO ENCONTRADO: Settings ['TODAS sus aplicaciones (Logos)', 'Do you want to install this app?', 'Cancel', 'Install']
+foto fallo-Settings
+foto logos-4-instalar
+foto logos-5-analizada
+foto logos-6-final
+NO ENCONTRADO: Got it ['TODAS sus aplicaciones (Logos)', 'App installed.', 'Done', 'Open']
+foto fallo-Gotit
+foto auriculares-1-enlace
+foto auriculares-2-descargado
+foto auriculares-2b-avisos
+foto auriculares-3-abrir
+NO ENCONTRADO: Settings ['Auriculares', 'Do you want to install this app?', 'Cancel', 'Install']
+foto fallo-Settings
+foto auriculares-4-instalar
+NO ENCONTRADO: Scan app ['Auriculares', 'App installed.', 'Done', 'Open']
+foto fallo-Scanapp
+foto auriculares-5-analizada
+NO ENCONTRADO: Install ['Auriculares', 'App installed.', 'Done', 'Open']
+foto fallo-Install
+foto auriculares-6-final
+NO ENCONTRADO: Got it ['Auriculares', 'App installed.', 'Done', 'Open']
+foto fallo-Gotit
+package:io.github.salvagzpr.auriculares
+package:io.github.salvagzpr.logos
+
+--------- beginning of crash
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: FATAL EXCEPTION: [com.google.android.gms.chimera.container.intentoperation.GmsIntentOperationChimeraService-Executor] idle
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: Process: com.google.android.gms, PID: 6660
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: java.lang.ArrayIndexOutOfBoundsException: length=8192; index=96047
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at java.util.zip.ZipUtils.SH(ZipUtils.java:203)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at java.util.zip.ZipUtils.CENNAM(ZipUtils.java:272)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at java.util.zip.ZipFile$Source.getEntryPos(ZipFile.java:1782)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at java.util.zip.ZipFile$Source.-$$Nest$mgetEntryPos(Unknown Source:0)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at java.util.zip.ZipFile.getEntry(ZipFile.java:372)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at java.util.jar.JarFile.getEntry(JarFile.java:264)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at libcore.io.ClassPathURLStreamHandler.isEntryStored(ClassPathURLStreamHandler.java:83)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at dalvik.system.DexPathList$NativeLibraryElement.findNativeLibrary(DexPathList.java:897)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at dalvik.system.DexPathList.findLibrary(DexPathList.java:594)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findLibrary(BaseDexClassLoader.java:371)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at bvuk.a(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):64)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at btvn.a(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):415)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at com.google.android.gms.common.analytics.CoreAnalyticsInitHandler.b(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):91)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at bnii.l(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):43)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at bnii.onHandleIntent(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):1)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):1)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at bnpa.onHandleIntent(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):88)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at agjw.run(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):58)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at agjv.run(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):138)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at imjf.run(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):23)
+01-02 10:48:55.146  6

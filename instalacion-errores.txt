@@ -1,0 +1,132 @@
+--------- beginning of crash
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: FATAL EXCEPTION: [com.google.android.gms.chimera.container.intentoperation.GmsIntentOperationChimeraService-Executor] idle
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: Process: com.google.android.gms, PID: 6660
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: java.lang.ArrayIndexOutOfBoundsException: length=8192; index=96047
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at java.util.zip.ZipUtils.SH(ZipUtils.java:203)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at java.util.zip.ZipUtils.CENNAM(ZipUtils.java:272)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at java.util.zip.ZipFile$Source.getEntryPos(ZipFile.java:1782)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at java.util.zip.ZipFile$Source.-$$Nest$mgetEntryPos(Unknown Source:0)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at java.util.zip.ZipFile.getEntry(ZipFile.java:372)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at java.util.jar.JarFile.getEntry(JarFile.java:264)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at libcore.io.ClassPathURLStreamHandler.isEntryStored(ClassPathURLStreamHandler.java:83)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at dalvik.system.DexPathList$NativeLibraryElement.findNativeLibrary(DexPathList.java:897)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at dalvik.system.DexPathList.findLibrary(DexPathList.java:594)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findLibrary(BaseDexClassLoader.java:371)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at bvuk.a(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):64)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at btvn.a(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):415)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at com.google.android.gms.common.analytics.CoreAnalyticsInitHandler.b(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):91)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at bnii.l(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):43)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at bnii.onHandleIntent(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):1)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):1)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at bnpa.onHandleIntent(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):88)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at agjw.run(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):58)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at agjv.run(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):138)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at imjf.run(:com.google.android.gms@264934038@26.49.34 (260800-1044288524):23)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-02 10:48:55.146  6660  6723 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1012)
+01-02 10:50:00.660  7111  7798 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x4ad6b010 in tid 7798 (lowpool[26]), pid 7111 (gle.android.gms)
+01-02 10:50:01.251  7855  7855 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-02 10:50:01.251  7855  7855 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys'
+01-02 10:50:01.251  7855  7855 F DEBUG   : Revision: '0'
+01-02 10:50:01.251  7855  7855 F DEBUG   : ABI: 'x86_64'
+01-02 10:50:01.251  7855  7855 F DEBUG   : Timestamp: 2027-01-02 10:50:00.767269731+0000
+01-02 10:50:01.251  7855  7855 F DEBUG   : Process uptime: 66s
+01-02 10:50:01.251  7855  7855 F DEBUG   : Cmdline: com.google.android.gms
+01-02 10:50:01.251  7855  7855 F DEBUG   : pid: 7111, tid: 7798, name: lowpool[26]  >>> com.google.android.gms <<<
+01-02 10:50:01.251  7855  7855 F DEBUG   : uid: 10145
+01-02 10:50:01.251  7855  7855 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x000000004ad6b010
+01-02 10:50:01.251  7855  7855 F DEBUG   :     rax 00000000146dccc4  rbx 0000000000002000  rcx 000077b558207d68  rdx 0000000000002000
+01-02 10:50:01.251  7855  7855 F DEBUG   :     r8  000000004ad6b010  r9  0000000000002000  r10 ffffffffffffffff  r11 000077b557ce00e0
+01-02 10:50:01.252  7855  7855 F DEBUG   :     r12 00000000146dccb8  r13 0000000000000000  r14 000000004ad6b010  r15 000077b67a475fd0
+01-02 10:50:01.252  7855  7855 F DEBUG   :     rdi 00000000146dccc4  rsi 000000004ad6b010
+01-02 10:50:01.252  7855  7855 F DEBUG   :     rbp 0000000000000000  rsp 000077b54c877d30  rip 000077b7efebd205
+01-02 10:50:01.252  7855  7855 F DEBUG   : 3 total frames
+01-02 10:50:01.252  7855  7855 F DEBUG   : backtrace:
+01-02 10:50:01.252  7855  7855 F DEBUG   :       #00 pc 0000000000082205  /apex/com.android.runtime/lib64/bionic/libc.so (memcpy+213) (BuildId: eb58b4d427279994f00c0e1818477e4f)
+01-02 10:50:01.252  7855  7855 F DEBUG   :       #01 pc 0000000000002000  <unknown>
+01-02 10:50:01.252  7855  7855 F DEBUG   :       #02 pc 00000000006e0415  /apex/com.android.art/lib64/libart.so (art::JNI<false>::SetByteArrayRegion(_JNIEnv*, _jbyteArray*, int, int, signed char const*)+821) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+01-02 10:50:07.865  7863  7878 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x4ad6b008 in tid 7878 (lowpool[0]), pid 7863 (gle.android.gms)
+01-02 10:50:08.096  8030  8030 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-02 10:50:08.096  8030  8030 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys'
+01-02 10:50:08.096  8030  8030 F DEBUG   : Revision: '0'
+01-02 10:50:08.096  8030  8030 F DEBUG   : ABI: 'x86_64'
+01-02 10:50:08.096  8030  8030 F DEBUG   : Timestamp: 2027-01-02 10:50:07.901945630+0000
+01-02 10:50:08.096  8030  8030 F DEBUG   : Process uptime: 7s
+01-02 10:50:08.096  8030  8030 F DEBUG   : Cmdline: com.google.android.gms
+01-02 10:50:08.096  8030  8030 F DEBUG   : pid: 7863, tid: 7878, name: lowpool[0]  >>> com.google.android.gms <<<
+01-02 10:50:08.096  8030  8030 F DEBUG   : uid: 10145
+01-02 10:50:08.096  8030  8030 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x000000004ad6b008
+01-02 10:50:08.096  8030  8030 F DEBUG   :     rax b4f7206b6505c963  rbx 0000000014089b00  rcx 00000000000002ac  rdx 0000000014089b18
+01-02 10:50:08.096  8030  8030 F DEBUG   :     r8  000000000000006b  r9  0000000000000065  r10 4fd9000000020002  r11 0000000000000005
+01-02 10:50:08.096  8030  8030 F DEBUG   :     r12 000000004ad6b000  r13 000000001495daa0  r14 00000000140887b0  r15 000000001495da30
+01-02 10:50:08.096  8030  8030 F DEBUG   :     rdi 0000000070f23f60  rsi 0000000000000169
+01-02 10:50:08.096  8030  8030 F DEBUG   :     rbp b4f7206b6505c963  rsp 000077b5531a6d80  rip 000077b4cca6ac6c
+01-02 10:50:08.096  8030  8030 F DEBUG   : 25 total frames
+01-02 10:50:08.096  8030  8030 F DEBUG   : backtrace:
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #00 pc 00000000005edc6c  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (btty.a+332)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #01 pc 0000000000663e5e  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (com.google.android.gms.common.GoogleCertificatesImpl.b+1022)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #02 pc 00000000005e6ef8  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (btst.a+3976)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #03 pc 00000000005e57cb  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (btss.a+843)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #04 pc 00000000005e9065  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (bttg.a+3717)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #05 pc 0000000000aeb7ea  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (ggtr.e+58)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #06 pc 0000000000ace558  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.c+1592)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #07 pc 000000000020986d  /apex/com.android.art/lib64/libart.so (nterp_helper+3837) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #08 pc 00000000001e3dcc  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/base.apk (com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.a+288)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #09 pc 000000000020a565  /apex/com.android.art/lib64/libart.so (nterp_helper+7157) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #10 pc 00000000002cd024  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/base.apk (dvdx.call+12)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #11 pc 000000000023faa0  /system/framework/x86_64/boot.oat (java.util.concurrent.FutureTask.run+176) (BuildId: 68b5d9df423be4ebd4a6c38087fc90e635afb135)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #12 pc 00000000006344f5  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (bvrm.d+277)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #13 pc 0000000000633d30  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (bvrm.c+80)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #14 pc 0000000000635b13  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (bvrm.run+4451)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #15 pc 000000000028a1c1  /system/framework/x86_64/boot.oat (java.util.concurrent.ThreadPoolExecutor.runWorker+769) (BuildId: 68b5d9df423be4ebd4a6c38087fc90e635afb135)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #16 pc 000000000028795b  /system/framework/x86_64/boot.oat (java.util.concurrent.ThreadPoolExecutor$Worker.run+59) (BuildId: 68b5d9df423be4ebd4a6c38087fc90e635afb135)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #17 pc 0000000000641a60  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (bvxq.run+80)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #18 pc 000000000015c3ba  /system/framework/x86_64/boot.oat (java.lang.Thread.run+74) (BuildId: 68b5d9df423be4ebd4a6c38087fc90e635afb135)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #19 pc 0000000000212154  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #20 pc 0000000000474bf5  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+181) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #21 pc 00000000008c5cc3  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1427) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #22 pc 00000000008c5725  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc(void*)+5) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #23 pc 000000000006d62a  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+58) (BuildId: eb58b4d427279994f00c0e1818477e4f)
+01-02 10:50:08.096  8030  8030 F DEBUG   :       #24 pc 0000000000060348  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+56) (BuildId: eb58b4d427279994f00c0e1818477e4f)
+01-02 10:50:11.810  8048  8090 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x4ad6b008 in tid 8090 (lowpool[10]), pid 8048 (gle.android.gms)
+01-02 10:50:12.005  8171  8171 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-02 10:50:12.005  8171  8171 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys'
+01-02 10:50:12.005  8171  8171 F DEBUG   : Revision: '0'
+01-02 10:50:12.005  8171  8171 F DEBUG   : ABI: 'x86_64'
+01-02 10:50:12.005  8171  8171 F DEBUG   : Timestamp: 2027-01-02 10:50:11.848257940+0000
+01-02 10:50:12.005  8171  8171 F DEBUG   : Process uptime: 4s
+01-02 10:50:12.005  8171  8171 F DEBUG   : Cmdline: com.google.android.gms
+01-02 10:50:12.005  8171  8171 F DEBUG   : pid: 8048, tid: 8090, name: lowpool[10]  >>> com.google.android.gms <<<
+01-02 10:50:12.005  8171  8171 F DEBUG   : uid: 10145
+01-02 10:50:12.005  8171  8171 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x000000004ad6b008
+01-02 10:50:12.005  8171  8171 F DEBUG   :     rax f9946aa78dd50b50  rbx 000000001413c828  rcx 000000000000089c  rdx 000000001413c840
+01-02 10:50:12.005  8171  8171 F DEBUG   :     r8  00000000ffffffa7  r9  00000000ffffff8d  r10 0000000071068d38  r11 00000000ffffffd5
+01-02 10:50:12.005  8171  8171 F DEBUG   :     r12 000000004ad6b000  r13 00000000149fdd00  r14 00000000739c83d8  r15 00000000149fdc98
+01-02 10:50:12.005  8171  8171 F DEBUG   :     rdi 0000000070f23f60  rsi 00000000000003e6
+01-02 10:50:12.005  8171  8171 F DEBUG   :     rbp f9946aa78dd50b50  rsp 000077b4c1e29dc0  rip 000077b4ccabfc6c
+01-02 10:50:12.005  8171  8171 F DEBUG   : 23 total frames
+01-02 10:50:12.005  8171  8171 F DEBUG   : backtrace:
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #00 pc 00000000005edc6c  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (btty.a+332)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #01 pc 000000000066458d  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (com.google.android.gms.common.GoogleCertificatesImpl.c+1373)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #02 pc 00000000005e6bf2  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (btst.a+3202)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #03 pc 00000000005e57cb  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (btss.a+843)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #04 pc 00000000005e9065  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (bttg.a+3717)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #05 pc 0000000000b43ad4  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (gjop.b+2180)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #06 pc 0000000000b49176  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (gjop.o+2694)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #07 pc 0000000000b674b6  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (gjrp.a+662)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #08 pc 000000000020a5ca  /apex/com.android.art/lib64/libart.so (nterp_helper+7258) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #09 pc 00000000002461c4  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/base.apk (gjox.run+16)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #10 pc 00000000006344f5  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (bvrm.d+277)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #11 pc 0000000000633d30  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (bvrm.c+80)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #12 pc 0000000000635b13  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (bvrm.run+4451)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #13 pc 000000000028a1c1  /system/framework/x86_64/boot.oat (java.util.concurrent.ThreadPoolExecutor.runWorker+769) (BuildId: 68b5d9df423be4ebd4a6c38087fc90e635afb135)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #14 pc 000000000028795b  /system/framework/x86_64/boot.oat (java.util.concurrent.ThreadPoolExecutor$Worker.run+59) (BuildId: 68b5d9df423be4ebd4a6c38087fc90e635afb135)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #15 pc 0000000000641a60  /data/app/~~caGQMz5iPJ-AkmQASCAAww==/com.google.android.gms-Uf6WjozX7B2xmsJ8uuj85w==/oat/x86_64/base.odex (bvxq.run+80)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #16 pc 000000000015c3ba  /system/framework/x86_64/boot.oat (java.lang.Thread.run+74) (BuildId: 68b5d9df423be4ebd4a6c38087fc90e635afb135)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #17 pc 0000000000212154  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #18 pc 0000000000474bf5  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+181) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #19 pc 00000000008c5cc3  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1427) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #20 pc 00000000008c5725  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc(void*)+5) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #21 pc 000000000006d62a  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+58) (BuildId: eb58b4d427279994f00c0e1818477e4f)
+01-02 10:50:12.005  8171  8171 F DEBUG   :       #22 pc 0000000000060348  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+56) (BuildId: eb58b4d427279994f00c0e1818477e4f)
